@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#010615">
+  <meta name="theme-color" content="#02091b">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="The page you are looking for could not be found. Return to the Richmond College Media Unit homepage.">
   <title>404 — Page Not Found | RCMU</title>
@@ -11,41 +11,71 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <style>
-    .error-page{position:relative;isolation:isolate;min-height:calc(100svh - 112px);display:grid;place-items:center;overflow:hidden;padding:150px 22px 80px;background:linear-gradient(145deg,#020b20 0%,#041638 54%,#010615 100%)}
-    .error-content{width:min(680px,100%);text-align:center}
-    .error-mark{position:relative;display:inline-grid;place-items:center;margin:0 auto 24px}
-    .error-number{font:800 clamp(112px,25vw,220px)/.82 'HONOR Sans',sans-serif;letter-spacing:-.09em;color:#f4f8ff;text-shadow:0 12px 55px rgba(0,0,0,.38)}
-    .error-number span{color:#5b9cff}
-    .error-kicker{display:block;margin-bottom:13px;color:#8dbbff;font-size:10px;font-weight:800;letter-spacing:.28em;text-transform:uppercase}
-    .error-content h1{margin:0 0 13px;color:#f5f8ff;font:800 clamp(25px,4vw,38px)/1.15 'HONOR Sans',sans-serif;letter-spacing:-.035em}
-    .error-content p{max-width:470px;margin:0 auto;color:#aebfda;font-size:14px;line-height:1.85}
-    .error-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
-    .error-home,.error-back{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:11px;font:700 11px 'HONOR Sans',sans-serif;letter-spacing:.08em;transition:transform .2s,border-color .2s,background .2s}
-    .error-home{color:#fff;background:linear-gradient(135deg,#246be5,#10439e);box-shadow:0 12px 28px rgba(20,88,212,.25)}
-    .error-back{color:#dceaff;border:1px solid rgba(141,187,255,.28);background:rgba(8,29,67,.5)}
-    .error-home:hover,.error-back:hover{transform:translateY(-3px)}
-    .error-back:hover{border-color:rgba(141,187,255,.65);background:rgba(15,47,101,.65)}
-    .error-footnote{margin-top:36px!important;color:#7189ad!important;font-size:10px!important;letter-spacing:.13em;text-transform:uppercase}
-    @media(max-width:760px){.error-page{min-height:calc(100svh - 150px);padding:130px 20px 65px}.error-number{font-size:clamp(105px,31vw,170px)}.error-content p{font-size:13px}.error-actions{margin-top:25px}}
+    .error-page{
+      min-height:calc(100svh - 112px);display:flex;align-items:center;
+      padding:150px max(7%,calc((100vw - 1240px)/2)) 86px;
+      overflow:hidden;position:relative;
+      background:linear-gradient(112deg,#02091b 0%,#061a3b 58%,#03102a 100%);
+    }
+    .error-page:before{
+      content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+      background:linear-gradient(90deg,transparent 0,transparent calc(50% - 1px),rgba(128,174,245,.18) 50%,transparent calc(50% + 1px),transparent 100%);
+    }
+    .error-layout{position:relative;z-index:1;width:100%;max-width:1240px;margin:auto;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(38px,7vw,110px)}
+    .error-visual{position:relative;padding:30px 0 34px;border-bottom:1px solid rgba(137,178,241,.22)}
+    .error-index{display:flex;align-items:center;gap:13px;color:#83b5ff;font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+    .error-index:before{content:"";width:34px;height:2px;background:#438bfa}
+    .error-number{margin:24px 0 0;font:800 clamp(150px,23vw,310px)/.78 'HONOR Sans',sans-serif;letter-spacing:-.105em;color:#f4f8ff;white-space:nowrap}
+    .error-number span{color:#4d91f4}
+    .error-visual-note{display:flex;justify-content:space-between;gap:16px;margin-top:28px;color:#718bb2;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .error-copy{max-width:470px;padding:18px 0}
+    .error-kicker{display:block;margin-bottom:18px;color:#83b5ff;font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+    .error-copy h1{margin:0 0 20px;color:#f5f8ff;font:800 clamp(32px,4.1vw,54px)/1.04 'HONOR Sans',sans-serif;letter-spacing:-.055em}
+    .error-copy h1 em{font-style:normal;color:#83b5ff}
+    .error-copy p{max-width:390px;margin:0;color:#aebfda;font-size:14px;line-height:1.9}
+    .error-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .error-home,.error-back{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 21px;border-radius:7px;font:700 11px 'HONOR Sans',sans-serif;letter-spacing:.075em;transition:transform .2s,background .2s,border-color .2s}
+    .error-home{color:#fff;background:#246be5;box-shadow:0 10px 26px rgba(20,88,212,.24)}
+    .error-home:hover{background:#367ef2;transform:translateY(-2px)}
+    .error-back{color:#dceaff;border:1px solid rgba(141,187,255,.3);background:rgba(8,29,67,.32)}
+    .error-back:hover{border-color:#83b5ff;background:rgba(15,47,101,.55);transform:translateY(-2px)}
+    .error-footnote{margin-top:42px;color:#7189ad;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+    @media(max-width:760px){
+      .error-page{min-height:calc(100svh - 150px);padding:132px 7% 70px}
+      .error-layout{grid-template-columns:1fr;gap:36px}
+      .error-visual{padding:10px 0 22px}
+      .error-number{font-size:clamp(132px,37vw,220px);margin-top:22px}
+      .error-visual-note{margin-top:20px}
+      .error-copy{padding:0;max-width:560px}
+      .error-copy h1{font-size:clamp(32px,8vw,46px)}
+      .error-copy p{font-size:13px}
+      .error-actions{margin-top:26px}
+      .error-footnote{margin-top:30px}
+    }
+    @media(max-width:390px){.error-number{font-size:clamp(116px,36vw,145px)}.error-home,.error-back{padding:0 15px}}
     @media(prefers-reduced-motion:reduce){.error-home,.error-back{transition:none}}
   </style>
 </head>
 <body>
   <header class="site-header"><div data-include="navbar"></div></header>
   <main class="error-page">
-    <section class="error-content" aria-labelledby="error-title">
-      <div class="error-mark" aria-hidden="true">
+    <div class="error-layout">
+      <section class="error-visual" aria-hidden="true">
+        <div class="error-index">Page status / 404</div>
         <div class="error-number">4<span>0</span>4</div>
-      </div>
-      <span class="error-kicker">Error · 404</span>
-      <h1 id="error-title">Looks like you lost your way.</h1>
-      <p>The page you are looking for may have been moved, removed, or is temporarily unavailable. Let's get you back on track.</p>
-      <div class="error-actions">
-        <a class="error-home" href="index.html">Back to Home <span aria-hidden="true">↗</span></a>
-        <button class="error-back" type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">Go Back <span aria-hidden="true">←</span></button>
-      </div>
-      <p class="error-footnote">Richmond College Media Unit · Explore The Truth</p>
-    </section>
+        <div class="error-visual-note"><span>Destination unavailable</span><span>RCMU · 01</span></div>
+      </section>
+      <section class="error-copy" aria-labelledby="error-title">
+        <span class="error-kicker">Well, this is unexpected.</span>
+        <h1 id="error-title">This page took a <em>wrong turn.</em></h1>
+        <p>We can't seem to find the page you're looking for. It may have moved, or the link may be out of date. Let's get you back to the stories that matter.</p>
+        <div class="error-actions">
+          <a class="error-home" href="index.html">Return to homepage <span aria-hidden="true">↗</span></a>
+          <button class="error-back" type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">Go back <span aria-hidden="true">←</span></button>
+        </div>
+        <div class="error-footnote">Richmond College Media Unit · Explore The Truth</div>
+      </section>
+    </div>
   </main>
   <div data-include="footer"></div>
   <script src="assets/js/navigation.js"></script>
