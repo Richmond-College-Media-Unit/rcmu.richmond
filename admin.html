@@ -220,6 +220,12 @@
       $("dashboard-view").style.display = "none";
       try {
         authorized = checkAdmin(user);
+        if (!authorized) {
+          await signOut(auth);
+          setSignedIn(null);
+          message($("login-message"), "This account is not authorized to access the RCMU administrator dashboard.");
+          return;
+        }
         setSignedIn(user);
         await ensureMembersCollection();
         await loadMembers();
