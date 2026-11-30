@@ -11,3 +11,45 @@
 .hero-kicker{font-size:clamp(10px,1.15vw,13px);letter-spacing:.25em;color:#c3dcff;font-weight:800;margin-bottom:18px}
 .hero h1.hero-slogan{display:block;white-space:nowrap;font-size:clamp(25px,6.5vw,76px);line-height:1.08;letter-spacing:-.055em;margin:0 auto;text-align:center;color:#fff;text-shadow:0 8px 32px rgba(0,0,0,.38)}
 @media(max-width:420px){.hero h1.hero-slogan{font-size:clamp(23px,7.2vw,30px);letter-spacing:-.045em}.hero-kicker{font-size:9px;letter-spacing:.16em}}
+
+
+/* RCMU visual system — locally hosted HONOR Sans */
+@font-face{font-family:'HONOR Sans';src:url('../fonts/HONORSans-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'HONOR Sans';src:url('../fonts/HONORSans-Medium.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:'HONOR Sans';src:url('../fonts/HONORSans-Demibold.ttf') format('truetype');font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:'HONOR Sans';src:url('../fonts/HONORSans-Bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'HONOR Sans';src:url('../fonts/HONORSans-ExtraBold.ttf') format('truetype');font-style:normal;font-weight:800;font-display:swap}
+:root{--navy:#02091b;--navy-deep:#010615;--navy-mid:#061638;--blue:#0b3d91;--blue-bright:#246be5;--blue-soft:#79adff;--ice:#dceaff;--white:#f7faff;--muted:#a9bad5;--line:rgba(117,166,245,.14);--glass:rgba(3,14,36,.84);--shadow:0 24px 80px rgba(0,0,0,.38)}
+body{font-family:'HONOR Sans',sans-serif;background:#010615}
+.site-nav{background:rgba(2,10,28,.88);border-color:rgba(106,158,243,.17);box-shadow:0 16px 50px rgba(0,0,0,.34)}
+.nav-brand strong,.nav-links a,.nav-join,.hero-kicker,.hero h1,.section h2,.feature-card h3,.page-hero h1,.content-placeholder h2{font-family:'HONOR Sans',sans-serif}
+.hero{background:radial-gradient(ellipse at 50% 42%,#09275b 0%,#041331 48%,#010615 100%)}
+.hero-shade{background:linear-gradient(90deg,rgba(1,7,22,.9),rgba(2,13,35,.67) 52%,rgba(1,7,22,.83)),linear-gradient(0deg,rgba(1,6,19,.9),rgba(1,8,23,.08) 68%)}
+.hero-kicker{font-size:clamp(20px,2.7vw,34px);line-height:1.2;letter-spacing:.12em;font-weight:700;color:#f0f6ff;margin:0 auto 22px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.hero h1.hero-slogan{font-family:'HONOR Sans',sans-serif;font-weight:800;font-size:clamp(27px,6.4vw,78px);letter-spacing:.005em;line-height:1.08;color:#8dbbff;text-shadow:0 8px 34px rgba(0,0,0,.55)}
+.hero-logos{margin-bottom:34px}
+.hero-logo{filter:drop-shadow(0 14px 34px rgba(0,0,0,.55))}
+.section{background:linear-gradient(180deg,#030e27 0%,#02091b 100%);padding-top:clamp(76px,9vw,120px);padding-bottom:clamp(76px,9vw,120px)}
+.section h2{font-weight:800;letter-spacing:-.035em}
+.section>p,.feature-card p,.page-hero p,.content-placeholder p{font-family:'HONOR Sans',sans-serif}
+.section-grid{gap:22px}
+.feature-card{border-radius:22px;border-color:rgba(89,145,235,.16);background:linear-gradient(145deg,rgba(8,31,75,.78),rgba(3,15,39,.96));box-shadow:0 20px 55px rgba(0,0,0,.22);padding:32px}
+.feature-card:hover{border-color:rgba(93,157,255,.48);background:linear-gradient(145deg,rgba(9,43,105,.9),rgba(3,15,39,.98));transform:translateY(-7px)}
+.feature-icon{background:linear-gradient(145deg,rgba(35,104,226,.25),rgba(14,51,115,.42));border-color:rgba(105,164,255,.22);border-radius:15px}
+.feature-card h3{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.feature-card p{font-size:14px;line-height:1.85;color:#b7c9e5}
+.feature-card a{color:#83b5ff;letter-spacing:.1em}
+.section-eyebrow{color:#78adff;letter-spacing:.22em}
+.page-hero{background:radial-gradient(ellipse at 82% 20%,rgba(20,77,171,.22),transparent 42%),linear-gradient(120deg,#010719,#041638 72%,#020b20)}
+.page-hero h1{font-weight:800;letter-spacing:-.045em}
+.content-placeholder{background:#030d24}
+.site-footer{background:#010511;border-color:rgba(100,151,232,.12);font-family:'HONOR Sans',sans-serif}
+.nav-links a{font-family:'HONOR Sans',sans-serif;font-weight:600}
+.nav-join{background:linear-gradient(135deg,#1759c9,#0a347e);border-color:rgba(104,163,255,.28)}
+@media(max-width:760px){
+ .hero-kicker{font-size:clamp(16px,4.4vw,23px);letter-spacing:.08em;margin-bottom:16px}
+ .hero h1.hero-slogan{font-size:clamp(24px,7.4vw,39px);letter-spacing:0}
+ .hero-logos{margin-bottom:27px}
+ .section-grid{gap:15px}
+ .feature-card{padding:25px;border-radius:18px}
+}
