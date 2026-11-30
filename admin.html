@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#02091b">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Members Admin | RCMU</title>
+  <link rel="icon" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <style>
+    .admin-page{min-height:80vh;padding:145px 5% 85px;background:linear-gradient(145deg,#02091b,#061a3b 58%,#020817);color:#f5f8ff}
+    .admin-wrap{width:min(1160px,100%);margin:auto}
+    .admin-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}
+    .admin-eyebrow{color:#83b5ff;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    .admin-top h1{margin:9px 0 0;font:800 clamp(29px,4vw,43px)/1.1 'HONOR Sans',sans-serif;letter-spacing:-.04em}
+    .admin-top p{margin:9px 0 0;color:#9fb2d1;font-size:13px;line-height:1.7}
+    .admin-user{display:flex;align-items:center;gap:12px;color:#b7c8e3;font-size:12px}
+    .admin-logout,.admin-secondary,.admin-submit,.admin-edit,.admin-delete{border:0;cursor:pointer;font:700 11px 'HONOR Sans',sans-serif;letter-spacing:.04em;transition:.2s}
+    .admin-logout,.admin-secondary{min-height:40px;padding:0 15px;border:1px solid rgba(137,178,241,.25);border-radius:8px;background:rgba(8,29,67,.5);color:#dceaff}
+    .admin-logout:hover,.admin-secondary:hover{border-color:#83b5ff;background:rgba(15,47,101,.7)}
+    .admin-panel{border:1px solid rgba(117,166,245,.18);border-radius:16px;background:rgba(4,16,39,.8);box-shadow:0 20px 55px rgba(0,0,0,.2);overflow:hidden}
+    .login-panel{width:min(450px,100%);margin:30px auto;padding:34px}
+    .admin-logo{width:64px;height:64px;object-fit:contain;margin-bottom:22px}
+    .login-panel h2,.form-panel h2{margin:0 0 8px;font:800 23px 'HONOR Sans',sans-serif}
+    .admin-muted{margin:0 0 25px;color:#91a8cb;font-size:12px;line-height:1.7}
+    .admin-label{display:block;margin:16px 0 7px;color:#c8d8f0;font-size:11px;font-weight:700;letter-spacing:.04em}
+    .admin-input{width:100%;min-height:45px;padding:0 13px;border:1px solid rgba(133,180,255,.22);border-radius:8px;outline:none;background:#020d24;color:#f5f8ff;font:13px 'HONOR Sans',sans-serif}
+    .admin-input::placeholder{color:#647dA4}
+    .admin-input:focus{border-color:#5d9df4;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+    textarea.admin-input{min-height:86px;padding:12px;resize:vertical}
+    .admin-submit{width:100%;min-height:46px;margin-top:22px;border-radius:8px;background:linear-gradient(135deg,#2874ed,#1551b5);color:white;box-shadow:0 10px 24px rgba(20,88,212,.2)}
+    .admin-submit:hover{filter:brightness(1.12);transform:translateY(-1px)}
+    .admin-submit:disabled{opacity:.55;cursor:wait;transform:none}
+    .admin-message{display:none;margin-top:15px;padding:11px 13px;border:1px solid rgba(248,113,113,.25);border-radius:8px;background:rgba(127,29,29,.16);color:#fecaca;font-size:12px;line-height:1.6}
+    .admin-message.success{border-color:rgba(74,222,128,.25);background:rgba(20,83,45,.2);color:#bbf7d0}
+    .dashboard{display:none}
+    .dashboard-grid{display:grid;grid-template-columns:minmax(300px,.82fr) minmax(0,1.5fr);gap:20px;align-items:start}
+    .form-panel{padding:23px}
+    .form-panel h2{font-size:19px}
+    .form-panel .admin-muted{margin-bottom:17px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+    .form-grid .full{grid-column:1/-1}
+    .form-actions{display:flex;gap:9px}
+    .form-actions .admin-submit{flex:1}
+    .form-actions .admin-secondary{margin-top:22px}
+    .list-panel{padding:22px}
+    .list-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+    .list-head h2{margin:0;font:800 19px 'HONOR Sans',sans-serif}
+    .member-total{color:#a9ceff;font-size:11px}
+    .member-search{max-width:250px}
+    .admin-table-wrap{overflow-x:auto}
+    .admin-table{width:100%;border-collapse:collapse;min-width:460px}
+    .admin-table th{text-align:left;padding:12px 10px;border-bottom:1px solid rgba(137,178,241,.18);color:#7895bd;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+    .admin-table td{padding:13px 10px;border-bottom:1px solid rgba(137,178,241,.1);color:#dce7f8;font-size:12px;vertical-align:middle}
+    .member-cell{display:flex;align-items:center;gap:10px;min-width:175px}
+    .member-avatar{width:38px;height:38px;flex:0 0 38px;overflow:hidden;border-radius:8px;background:#0b2a5b;display:grid;place-items:center;color:#a9ceff;font-weight:800}
+    .member-avatar img{width:100%;height:100%;object-fit:cover}
+    .member-name{font-weight:700;color:#f5f8ff}
+    .member-sub{margin-top:4px;color:#8199bd;font-size:10px}
+    .row-actions{display:flex;gap:7px}
+    .admin-edit,.admin-delete{padding:7px 9px;border-radius:6px}
+    .admin-edit{background:rgba(37,99,235,.18);color:#a9ceff}
+    .admin-delete{background:rgba(185,28,28,.16);color:#fca5a5}
+    .admin-edit:hover{background:rgba(37,99,235,.32)}
+    .admin-delete:hover{background:rgba(185,28,28,.3)}
+    .empty-state{padding:40px 18px;text-align:center;color:#91a8cb;font-size:12px;line-height:1.7}
+    .empty-state strong{display:block;margin-bottom:7px;color:#f5f8ff;font:700 16px 'HONOR Sans',sans-serif}
+    .security-note{margin-top:18px;color:#7189ad;font-size:10px;line-height:1.7}
+    @media(max-width:900px){.dashboard-grid{grid-template-columns:1fr}.admin-top{align-items:flex-start;flex-direction:column}.admin-user{width:100%;justify-content:space-between}}
+    @media(max-width:560px){.admin-page{padding:125px 4% 65px}.login-panel{padding:25px 20px}.form-panel,.list-panel{padding:17px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.list-head{align-items:stretch;flex-direction:column}.member-search{max-width:none}}
+  </style>
+</head>
+<body>
+  <header class="site-header"><div data-include="navbar"></div></header>
+  <main class="admin-page">
+    <div class="admin-wrap">
+      <section id="login-view" class="admin-panel login-panel">
+        <img class="admin-logo" src="assets/icons/logowhite-02.png" alt="RCMU">
+        <span class="admin-eyebrow">Restricted access</span>
+        <h2>Members Admin</h2>
+        <p class="admin-muted">Sign in with your authorized RCMU administrator account to manage the members directory.</p>
+        <form id="login-form">
+          <label class="admin-label" for="login-email">Email address</label>
+          <input class="admin-input" id="login-email" type="email" autocomplete="username" placeholder="admin@example.com" required>
+          <label class="admin-label" for="login-password">Password</label>
+          <input class="admin-input" id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="admin-submit" id="login-button" type="submit">Sign in securely</button>
+          <div class="admin-message" id="login-message" role="alert"></div>
+        </form>
+        <p class="security-note">Access is restricted to accounts explicitly authorized in the RCMU Firebase project. There is no public sign-up option.</p>
+      </section>
+
+      <section id="dashboard-view" class="dashboard">
+        <header class="admin-top">
+          <div><span class="admin-eyebrow">RCMU · Control panel</span><h1>Members Management</h1><p>Add, update and manage the people in your Media Unit directory.</p></div>
+          <div class="admin-user"><span id="admin-email"></span><button class="admin-logout" id="logout-button" type="button">Sign out</button></div>
+        </header>
+        <div class="dashboard-grid">
+          <section class="admin-panel form-panel">
+            <h2 id="form-title">Add a member</h2>
+            <p class="admin-muted">Enter the member details below. Changes appear on the public Members page.</p>
+            <form id="member-form">
+              <input type="hidden" id="edit-id">
+              <div class="form-grid">
+                <div class="full"><label class="admin-label" for="member-name">Full name *</label><input class="admin-input" id="member-name" maxlength="100" required placeholder="Member's full name"></div>
+                <div class="full"><label class="admin-label" for="member-position">Position / Role</label><input class="admin-input" id="member-position" maxlength="80" placeholder="e.g. Editor, Member"></div>
+                <div class="full"><label class="admin-label" for="member-photo">Photo URL</label><input class="admin-input" id="member-photo" type="url" placeholder="https://..."></div>
+                <div><label class="admin-label" for="member-year">Year / Batch</label><input class="admin-input" id="member-year" maxlength="30" placeholder="2026"></div>
+                <div><label class="admin-label" for="member-team">Team / Section</label><input class="admin-input" id="member-team" maxlength="60" placeholder="Media Team"></div>
+                <div class="full"><label class="admin-label" for="member-order">Display order</label><input class="admin-input" id="member-order" type="number" min="0" max="9999" value="100"></div>
+              </div>
+              <div class="form-actions">
+                <button class="admin-submit" id="save-button" type="submit">Add member</button>
+                <button class="admin-secondary" id="cancel-edit" type="button" hidden>Cancel</button>
+              </div>
+              <div class="admin-message" id="form-message" role="status"></div>
+            </form>
+          </section>
+          <section class="admin-panel list-panel">
+            <div class="list-head">
+              <h2>All Members <span class="member-total" id="member-total">—</span></h2>
+              <input class="admin-input member-search" id="admin-search" type="search" placeholder="Search members..." aria-label="Search members">
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Member</th><th>Position</th><th>Actions</th></tr></thead>
+                <tbody id="member-rows"><tr><td colspan="3" class="empty-state">Loading members…</td></tr></tbody>
+              </table>
+            </div>
+            <p class="security-note">Member records are stored in the Firestore <strong>members</strong> collection.</p>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div data-include="footer"></div>
+  <script src="assets/js/navigation.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAPLZAjm78HtYiuwWKq1T7IjsbbotviTA",
+      authDomain: "rcmu-members.firebaseapp.com",
+      projectId: "rcmu-members",
+      storageBucket: "rcmu-members.firebasestorage.app",
+      messagingSenderId: "61853985643",
+      appId: "1:61853985643:web:d6c43690d952a5c75afa2e",
+      measurementId: "G-HG0HM7W4JC"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const $ = id => document.getElementById(id);
+    let members = [];
+    let authorized = false;
+
+    function message(element, text, success = false) {
+      element.textContent = text;
+      element.className = "admin-message" + (success ? " success" : "");
+      element.style.display = "block";
+    }
+    function hideMessage(element) { element.style.display = "none"; element.textContent = ""; }
+    function friendlyError(error) {
+      const code = error?.code || "";
+      if (code === "auth/invalid-credential" || code === "auth/invalid-login-credentials" || code === "auth/wrong-password" || code === "auth/user-not-found") return "Email or password is incorrect.";
+      if (code === "auth/too-many-requests") return "Too many attempts. Please wait and try again later.";
+      if (code === "auth/network-request-failed") return "Network error. Check your internet connection.";
+      if (code === "permission-denied" || code === "firestore/permission-denied") return "Permission denied. Check the RCMU Firestore security rules.";
+      return error?.message || "Something went wrong. Please try again.";
+    }
+    function setSignedIn(user) {
+      $("login-view").style.display = user ? "none" : "block";
+      $("dashboard-view").style.display = user && authorized ? "block" : "none";
+      $("admin-email").textContent = user?.email || "";
+    }
+    async function checkAdmin(user) {
+      const adminRef = doc(db, "admins", user.uid);
+      const adminSnap = await getDoc(adminRef);
+      return adminSnap.exists() && adminSnap.data().role === "admin" && adminSnap.data().active !== false;
+    }
+
+    $("login-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = $("login-button");
+      const notice = $("login-message");
+      hideMessage(notice);
+      button.disabled = true;
+      button.textContent = "Signing in…";
+      try {
+        await signInWithEmailAndPassword(auth, $("login-email").value.trim(), $("login-password").value);
+      } catch (error) {
+        message(notice, friendlyError(error));
+      } finally {
+        button.disabled = false;
+        button.textContent = "Sign in securely";
+      }
+    });
+
+    onAuthStateChanged(auth, async user => {
+      authorized = false;
+      if (!user) {
+        setSignedIn(null);
+        return;
+      }
+      $("login-view").style.display = "none";
+      $("dashboard-view").style.display = "none";
+      try {
+        authorized = await checkAdmin(user);
+        if (!authorized) {
+          await signOut(auth);
+          $("login-view").style.display = "block";
+          message($("login-message"), "This account is not authorized as an RCMU administrator. Contact the project owner.");
+          return;
+        }
+        setSignedIn(user);
+        await loadMembers();
+      } catch (error) {
+        console.error(error);
+        await signOut(auth);
+        $("login-view").style.display = "block";
+        message($("login-message"), "Unable to verify administrator access. Check the Firestore admins record and security rules.");
+      }
+    });
+
+    $("logout-button").addEventListener("click", () => signOut(auth));
+    $("admin-search").addEventListener("input", renderRows);
+
+    async function loadMembers() {
+      const body = $("member-rows");
+      body.innerHTML = '<tr><td colspan="3" class="empty-state">Loading members…</td></tr>';
+      try {
+        const snap = await getDocs(collection(db, "members"));
+        members = snap.docs.map(item => ({ id: item.id, ...item.data() }));
+        members.sort((a,b) => (Number(a.order) || 9999) - (Number(b.order) || 9999) || String(a.name || "").localeCompare(String(b.name || "")));
+        renderRows();
+      } catch (error) {
+        console.error(error);
+        body.innerHTML = '<tr><td colspan="3" class="empty-state">Could not load members. Check Firestore permissions.</td></tr>';
+      }
+    }
+
+    function renderRows() {
+      const term = $("admin-search").value.trim().toLowerCase();
+      const filtered = members.filter(m => [m.name,m.fullName,m.position,m.role,m.year,m.team].filter(Boolean).join(" ").toLowerCase().includes(term));
+      $("member-total").textContent = "(" + members.length + ")";
+      const body = $("member-rows");
+      body.replaceChildren();
+      if (!filtered.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 3;
+        td.className = "empty-state";
+        td.textContent = members.length ? "No matching members found." : "No members yet. Add your first member using the form.";
+        tr.append(td); body.append(tr); return;
+      }
+      filtered.forEach(member => {
+        const tr = document.createElement("tr");
+        const nameCell = document.createElement("td");
+        const memberCell = document.createElement("div"); memberCell.className = "member-cell";
+        const avatar = document.createElement("div"); avatar.className = "member-avatar";
+        const photo = member.photoURL || member.photoUrl || member.imageUrl || member.image || member.photo;
+        if (typeof photo === "string" && /^https:\/\//i.test(photo)) {
+          const img = document.createElement("img"); img.src = photo; img.alt = ""; img.loading = "lazy";
+          img.onerror = () => { avatar.textContent = String(member.name || "?").charAt(0).toUpperCase(); };
+          avatar.append(img);
+        } else avatar.textContent = String(member.name || "?").charAt(0).toUpperCase();
+        const info = document.createElement("div");
+        const name = document.createElement("div"); name.className = "member-name"; name.textContent = member.name || member.fullName || "Unnamed";
+        const sub = document.createElement("div"); sub.className = "member-sub"; sub.textContent = [member.year || member.batch,member.team || member.section].filter(Boolean).join(" · ");
+        info.append(name,sub); memberCell.append(avatar,info); nameCell.append(memberCell);
+        const roleCell = document.createElement("td"); roleCell.textContent = member.position || member.role || member.title || "Member";
+        const actionCell = document.createElement("td"); const actions = document.createElement("div"); actions.className = "row-actions";
+        const edit = document.createElement("button"); edit.type = "button"; edit.className = "admin-edit"; edit.textContent = "Edit"; edit.addEventListener("click",()=>startEdit(member));
+        const remove = document.createElement("button"); remove.type = "button"; remove.className = "admin-delete"; remove.textContent = "Delete"; remove.addEventListener("click",()=>removeMember(member));
+        actions.append(edit,remove); actionCell.append(actions); tr.append(nameCell,roleCell,actionCell); body.append(tr);
+      });
+    }
+
+    function startEdit(member) {
+      $("edit-id").value = member.id;
+      $("member-name").value = member.name || member.fullName || "";
+      $("member-position").value = member.position || member.role || member.title || "";
+      $("member-photo").value = member.photoURL || member.photoUrl || member.imageUrl || member.image || member.photo || "";
+      $("member-year").value = member.year || member.batch || "";
+      $("member-team").value = member.team || member.section || "";
+      $("member-order").value = Number.isFinite(Number(member.order)) ? member.order : 100;
+      $("form-title").textContent = "Edit member";
+      $("save-button").textContent = "Save changes";
+      $("cancel-edit").hidden = false;
+      hideMessage($("form-message"));
+      $("member-name").focus();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function resetForm() {
+      $("member-form").reset();
+      $("edit-id").value = "";
+      $("member-order").value = 100;
+      $("form-title").textContent = "Add a member";
+      $("save-button").textContent = "Add member";
+      $("cancel-edit").hidden = true;
+      hideMessage($("form-message"));
+    }
+    $("cancel-edit").addEventListener("click", resetForm);
+
+    $("member-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!auth.currentUser || !authorized) return;
+      const button = $("save-button");
+      const notice = $("form-message");
+      hideMessage(notice);
+      const name = $("member-name").value.trim();
+      const photoURL = $("member-photo").value.trim();
+      if (photoURL && !/^https:\/\//i.test(photoURL)) {
+        message(notice, "Please use a secure https:// photo URL.");
+        return;
+      }
+      const data = {
+        name,
+        position: $("member-position").value.trim() || "Member",
+        photoURL,
+        year: $("member-year").value.trim(),
+        team: $("member-team").value.trim(),
+        order: Number($("member-order").value) || 0,
+        updatedAt: serverTimestamp()
+      };
+      button.disabled = true;
+      button.textContent = "Saving…";
+      try {
+        const id = $("edit-id").value;
+        if (id) {
+          await updateDoc(doc(db,"members",id),data);
+          message(notice,"Member details updated successfully.",true);
+        } else {
+          data.createdAt = serverTimestamp();
+          await addDoc(collection(db,"members"),data);
+          message(notice,"New member added successfully.",true);
+        }
+        resetForm();
+        await loadMembers();
+        message(notice,id ? "Member details updated successfully." : "New member added successfully.",true);
+      } catch (error) {
+        console.error(error);
+        message(notice,friendlyError(error));
+      } finally {
+        button.disabled = false;
+        button.textContent = $("edit-id").value ? "Save changes" : "Add member";
+      }
+    });
+
+    async function removeMember(member) {
+      if (!auth.currentUser || !authorized) return;
+      const name = member.name || member.fullName || "this member";
+      if (!window.confirm("Delete " + name + " from the members directory? This cannot be undone.")) return;
+      try {
+        await deleteDoc(doc(db,"members",member.id));
+        if ($("edit-id").value === member.id) resetForm();
+        await loadMembers();
+      } catch (error) {
+        console.error(error);
+        window.alert(friendlyError(error));
+      }
+    }
+  </script>
+</body>
+</html>
