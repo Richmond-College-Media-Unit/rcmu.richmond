@@ -1,1 +1,5 @@
-.hero-content>*{animation:rise-in .8s both}.hero-content>*:nth-child(2){animation-delay:.12s}.hero-content>*:nth-child(3){animation-delay:.2s}.hero-content>*:nth-child(4){animation-delay:.3s}@keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.hero-content>*{animation:rcmu-rise .85s cubic-bezier(.2,.75,.25,1) both}.hero-content>*:nth-child(2){animation-delay:.12s}.hero-content>*:nth-child(3){animation-delay:.2s}.hero-content>*:nth-child(4){animation-delay:.3s}.hero-content>*:nth-child(5){animation-delay:.38s}
+@keyframes rcmu-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rcmu-glow{0%,100%{box-shadow:0 0 0 rgba(42,119,255,0)}50%{box-shadow:0 0 28px rgba(42,119,255,.16)}}
+.feature-card{animation:rcmu-glow 7s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
