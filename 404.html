@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#010615">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="The page you are looking for could not be found. Return to the Richmond College Media Unit homepage.">
+  <title>404 — Page Not Found | RCMU</title>
+  <link rel="icon" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <style>
+    .error-page{position:relative;isolation:isolate;min-height:calc(100svh - 112px);display:grid;place-items:center;overflow:hidden;padding:150px 22px 80px;background:radial-gradient(ellipse at 50% 38%,rgba(20,76,164,.28),transparent 42%),linear-gradient(145deg,#020b20 0%,#041638 54%,#010615 100%)}
+    .error-page:before,.error-page:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(111,169,255,.13);border-radius:50%;pointer-events:none}
+    .error-page:before{width:min(76vw,720px);aspect-ratio:1;box-shadow:0 0 0 45px rgba(94,151,239,.025),0 0 0 100px rgba(94,151,239,.018)}
+    .error-page:after{width:min(48vw,440px);aspect-ratio:1;border-color:rgba(111,169,255,.09)}
+    .error-content{width:min(680px,100%);text-align:center}
+    .error-mark{position:relative;display:inline-grid;place-items:center;margin:0 auto 24px}
+    .error-number{font:800 clamp(112px,25vw,220px)/.82 'HONOR Sans',sans-serif;letter-spacing:-.09em;color:#f4f8ff;text-shadow:0 12px 55px rgba(0,0,0,.38)}
+    .error-number span{color:#5b9cff}
+    .error-orbit{position:absolute;width:118%;height:38%;border:1px solid rgba(132,184,255,.55);border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 24px rgba(52,127,242,.15)}
+    .error-orbit:after{content:"";position:absolute;width:11px;height:11px;top:7%;right:16%;border-radius:50%;background:#8fc0ff;box-shadow:0 0 18px #4b94ff}
+    .error-kicker{display:block;margin-bottom:13px;color:#8dbbff;font-size:10px;font-weight:800;letter-spacing:.28em;text-transform:uppercase}
+    .error-content h1{margin:0 0 13px;color:#f5f8ff;font:800 clamp(25px,4vw,38px)/1.15 'HONOR Sans',sans-serif;letter-spacing:-.035em}
+    .error-content p{max-width:470px;margin:0 auto;color:#aebfda;font-size:14px;line-height:1.85}
+    .error-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .error-home,.error-back{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:11px;font:700 11px 'HONOR Sans',sans-serif;letter-spacing:.08em;transition:transform .2s,border-color .2s,background .2s}
+    .error-home{color:#fff;background:linear-gradient(135deg,#246be5,#10439e);box-shadow:0 12px 28px rgba(20,88,212,.25)}
+    .error-back{color:#dceaff;border:1px solid rgba(141,187,255,.28);background:rgba(8,29,67,.5)}
+    .error-home:hover,.error-back:hover{transform:translateY(-3px)}
+    .error-back:hover{border-color:rgba(141,187,255,.65);background:rgba(15,47,101,.65)}
+    .error-footnote{margin-top:36px!important;color:#7189ad!important;font-size:10px!important;letter-spacing:.13em;text-transform:uppercase}
+    @media(max-width:760px){.error-page{min-height:calc(100svh - 150px);padding:130px 20px 65px}.error-number{font-size:clamp(105px,31vw,170px)}.error-content p{font-size:13px}.error-actions{margin-top:25px}}
+    @media(prefers-reduced-motion:reduce){.error-home,.error-back{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="site-header"><div data-include="navbar"></div></header>
+  <main class="error-page">
+    <section class="error-content" aria-labelledby="error-title">
+      <div class="error-mark" aria-hidden="true">
+        <div class="error-number">4<span>0</span>4</div>
+        <div class="error-orbit"></div>
+      </div>
+      <span class="error-kicker">Error · 404</span>
+      <h1 id="error-title">Looks like you lost your way.</h1>
+      <p>The page you are looking for may have been moved, removed, or is temporarily unavailable. Let's get you back on track.</p>
+      <div class="error-actions">
+        <a class="error-home" href="index.html">Back to Home <span aria-hidden="true">↗</span></a>
+        <button class="error-back" type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">Go Back <span aria-hidden="true">←</span></button>
+      </div>
+      <p class="error-footnote">Richmond College Media Unit · Explore The Truth</p>
+    </section>
+  </main>
+  <div data-include="footer"></div>
+  <script src="assets/js/navigation.js"></script>
+</body>
+</html>
