@@ -117,3 +117,7 @@ body{font-family:'HONOR Sans',sans-serif;background:#010615}
  .site-footer{align-items:flex-start}
  .footer-brand{margin-bottom:4px}
 }
+
+/* Smaller Explore the Truth hero slogan */
+.hero h1.hero-slogan{font-size:clamp(21px,4.2vw,52px);letter-spacing:.01em;line-height:1.1}
+@media(max-width:760px){.hero h1.hero-slogan{font-size:clamp(17px,4.8vw,24px)}}
