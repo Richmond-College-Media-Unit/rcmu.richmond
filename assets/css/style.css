@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{color-scheme:dark;--navy:#06142f;--navy-deep:#030b1c;--navy-mid:#0a2050;--blue:#1458d4;--blue-bright:#3b82f6;--blue-soft:#8dbbff;--ice:#dceaff;--white:#f7faff;--muted:#a9bad5;--line:rgba(164,195,255,.17);--glass:rgba(7,25,58,.76);--shadow:0 22px 70px rgba(0,0,0,.28)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--navy-deep);color:var(--white);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}img{max-width:100%}::selection{background:#286be0;color:white}
 .site-header{position:absolute;z-index:30;top:20px;left:0;width:100%;padding:0 5.2%}.site-nav{min-height:76px;display:flex;align-items:center;gap:26px;padding:10px 17px 10px 21px;border:1px solid var(--line);border-radius:18px;background:var(--glass);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:0 12px 42px rgba(0,0,0,.22)}.nav-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}.nav-brand img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:13px;padding:3px}.nav-brand span{display:grid;line-height:1.05}.nav-brand strong{font:800 17px Manrope,sans-serif;letter-spacing:.12em}.nav-brand small{font-size:9px;letter-spacing:.18em;color:#91b9f6;margin-top:5px}.nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(11px,1.7vw,25px);margin:auto}.nav-150-logo{width:46px;height:46px;object-fit:contain;flex-shrink:0;margin-left:4px}
@@ -298,3 +298,11 @@ body{font-family:'HONOR Sans',sans-serif;background:#010615}
  .hero-kicker{font-size:clamp(19px,5.8vw,27px)}
  .hero h1.hero-slogan{font-size:clamp(16px,4.8vw,21px)}
 }
+
+
+/* RCMU global typography: use the locally hosted HONOR Sans family on every page */
+@font-face{font-family:'HONOR Sans';src:url('../fonts/HONORSans-Thin.ttf') format('truetype');font-style:normal;font-weight:100;font-display:swap}
+@font-face{font-family:'HONOR Sans';src:url('../fonts/HONORSans-ExtraLight.ttf') format('truetype');font-style:normal;font-weight:200;font-display:swap}
+@font-face{font-family:'HONOR Sans';src:url('../fonts/HONORSans-Light.ttf') format('truetype');font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:'HONOR Sans';src:url('../fonts/HONORSans-Heavy.ttf') format('truetype');font-style:normal;font-weight:900;font-display:swap}
+html,body,body *:not(svg):not(svg *){font-family:'HONOR Sans',sans-serif!important}
