@@ -190,7 +190,7 @@
     search.addEventListener("input", renderMembers);
 
     onSnapshot(collection(db, "members"), snapshot => {
-      allMembers = snapshot.docs.map(document => ({ id: document.id, ...document.data() }));
+      allMembers = snapshot.docs.filter(document => document.id !== "_system").map(document => ({ id: document.id, ...document.data() }));
       allMembers.sort((a, b) => {
         const orderA = Number.isFinite(Number(a.order)) ? Number(a.order) : 9999;
         const orderB = Number.isFinite(Number(b.order)) ? Number(b.order) : 9999;
