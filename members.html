@@ -56,7 +56,7 @@
     <div class="members-wrap">
       <header class="members-heading">
         <span class="members-eyebrow">Richmond College Media Unit</span>
-        <h1>Meet Our <span>Members</span></h1>
+        <h1><span>RCMU Members</span></h1>
         <p>The creative voices, dedicated students and talented individuals behind the stories of Richmond College.</p>
       </header>
       <div class="members-toolbar">
@@ -118,13 +118,10 @@
       card.className = "member-entry";
       const details = document.createElement("div");
       details.className = "member-details";
-      const roleLabel = document.createElement("span");
-      roleLabel.className = "member-role";
-      roleLabel.textContent = "Member";
       const heading = document.createElement("h2");
       const name = String(member.name || member.fullName || member.displayName || "RCMU Member").trim();
       heading.textContent = name;
-      details.append(roleLabel, heading);
+      details.append(heading);
       const meta = document.createElement("div");
       meta.className = "member-meta";
       meta.textContent = ["Grade " + (member.grade || "—"), "Index No. " + (member.indexNo || "—")].join(" · ");
