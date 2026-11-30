@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#02091b">
   <meta name="robots" content="noindex, nofollow">
-  <title>Members Admin | RCMU</title>
+  <title>Sign In | RCMU</title>
   <link rel="icon" href="assets/icons/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
@@ -21,7 +21,17 @@
     .admin-logout,.admin-secondary{min-height:40px;padding:0 15px;border:1px solid rgba(137,178,241,.25);border-radius:8px;background:rgba(8,29,67,.5);color:#dceaff}
     .admin-logout:hover,.admin-secondary:hover{border-color:#83b5ff;background:rgba(15,47,101,.7)}
     .admin-panel{border:1px solid rgba(117,166,245,.18);border-radius:16px;background:rgba(4,16,39,.8);box-shadow:0 20px 55px rgba(0,0,0,.2);overflow:hidden}
-    .login-panel{width:min(450px,100%);margin:30px auto;padding:34px}
+    .login-panel{width:min(900px,100%);margin:30px auto;padding:0;display:grid;grid-template-columns:1fr 1fr;min-height:510px;background:rgba(3,13,32,.94);border-color:rgba(116,169,255,.25);box-shadow:0 30px 90px rgba(0,0,0,.42)}
+    .login-brand{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:42px;background:linear-gradient(145deg,#0c3472 0%,#071b40 58%,#04132d 100%)}
+    .login-brand:before{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-150px;bottom:-175px;border:1px solid rgba(145,190,255,.2);border-radius:50%;box-shadow:0 0 0 35px rgba(145,190,255,.035),0 0 0 75px rgba(145,190,255,.025)}
+    .login-brand:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,transparent 35%,rgba(80,145,255,.09));pointer-events:none}
+    .login-brand-copy{margin-top:70px}.login-brand-copy h2{margin:14px 0;font:800 clamp(30px,4vw,43px)/1.08 'HONOR Sans',sans-serif;letter-spacing:-.045em}
+    .login-brand-copy p{max-width:310px;color:#b5cbed;font-size:13px;line-height:1.85}.login-brand-foot{color:#8eadd8;font-size:9px;letter-spacing:.17em;text-transform:uppercase}
+    .login-form-side{display:flex;flex-direction:column;justify-content:center;padding:48px}.login-form-side h2{margin:0 0 8px;font:800 25px 'HONOR Sans',sans-serif}
+    .login-form-side .admin-muted{margin-bottom:20px}.login-mark{width:54px;height:54px;object-fit:contain;margin-bottom:26px}
+    .login-panel .admin-submit{min-height:49px}
+    @media(max-width:700px){.login-panel{grid-template-columns:1fr;min-height:0}.login-brand{padding:27px 25px;min-height:260px}.login-brand-copy{margin-top:34px}.login-brand-copy h2{font-size:32px}.login-brand-foot{margin-top:30px}.login-form-side{padding:30px 25px}}
+    @media(max-width:560px){.login-panel{padding:0}.login-brand{min-height:225px}.login-form-side{padding:27px 21px}}
     .admin-logo{width:64px;height:64px;object-fit:contain;margin-bottom:22px}
     .login-panel h2,.form-panel h2{margin:0 0 8px;font:800 23px 'HONOR Sans',sans-serif}
     .admin-muted{margin:0 0 25px;color:#91a8cb;font-size:12px;line-height:1.7}
@@ -77,19 +87,20 @@
   <main class="admin-page">
     <div class="admin-wrap">
       <section id="login-view" class="admin-panel login-panel">
-        <img class="admin-logo" src="assets/icons/logowhite-02.png" alt="RCMU">
-        <span class="admin-eyebrow">Restricted access</span>
-        <h2>Members Admin</h2>
-        <p class="admin-muted">Sign in with any email and password account already registered in the RCMU Firebase Authentication project to manage the members directory.</p>
+        <div class="login-brand"><div><img class="admin-logo" src="assets/icons/logowhite-02.png" alt="RCMU"><span class="admin-eyebrow">Richmond College Media Unit</span>
+          <div class="login-brand-copy"><h2>Welcome<br>back.</h2><p>Your workspace for keeping the RCMU community connected and up to date.</p></div></div>
+          <div class="login-brand-foot">Explore The Truth · RCMU</div></div>
+        <div class="login-form-side"><span class="admin-eyebrow">Secure sign in</span><h2>Sign in to continue</h2>
+        <p class="admin-muted">Enter your account details to access the management workspace.</p>
         <form id="login-form">
           <label class="admin-label" for="login-email">Email address</label>
-          <input class="admin-input" id="login-email" type="email" autocomplete="username" placeholder="admin@example.com" required>
+          <input class="admin-input" id="login-email" type="email" autocomplete="username" placeholder="Enter your email address" required>
           <label class="admin-label" for="login-password">Password</label>
           <input class="admin-input" id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-          <button class="admin-submit" id="login-button" type="submit">Sign in securely</button>
+          <button class="admin-submit" id="login-button" type="submit">Continue to dashboard</button>
           <div class="admin-message" id="login-message" role="alert"></div>
         </form>
-        <p class="security-note">Every account listed in Firebase Authentication can access this dashboard. Accounts are created and managed in Firebase Console; there is no public sign-up option here.</p>
+        <p class="security-note">Access is available to registered accounts. If you need an account, contact the website administrator.</p></div>
       </section>
 
       <section id="dashboard-view" class="dashboard">
@@ -129,7 +140,7 @@
                 <tbody id="member-rows"><tr><td colspan="3" class="empty-state">Loading members…</td></tr></tbody>
               </table>
             </div>
-            <p class="security-note">Member records are stored in the Firestore <strong>members</strong> collection.</p>
+            <p class="security-note">Member profiles are displayed on the public directory.</p>
           </section>
         </div>
       </section>
@@ -140,7 +151,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-    import { getFirestore, collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDocs, addDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAPLZAjm78HtYiuwWKq1T7IjsbbotviTA",
@@ -170,7 +181,7 @@
       if (code === "auth/invalid-credential" || code === "auth/invalid-login-credentials" || code === "auth/wrong-password" || code === "auth/user-not-found") return "Email or password is incorrect.";
       if (code === "auth/too-many-requests") return "Too many attempts. Please wait and try again later.";
       if (code === "auth/network-request-failed") return "Network error. Check your internet connection.";
-      if (code === "permission-denied" || code === "firestore/permission-denied") return "Permission denied. Check the RCMU Firestore security rules.";
+      if (code === "permission-denied" || code === "firestore/permission-denied") return "Permission denied. Your account does not have permission to perform this action.";
       return error?.message || "Something went wrong. Please try again.";
     }
     function setSignedIn(user) {
@@ -197,7 +208,7 @@
         message(notice, friendlyError(error));
       } finally {
         button.disabled = false;
-        button.textContent = "Sign in securely";
+        button.textContent = "Continue to dashboard";
       }
     });
 
@@ -217,7 +228,7 @@
         console.error(error);
         await signOut(auth);
         $("login-view").style.display = "block";
-        message($("login-message"), "Unable to load the dashboard. Check your Firestore security rules and internet connection.");
+        message($("login-message"), "Unable to load the dashboard. Please check your connection and try again.");
       }
     });
 
@@ -234,7 +245,7 @@
         renderRows();
       } catch (error) {
         console.error(error);
-        body.innerHTML = '<tr><td colspan="3" class="empty-state">Could not load members. Check Firestore permissions.</td></tr>';
+        body.innerHTML = '<tr><td colspan="3" class="empty-state">Could not load members. Please try again.</td></tr>';
       }
     }
 
