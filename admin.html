@@ -108,7 +108,7 @@
         </header>
         <div class="dashboard-grid">
           <section class="admin-panel form-panel">
-            <h2 id="form-title">Add a member</h2>
+            <span id="form-title" hidden></span>
             <p class="admin-muted">Enter the member details below. Changes appear on the public Members page.</p>
             <form id="member-form">
               <input type="hidden" id="edit-id">
@@ -121,7 +121,7 @@
                 <div class="full"><label class="admin-label" for="member-order">Display order</label><input class="admin-input" id="member-order" type="number" min="0" max="9999" value="100"></div>
               </div>
               <div class="form-actions">
-                <button class="admin-submit" id="save-button" type="submit">Add member</button>
+                <button class="admin-submit" id="save-button" type="submit">Save member</button>
                 <button class="admin-secondary" id="cancel-edit" type="button" hidden>Cancel</button>
               </div>
               <div class="admin-message" id="form-message" role="status"></div>
@@ -367,7 +367,7 @@
         message(notice,friendlyError(error));
       } finally {
         button.disabled = false;
-        button.textContent = $("edit-id").value ? "Save changes" : "Add member";
+        button.textContent = $("edit-id").value ? "Save changes" : "Save member";
       }
     });
 
