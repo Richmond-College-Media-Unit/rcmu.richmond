@@ -80,7 +80,7 @@
         <img class="admin-logo" src="assets/icons/logowhite-02.png" alt="RCMU">
         <span class="admin-eyebrow">Restricted access</span>
         <h2>Members Admin</h2>
-        <p class="admin-muted">Sign in with your authorized RCMU administrator account to manage the members directory.</p>
+        <p class="admin-muted">Sign in with any email and password account already registered in the RCMU Firebase Authentication project to manage the members directory.</p>
         <form id="login-form">
           <label class="admin-label" for="login-email">Email address</label>
           <input class="admin-input" id="login-email" type="email" autocomplete="username" placeholder="admin@example.com" required>
@@ -89,7 +89,7 @@
           <button class="admin-submit" id="login-button" type="submit">Sign in securely</button>
           <div class="admin-message" id="login-message" role="alert"></div>
         </form>
-        <p class="security-note">Access is restricted to accounts explicitly authorized in the RCMU Firebase project. There is no public sign-up option.</p>
+        <p class="security-note">Every account listed in Firebase Authentication can access this dashboard. Accounts are created and managed in Firebase Console; there is no public sign-up option here.</p>
       </section>
 
       <section id="dashboard-view" class="dashboard">
@@ -178,10 +178,10 @@
       $("dashboard-view").style.display = user && authorized ? "block" : "none";
       $("admin-email").textContent = user?.email || "";
     }
-    async function checkAdmin(user) {
-      const adminRef = doc(db, "admins", user.uid);
-      const adminSnap = await getDoc(adminRef);
-      return adminSnap.exists() && adminSnap.data().role === "admin" && adminSnap.data().active !== false;
+    // Every account that successfully signs in through this Firebase project's
+    // Authentication provider is treated as an administrator for this dashboard.
+    function checkAdmin(user) {
+      return Boolean(user);
     }
 
     $("login-form").addEventListener("submit", async event => {
@@ -210,20 +210,14 @@
       $("login-view").style.display = "none";
       $("dashboard-view").style.display = "none";
       try {
-        authorized = await checkAdmin(user);
-        if (!authorized) {
-          await signOut(auth);
-          $("login-view").style.display = "block";
-          message($("login-message"), "This account is not authorized as an RCMU administrator. Contact the project owner.");
-          return;
-        }
+        authorized = checkAdmin(user);
         setSignedIn(user);
         await loadMembers();
       } catch (error) {
         console.error(error);
         await signOut(auth);
         $("login-view").style.display = "block";
-        message($("login-message"), "Unable to verify administrator access. Check the Firestore admins record and security rules.");
+        message($("login-message"), "Unable to load the dashboard. Check your Firestore security rules and internet connection.");
       }
     });
 
