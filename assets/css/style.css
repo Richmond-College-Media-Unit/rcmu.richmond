@@ -68,3 +68,20 @@ body{font-family:'HONOR Sans',sans-serif;background:#010615}
   .hero-kicker{font-size:clamp(18px,5vw,25px);letter-spacing:.07em}
   .hero h1.hero-slogan{font-size:clamp(19px,5.7vw,29px);letter-spacing:0}
 }
+
+/* Stronger emphasis on the full RCMU name */
+.hero-kicker{
+  font-size:clamp(32px,4.6vw,58px);
+  line-height:1.12;
+  letter-spacing:.075em;
+  font-weight:800;
+  margin-bottom:22px;
+}
+.hero h1.hero-slogan{
+  font-size:clamp(25px,4.2vw,54px);
+  line-height:1.1;
+}
+@media(max-width:760px){
+  .hero-kicker{font-size:clamp(22px,6.2vw,32px);letter-spacing:.045em;margin-bottom:17px}
+  .hero h1.hero-slogan{font-size:clamp(18px,5vw,25px)}
+}
