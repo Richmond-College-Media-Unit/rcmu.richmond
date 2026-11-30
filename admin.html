@@ -21,7 +21,7 @@
     .admin-logout,.admin-secondary{min-height:40px;padding:0 15px;border:1px solid rgba(137,178,241,.25);border-radius:8px;background:rgba(8,29,67,.5);color:#dceaff}
     .admin-logout:hover,.admin-secondary:hover{border-color:#83b5ff;background:rgba(15,47,101,.7)}
     .admin-panel{border:1px solid rgba(117,166,245,.18);border-radius:16px;background:rgba(4,16,39,.8);box-shadow:0 20px 55px rgba(0,0,0,.2);overflow:hidden}
-    .login-panel{width:min(960px,100%);margin:30px auto;padding:0;display:grid;grid-template-columns:1.02fr .98fr;min-height:530px;background:rgba(3,13,32,.96);border-color:rgba(116,169,255,.22);box-shadow:0 30px 90px rgba(0,0,0,.42)}
+    .login-panel{width:min(480px,100%);margin:30px auto;padding:0;display:block;min-height:0;background:rgba(3,13,32,.96);border-color:rgba(116,169,255,.22);box-shadow:0 30px 90px rgba(0,0,0,.42)}
     .login-brand{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:42px;background:linear-gradient(145deg,#0c3472 0%,#071b40 58%,#04132d 100%)}
     .login-brand:before{display:none}
     .login-brand:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(135deg,rgba(68,133,231,.12),transparent 55%);pointer-events:none}
@@ -88,9 +88,6 @@
   <main class="admin-page">
     <div class="admin-wrap">
       <section id="login-view" class="admin-panel login-panel">
-        <div class="login-brand"><div><img class="admin-logo" src="assets/icons/logowhite-02.png" alt="Richmond College Media Unit logo"><span class="admin-eyebrow">Richmond College Media Unit</span>
-          <div class="login-brand-copy"><h2>Welcome<br>back.</h2><p>Your RCMU workspace to manage members and keep the Media Unit community connected.</p></div></div>
-          <div class="login-brand-foot">Explore The Truth <span aria-hidden="true">·</span> Richmond College</div></div>
         <div class="login-form-side"><span class="admin-eyebrow">Admin portal</span><h2>Sign in to RCMU</h2>
         <p class="admin-muted">Use your registered administrator account to continue.</p>
         <form id="login-form">
