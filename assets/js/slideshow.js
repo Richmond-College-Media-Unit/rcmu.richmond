@@ -1,1 +1,32 @@
-document.addEventListener('DOMContentLoaded',()=>{const slides=[...document.querySelectorAll('.hero-slide')],dots=[...document.querySelectorAll('.slide-dot')],hero=document.querySelector('.hero');if(!slides.length)return;let current=0;const show=i=>{current=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle('active',n===current));dots.forEach((d,n)=>d.classList.toggle('active',n===current))};slides.forEach(s=>s.classList.remove('active'));dots.forEach(d=>d.classList.remove('active'));requestAnimationFrame(()=>show(0));dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));let timer=setInterval(()=>show(current+1),2200);hero?.addEventListener('mouseenter',()=>clearInterval(timer));hero?.addEventListener('mouseleave',()=>{clearInterval(timer);timer=setInterval(()=>show(current+1),2200)});});
+document.addEventListener('DOMContentLoaded', () => {
+  const slides = [...document.querySelectorAll('.hero-slide')];
+  const dots = [...document.querySelectorAll('.slide-dot')];
+
+  if (!slides.length) return;
+
+  let current = 0;
+
+  const show = (index) => {
+    current = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === current);
+    });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+    });
+  };
+
+  slides.forEach(slide => slide.classList.remove('active'));
+  dots.forEach(dot => dot.classList.remove('active'));
+
+  requestAnimationFrame(() => show(0));
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => show(index));
+  });
+
+  // Keep cycling forever, including from the final slide back to the first.
+  setInterval(() => show(current + 1), 2200);
+});
