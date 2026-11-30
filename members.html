@@ -110,68 +110,30 @@
       grid.append(state);
     }
 
-    function safeImageUrl(value) {
-      if (typeof value !== "string" || !value.trim()) return "";
-      const url = value.trim();
-      if (url.startsWith("/") || url.startsWith("./") || url.startsWith("../")) return url;
-      try {
-        const parsed = new URL(url);
-        return parsed.protocol === "https:" ? url : "";
-      } catch { return ""; }
-    }
-
     function createMemberCard(member) {
       const card = document.createElement("article");
       card.className = "member-entry";
-
-      const imageWrap = document.createElement("div");
-      imageWrap.className = "member-image";
-      const imageUrl = safeImageUrl(member.photoURL || member.photoUrl || member.imageUrl || member.image || member.photo);
-      const name = String(member.name || member.fullName || member.displayName || "RCMU Member").trim();
-      if (imageUrl) {
-        const img = document.createElement("img");
-        img.src = imageUrl;
-        img.alt = name;
-        img.loading = "lazy";
-        img.onerror = () => {
-          const fallback = document.createElement("div");
-          fallback.className = "member-image-fallback";
-          fallback.textContent = name.charAt(0).toUpperCase();
-          imageWrap.replaceChildren(fallback);
-        };
-        imageWrap.append(img);
-      } else {
-        const fallback = document.createElement("div");
-        fallback.className = "member-image-fallback";
-        fallback.textContent = name.charAt(0).toUpperCase();
-        imageWrap.append(fallback);
-      }
-
       const details = document.createElement("div");
       details.className = "member-details";
-      const role = String(member.position || member.role || member.title || member.category || "Member").trim();
       const roleLabel = document.createElement("span");
       roleLabel.className = "member-role";
-      roleLabel.textContent = role;
+      roleLabel.textContent = "Member";
       const heading = document.createElement("h2");
+      const name = String(member.name || member.fullName || member.displayName || "RCMU Member").trim();
       heading.textContent = name;
       details.append(roleLabel, heading);
-
-      const metaValue = [member.year || member.batch, member.section || member.team].filter(Boolean).join(" · ");
-      if (metaValue) {
-        const meta = document.createElement("div");
-        meta.className = "member-meta";
-        meta.textContent = String(metaValue);
-        details.append(meta);
-      }
-      card.append(imageWrap, details);
+      const meta = document.createElement("div");
+      meta.className = "member-meta";
+      meta.textContent = ["Grade " + (member.grade || "—"), "Index No. " + (member.indexNo || "—")].join(" · ");
+      details.append(meta);
+      card.append(details);
       return card;
     }
 
     function renderMembers() {
       const term = search.value.trim().toLowerCase();
       const filtered = allMembers.filter(member => {
-        const searchable = [member.name, member.fullName, member.displayName, member.position, member.role, member.title, member.category, member.year, member.batch, member.team, member.section].filter(Boolean).join(" ").toLowerCase();
+        const searchable = [member.name, member.fullName, member.displayName, member.role, member.grade, member.indexNo].filter(Boolean).join(" ").toLowerCase();
         return searchable.includes(term);
       });
       count.textContent = String(allMembers.length);
