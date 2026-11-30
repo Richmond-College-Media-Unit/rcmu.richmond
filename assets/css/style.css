@@ -53,3 +53,18 @@ body{font-family:'HONOR Sans',sans-serif;background:#010615}
  .section-grid{gap:15px}
  .feature-card{padding:25px;border-radius:18px}
 }
+
+/* Hero typography hierarchy: larger institution name, smaller slogan */
+.hero-kicker{
+  font-size:clamp(25px,3.3vw,42px);
+  letter-spacing:.10em;
+  margin-bottom:20px;
+}
+.hero h1.hero-slogan{
+  font-size:clamp(25px,5vw,60px);
+  letter-spacing:.015em;
+}
+@media(max-width:760px){
+  .hero-kicker{font-size:clamp(18px,5vw,25px);letter-spacing:.07em}
+  .hero h1.hero-slogan{font-size:clamp(19px,5.7vw,29px);letter-spacing:0}
+}
