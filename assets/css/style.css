@@ -278,3 +278,9 @@ body{font-family:'HONOR Sans',sans-serif;background:#010615}
 .hero-kicker{font-size:clamp(16px,2.45vw,34px);line-height:1.15}
 @media(max-width:760px){.hero-kicker{font-size:clamp(16px,4.25vw,24px)}}
 @media(max-width:420px){.hero-kicker{font-size:clamp(15px,4.5vw,21px)}}
+
+
+/* Increase the institution name emphasis once more */
+.hero-kicker{font-size:clamp(19px,3vw,42px);line-height:1.12}
+@media(max-width:760px){.hero-kicker{font-size:clamp(18px,4.8vw,28px)}}
+@media(max-width:420px){.hero-kicker{font-size:clamp(17px,5vw,24px)}}
