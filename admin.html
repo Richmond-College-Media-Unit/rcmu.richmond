@@ -108,20 +108,18 @@
         </header>
         <div class="dashboard-grid">
           <section class="admin-panel form-panel">
-            <span id="form-title" hidden></span>
+            <h2 id="form-title">Add a member</h2>
             <p class="admin-muted">Enter the member details below. Changes appear on the public Members page.</p>
             <form id="member-form">
               <input type="hidden" id="edit-id">
               <div class="form-grid">
                 <div class="full"><label class="admin-label" for="member-name">Full name *</label><input class="admin-input" id="member-name" maxlength="100" required placeholder="Member's full name"></div>
-                <div class="full"><label class="admin-label" for="member-position">Position / Role</label><input class="admin-input" id="member-position" maxlength="80" placeholder="e.g. Editor, Member"></div>
-                <div class="full"><label class="admin-label" for="member-photo">Photo URL</label><input class="admin-input" id="member-photo" type="url" placeholder="https://..."></div>
-                <div><label class="admin-label" for="member-year">Year / Batch</label><input class="admin-input" id="member-year" maxlength="30" placeholder="2026"></div>
-                <div><label class="admin-label" for="member-team">Team / Section</label><input class="admin-input" id="member-team" maxlength="60" placeholder="Media Team"></div>
-                <div class="full"><label class="admin-label" for="member-order">Display order</label><input class="admin-input" id="member-order" type="number" min="0" max="9999" value="100"></div>
+                <div class="full"><label class="admin-label">Role</label><input class="admin-input" value="Member" readonly></div>
+                <div><label class="admin-label" for="member-grade">Grade *</label><select class="admin-input" id="member-grade" required><option value="">Select grade</option><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option><option value="13">Grade 13</option></select></div>
+                <div><label class="admin-label" for="member-index">Index No. *</label><input class="admin-input" id="member-index" type="text" inputmode="numeric" maxlength="4" minlength="4" pattern="[0-9]{4}" required placeholder="4 digits"></div>
               </div>
               <div class="form-actions">
-                <button class="admin-submit" id="save-button" type="submit">Save member</button>
+                <button class="admin-submit" id="save-button" type="submit">Add member</button>
                 <button class="admin-secondary" id="cancel-edit" type="button" hidden>Cancel</button>
               </div>
               <div class="admin-message" id="form-message" role="status"></div>
@@ -239,6 +237,7 @@
 
     $("logout-button").addEventListener("click", () => signOut(auth));
     $("admin-search").addEventListener("input", renderRows);
+    $("member-index").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0,4); });
 
     // Create a hidden starter document after the first successful admin sign-in.
     // Firestore creates the members collection automatically when this document is written.
@@ -265,7 +264,7 @@
 
     function renderRows() {
       const term = $("admin-search").value.trim().toLowerCase();
-      const filtered = members.filter(m => [m.name,m.fullName,m.position,m.role,m.year,m.team].filter(Boolean).join(" ").toLowerCase().includes(term));
+      const filtered = members.filter(m => [m.name,m.fullName,m.role,m.grade,m.indexNo].filter(Boolean).join(" ").toLowerCase().includes(term));
       $("member-total").textContent = "(" + members.length + ")";
       const body = $("member-rows");
       body.replaceChildren();
@@ -281,18 +280,11 @@
         const tr = document.createElement("tr");
         const nameCell = document.createElement("td");
         const memberCell = document.createElement("div"); memberCell.className = "member-cell";
-        const avatar = document.createElement("div"); avatar.className = "member-avatar";
-        const photo = member.photoURL || member.photoUrl || member.imageUrl || member.image || member.photo;
-        if (typeof photo === "string" && /^https:\/\//i.test(photo)) {
-          const img = document.createElement("img"); img.src = photo; img.alt = ""; img.loading = "lazy";
-          img.onerror = () => { avatar.textContent = String(member.name || "?").charAt(0).toUpperCase(); };
-          avatar.append(img);
-        } else avatar.textContent = String(member.name || "?").charAt(0).toUpperCase();
         const info = document.createElement("div");
         const name = document.createElement("div"); name.className = "member-name"; name.textContent = member.name || member.fullName || "Unnamed";
-        const sub = document.createElement("div"); sub.className = "member-sub"; sub.textContent = [member.year || member.batch,member.team || member.section].filter(Boolean).join(" · ");
-        info.append(name,sub); memberCell.append(avatar,info); nameCell.append(memberCell);
-        const roleCell = document.createElement("td"); roleCell.textContent = member.position || member.role || member.title || "Member";
+        const sub = document.createElement("div"); sub.className = "member-sub"; sub.textContent = ["Grade " + (member.grade || "—"), "Index " + (member.indexNo || "—")].join(" · ");
+        info.append(name,sub); memberCell.append(info); nameCell.append(memberCell);
+        const roleCell = document.createElement("td"); roleCell.textContent = "Member";
         const actionCell = document.createElement("td"); const actions = document.createElement("div"); actions.className = "row-actions";
         const edit = document.createElement("button"); edit.type = "button"; edit.className = "admin-edit"; edit.textContent = "Edit"; edit.addEventListener("click",()=>startEdit(member));
         const remove = document.createElement("button"); remove.type = "button"; remove.className = "admin-delete"; remove.textContent = "Delete"; remove.addEventListener("click",()=>removeMember(member));
@@ -303,11 +295,8 @@
     function startEdit(member) {
       $("edit-id").value = member.id;
       $("member-name").value = member.name || member.fullName || "";
-      $("member-position").value = member.position || member.role || member.title || "";
-      $("member-photo").value = member.photoURL || member.photoUrl || member.imageUrl || member.image || member.photo || "";
-      $("member-year").value = member.year || member.batch || "";
-      $("member-team").value = member.team || member.section || "";
-      $("member-order").value = Number.isFinite(Number(member.order)) ? member.order : 100;
+      $("member-grade").value = String(member.grade || "");
+      $("member-index").value = String(member.indexNo || "");
       $("form-title").textContent = "Edit member";
       $("save-button").textContent = "Save changes";
       $("cancel-edit").hidden = false;
@@ -318,7 +307,6 @@
     function resetForm() {
       $("member-form").reset();
       $("edit-id").value = "";
-      $("member-order").value = 100;
       $("form-title").textContent = "Add a member";
       $("save-button").textContent = "Add member";
       $("cancel-edit").hidden = true;
@@ -333,18 +321,15 @@
       const notice = $("form-message");
       hideMessage(notice);
       const name = $("member-name").value.trim();
-      const photoURL = $("member-photo").value.trim();
-      if (photoURL && !/^https:\/\//i.test(photoURL)) {
-        message(notice, "Please use a secure https:// photo URL.");
-        return;
-      }
-      const data = {
+      const indexNo = $("member-index").value.trim();
+      if (!/^[0-9]{4}$/.test(indexNo)) {
+        message(notice, "Index No. must contain exactly 4 digits.");
+        $("member-index").focus();
+          const data = {
         name,
-        position: $("member-position").value.trim() || "Member",
-        photoURL,
-        year: $("member-year").value.trim(),
-        team: $("member-team").value.trim(),
-        order: Number($("member-order").value) || 0,
+        role: "Member",
+        grade: $("member-grade").value,
+        indexNo,
         updatedAt: serverTimestamp()
       };
       button.disabled = true;
@@ -367,7 +352,7 @@
         message(notice,friendlyError(error));
       } finally {
         button.disabled = false;
-        button.textContent = $("edit-id").value ? "Save changes" : "Save member";
+        button.textContent = $("edit-id").value ? "Save changes" : "Add member";
       }
     });
 
