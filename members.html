@@ -177,7 +177,7 @@
       count.textContent = String(allMembers.length);
       grid.replaceChildren();
       if (!allMembers.length) {
-        showState("No members added yet", "The member directory is ready. Member profiles will appear here once the RCMU admin adds them in Firestore.");
+        showState("No members added yet", "The member directory is ready. Member profiles will appear here as they are added to the directory.");
         return;
       }
       if (!filtered.length) {
@@ -198,11 +198,11 @@
       });
       renderMembers();
     }, error => {
-      console.error("Unable to load RCMU members from Firestore:", error);
+      console.error("Unable to load RCMU members:", error);
       if (error.code === "permission-denied") {
-        showState("Members are currently unavailable", "Firestore access is restricted. Please check the members collection read rules in the Firebase Console.");
+        showState("Members are currently unavailable", "The member directory is temporarily unavailable. Please try again later.");
       } else {
-        showState("Unable to load members", "Please check your connection and make sure Cloud Firestore has been created for the rcmu-members project.");
+        showState("Unable to load members", "Please check your internet connection and try again later.");
       }
     });
   </script>
