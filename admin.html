@@ -79,6 +79,19 @@
     .empty-state{padding:40px 18px;text-align:center;color:#91a8cb;font-size:12px;line-height:1.7}
     .empty-state strong{display:block;margin-bottom:7px;color:#f5f8ff;font:700 16px 'HONOR Sans',sans-serif}
     .security-note{margin-top:18px;color:#7189ad;font-size:10px;line-height:1.7}
+    .confirm-overlay{position:fixed;inset:0;z-index:9999;display:none;place-items:center;padding:20px;background:rgba(0,5,18,.76);backdrop-filter:blur(9px)}
+    .confirm-overlay.is-open{display:grid}
+    .confirm-dialog{width:min(420px,100%);padding:27px;border:1px solid rgba(133,180,255,.24);border-radius:17px;background:linear-gradient(145deg,#0a2048,#04112b);box-shadow:0 28px 90px rgba(0,0,0,.55);animation:confirmIn .18s ease-out}
+    @keyframes confirmIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .confirm-icon{width:43px;height:43px;display:grid;place-items:center;margin-bottom:17px;border:1px solid rgba(248,113,113,.25);border-radius:12px;background:rgba(127,29,29,.2);color:#fca5a5;font-size:21px}
+    .confirm-dialog h2{margin:0 0 9px;color:#f5f8ff;font:800 21px 'HONOR Sans',sans-serif}
+    .confirm-dialog p{margin:0;color:#a9bad5;font-size:13px;line-height:1.75}
+    .confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:25px}
+    .confirm-cancel,.confirm-delete{min-height:42px;padding:0 16px;border-radius:8px;font:700 11px 'HONOR Sans',sans-serif;cursor:pointer}
+    .confirm-cancel{border:1px solid rgba(137,178,241,.25);background:rgba(8,29,67,.5);color:#dceaff}
+    .confirm-delete{border:1px solid rgba(248,113,113,.2);background:linear-gradient(135deg,#dc4545,#a91f35);color:#fff}
+    .confirm-delete:disabled{opacity:.6;cursor:wait}
+
     @media(max-width:900px){.dashboard-grid{grid-template-columns:1fr}.admin-top{align-items:flex-start;flex-direction:column}.admin-user{width:100%;justify-content:space-between}}
     @media(max-width:560px){.admin-page{padding:125px 4% 65px}.login-panel{padding:25px 20px}.form-panel,.list-panel{padding:17px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.list-head{align-items:stretch;flex-direction:column}.member-search{max-width:none}}
   </style>
@@ -142,6 +155,17 @@
       </section>
     </div>
   </main>
+  <div class="confirm-overlay" id="delete-confirm" aria-hidden="true">
+    <section class="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" aria-describedby="delete-description">
+      <div class="confirm-icon" aria-hidden="true">!</div>
+      <h2 id="delete-title">Delete member?</h2>
+      <p id="delete-description">Are you sure you want to delete this member from the directory? This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="confirm-cancel" id="cancel-delete" type="button">Cancel</button>
+        <button class="confirm-delete" id="confirm-delete-button" type="button">Delete member</button>
+      </div>
+    </section>
+  </div>
   <div data-include="footer"></div>
   <script src="assets/js/navigation.js"></script>
   <script type="module">
@@ -358,19 +382,48 @@
       }
     });
 
-    async function removeMember(member) {
+    let pendingDeleteMember = null;
+    const deleteModal = $("delete-confirm");
+    const deleteButton = $("confirm-delete-button");
+    function closeDeleteModal() {
+      deleteModal.classList.remove("is-open");
+      deleteModal.setAttribute("aria-hidden","true");
+      pendingDeleteMember = null;
+      deleteButton.disabled = false;
+      deleteButton.textContent = "Delete member";
+    }
+    function removeMember(member) {
       if (!auth.currentUser || !authorized) return;
-      const name = member.name || member.fullName || "this member";
-      if (!window.confirm("Delete " + name + " from the members directory? This cannot be undone.")) return;
+      pendingDeleteMember = member;
+      $("delete-description").textContent = 'Are you sure you want to delete "' + (member.name || member.fullName || "this member") + '" from the members directory? This action cannot be undone.';
+      deleteModal.classList.add("is-open");
+      deleteModal.setAttribute("aria-hidden","false");
+      $("cancel-delete").focus();
+    }
+    $("cancel-delete").addEventListener("click", closeDeleteModal);
+    deleteModal.addEventListener("click", event => {
+      if (event.target === deleteModal) closeDeleteModal();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && deleteModal.classList.contains("is-open")) closeDeleteModal();
+    });
+    deleteButton.addEventListener("click", async () => {
+      if (!pendingDeleteMember || !auth.currentUser || !authorized) return;
+      const member = pendingDeleteMember;
+      deleteButton.disabled = true;
+      deleteButton.textContent = "Deleting…";
       try {
         await deleteDoc(doc(db,"members",member.id));
         if ($("edit-id").value === member.id) resetForm();
         await loadMembers();
+        closeDeleteModal();
       } catch (error) {
         console.error(error);
-        window.alert(friendlyError(error));
+        $("delete-description").textContent = friendlyError(error);
+        deleteButton.disabled = false;
+        deleteButton.textContent = "Try again";
       }
-    }
+    });
   </script>
 </body>
 </html>
