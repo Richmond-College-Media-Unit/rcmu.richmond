@@ -204,3 +204,23 @@ body{font-family:'HONOR Sans',sans-serif;background:#010615}
   .hero-kicker{font-size:clamp(23px,7.3vw,31px)}
   .hero h1.hero-slogan{font-size:clamp(30px,9.2vw,39px)}
 }
+
+
+/* Refined smaller homepage hero typography */
+.hero-kicker{
+  font-size:clamp(24px,4.1vw,54px);
+  line-height:1.12;
+  margin-bottom:14px;
+}
+.hero h1.hero-slogan{
+  font-size:clamp(30px,5vw,66px);
+  line-height:1.06;
+}
+@media(max-width:760px){
+  .hero-kicker{font-size:clamp(21px,6vw,35px);margin-bottom:12px}
+  .hero h1.hero-slogan{font-size:clamp(27px,7.2vw,44px)}
+}
+@media(max-width:420px){
+  .hero-kicker{font-size:clamp(19px,6.4vw,27px)}
+  .hero h1.hero-slogan{font-size:clamp(24px,7.6vw,33px)}
+}
