@@ -250,3 +250,25 @@ body{font-family:'HONOR Sans',sans-serif;background:#010615}
   .hero-kicker{font-size:clamp(15px,4.8vw,22px)}
   .hero h1.hero-slogan{font-size:clamp(19px,6vw,27px)}
 }
+
+
+/* Reduced hero text size — Media Unit of Richmond College */
+.hero-kicker{
+  font-size:clamp(14px,2.2vw,30px);
+  line-height:1.15;
+  letter-spacing:.045em;
+  margin-bottom:12px;
+}
+.hero h1.hero-slogan{
+  font-size:clamp(20px,3.1vw,40px);
+  line-height:1.08;
+  letter-spacing:0;
+}
+@media(max-width:760px){
+  .hero-kicker{font-size:clamp(15px,4vw,22px);letter-spacing:.025em;margin-bottom:10px}
+  .hero h1.hero-slogan{font-size:clamp(19px,5.2vw,28px)}
+}
+@media(max-width:420px){
+  .hero-kicker{font-size:clamp(14px,4.2vw,19px)}
+  .hero h1.hero-slogan{font-size:clamp(18px,5vw,24px)}
+}
