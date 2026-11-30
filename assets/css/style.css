@@ -121,3 +121,49 @@ body{font-family:'HONOR Sans',sans-serif;background:#010615}
 /* Smaller Explore the Truth hero slogan */
 .hero h1.hero-slogan{font-size:clamp(21px,4.2vw,52px);letter-spacing:.01em;line-height:1.1}
 @media(max-width:760px){.hero h1.hero-slogan{font-size:clamp(17px,4.8vw,24px)}}
+
+
+/* Logo clarity and responsive sizing across desktop, tablet and mobile */
+.nav-brand img,
+.footer-brand img,
+.hero-logos img{
+  display:block;
+  flex:0 0 auto;
+  object-fit:contain;
+  object-position:center;
+  max-width:none;
+  image-rendering:auto;
+  -webkit-transform:translateZ(0);
+  transform:translateZ(0);
+}
+.nav-brand img{
+  width:clamp(48px,4.2vw,64px);
+  height:clamp(48px,4.2vw,64px);
+}
+.hero-logos{
+  width:100%;
+  gap:clamp(24px,5vw,76px);
+}
+.hero-logos .hero-logo{
+  width:clamp(104px,12vw,172px);
+  height:clamp(104px,12vw,172px);
+  object-fit:contain;
+  filter:drop-shadow(0 12px 28px rgba(0,0,0,.42));
+}
+.footer-brand img{
+  width:clamp(44px,3.8vw,56px);
+  height:clamp(44px,3.8vw,56px);
+}
+@media(max-width:760px){
+  .nav-brand img{width:48px;height:48px}
+  .hero-logos{gap:clamp(20px,7vw,34px);margin-bottom:28px}
+  .hero-logos .hero-logo{width:clamp(88px,25vw,116px);height:clamp(88px,25vw,116px)}
+  .footer-brand img{width:48px;height:48px}
+}
+@media(max-width:380px){
+  .hero-logos{gap:16px}
+  .hero-logos .hero-logo{width:82px;height:82px}
+}
+@media(min-width:1500px){
+  .hero-logos .hero-logo{width:180px;height:180px}
+}
