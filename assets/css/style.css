@@ -284,3 +284,16 @@ body{font-family:'HONOR Sans',sans-serif;background:#010615}
 .hero-kicker{font-size:clamp(19px,3vw,42px);line-height:1.12}
 @media(max-width:760px){.hero-kicker{font-size:clamp(18px,4.8vw,28px)}}
 @media(max-width:420px){.hero-kicker{font-size:clamp(17px,5vw,24px)}}
+
+
+/* Final hero typography balance: stronger institution name, smaller slogan */
+.hero-kicker{font-size:clamp(23px,3.7vw,50px);line-height:1.1;letter-spacing:.035em}
+.hero h1.hero-slogan{font-size:clamp(18px,2.8vw,36px);line-height:1.08}
+@media(max-width:760px){
+ .hero-kicker{font-size:clamp(21px,5.7vw,32px);line-height:1.12}
+ .hero h1.hero-slogan{font-size:clamp(17px,4.5vw,24px)}
+}
+@media(max-width:420px){
+ .hero-kicker{font-size:clamp(19px,5.8vw,27px)}
+ .hero h1.hero-slogan{font-size:clamp(16px,4.8vw,21px)}
+}
