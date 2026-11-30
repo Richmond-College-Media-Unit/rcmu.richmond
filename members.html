@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#02091b">
+  <meta name="description" content="Meet the members of the Richmond College Media Unit.">
+  <title>Our Members | RCMU</title>
+  <link rel="icon" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <style>
+    .members-page{min-height:75vh;padding:155px 6% 100px;background:linear-gradient(180deg,#06132d 0%,#020817 100%);color:#f7faff}
+    .members-wrap{width:min(1160px,100%);margin:auto}
+    .members-heading{text-align:center;margin:0 auto 42px}
+    .members-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(133,180,255,.2);border-radius:99px;background:rgba(38,91,167,.16);color:#a9ceff;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    .members-eyebrow:before,.members-eyebrow:after{content:"";width:15px;height:1px;background:#6da9ff}
+    .members-heading h1{font:800 clamp(38px,5vw,62px)/1.08 'HONOR Sans',sans-serif;letter-spacing:-.05em;margin:18px 0 13px}
+    .members-heading h1 span{color:#83b5ff}
+    .members-heading p{max-width:590px;margin:0 auto;color:#a9bad5;font-size:14px;line-height:1.8}
+    .members-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 27px;padding:15px;border:1px solid rgba(117,166,245,.16);border-radius:14px;background:rgba(5,20,48,.7)}
+    .members-count{color:#9eb5d8;font-size:11px;letter-spacing:.06em}
+    .members-count strong{color:#f3f7ff;font-size:15px;margin-right:5px}
+    .members-search{width:min(310px,100%);height:43px;padding:0 14px;border:1px solid rgba(133,180,255,.2);border-radius:9px;outline:none;background:rgba(2,10,28,.75);color:#f7faff;font:13px 'HONOR Sans',sans-serif}
+    .members-search::placeholder{color:#7189ad}
+    .members-search:focus{border-color:#5d9df4;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+    .members-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .member-entry{position:relative;min-width:0;overflow:hidden;border:1px solid rgba(117,166,245,.2);border-radius:17px;background:linear-gradient(145deg,rgba(9,33,77,.9),rgba(3,13,34,.98));box-shadow:0 16px 42px rgba(0,0,0,.22);transition:transform .25s,border-color .25s,box-shadow .25s}
+    .member-entry:hover{transform:translateY(-5px);border-color:rgba(132,184,255,.58);box-shadow:0 23px 48px rgba(0,0,0,.32)}
+    .member-image{position:relative;aspect-ratio:4/4.15;overflow:hidden;background:linear-gradient(145deg,#0c2b61,#06132c)}
+    .member-image:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(180deg,transparent,rgba(2,8,24,.35));pointer-events:none}
+    .member-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .45s}
+    .member-entry:hover .member-image img{transform:scale(1.035)}
+    .member-image-fallback{height:100%;display:grid;place-items:center;color:#8dbbff;font:800 54px 'HONOR Sans',sans-serif;background:radial-gradient(circle at 50% 35%,rgba(42,111,216,.32),transparent 58%),#061630}
+    .member-details{padding:18px 18px 20px}
+    .member-role{display:inline-flex;max-width:100%;padding:6px 9px;margin-bottom:10px;border:1px solid rgba(127,177,255,.27);border-radius:5px;background:rgba(29,81,155,.25);color:#a9ceff;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .member-details h2{margin:0;color:#f7faff;font:700 18px/1.35 'HONOR Sans',sans-serif;overflow-wrap:anywhere}
+    .member-meta{margin-top:8px;color:#8fa7cb;font-size:11px;line-height:1.6}
+    .members-state{grid-column:1/-1;min-height:230px;display:grid;place-items:center;padding:35px;text-align:center;border:1px dashed rgba(127,177,255,.25);border-radius:16px;background:rgba(4,17,42,.45);color:#a9bad5}
+    .members-state strong{display:block;margin-bottom:9px;color:#f2f7ff;font:700 19px 'HONOR Sans',sans-serif}
+    .members-state p{max-width:440px;margin:0;font-size:13px;line-height:1.8}
+    .members-loader{width:26px;height:26px;margin:0 auto 14px;border:2px solid rgba(125,177,255,.2);border-top-color:#70aaff;border-radius:50%;animation:memberSpin .8s linear infinite}
+    @keyframes memberSpin{to{transform:rotate(360deg)}}
+    .members-footnote{margin-top:35px;text-align:center;color:#6f86a9;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+    @media(max-width:850px){.members-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}}
+    @media(max-width:560px){.members-page{padding:125px 5% 70px}.members-heading{margin-bottom:30px}.members-toolbar{align-items:stretch;flex-direction:column;padding:12px}.members-search{width:100%}.members-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.member-entry{border-radius:13px}.member-details{padding:13px 11px 15px}.member-role{font-size:7px;letter-spacing:.07em;padding:5px 6px;margin-bottom:7px}.member-details h2{font-size:13px}.member-meta{font-size:10px}.members-state{min-height:190px;padding:24px 15px}}
+    @media(prefers-reduced-motion:reduce){.member-entry,.member-image img{transition:none}.members-loader{animation:none}}
+  </style>
+</head>
+<body>
+  <header class="site-header"><div data-include="navbar"></div></header>
+  <main class="members-page">
+    <div class="members-wrap">
+      <header class="members-heading">
+        <span class="members-eyebrow">Richmond College Media Unit</span>
+        <h1>Meet Our <span>Members</span></h1>
+        <p>The creative voices, dedicated students and talented individuals behind the stories of Richmond College.</p>
+      </header>
+      <div class="members-toolbar">
+        <div class="members-count" aria-live="polite"><strong id="member-count">—</strong> members</div>
+        <input class="members-search" id="member-search" type="search" placeholder="Search members..." aria-label="Search members">
+      </div>
+      <section class="members-grid" id="members-grid" aria-label="RCMU members" aria-live="polite">
+        <div class="members-state"><div><div class="members-loader"></div><strong>Loading members</strong><p>Connecting to the RCMU members directory…</p></div></div>
+      </section>
+      <div class="members-footnote">Richmond College Media Unit · Explore The Truth</div>
+    </div>
+  </main>
+  <div data-include="footer"></div>
+  <script src="assets/js/navigation.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAPLZAjm78HtYiuwWKq1T7IjsbbotviTA",
+      authDomain: "rcmu-members.firebaseapp.com",
+      projectId: "rcmu-members",
+      storageBucket: "rcmu-members.firebasestorage.app",
+      messagingSenderId: "61853985643",
+      appId: "1:61853985643:web:d6c43690d952a5c75afa2e",
+      measurementId: "G-HG0HM7W4JC"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (error) { console.info("Firebase Analytics is unavailable in this browser context.", error); }
+    const db = getFirestore(app);
+    const grid = document.getElementById("members-grid");
+    const count = document.getElementById("member-count");
+    const search = document.getElementById("member-search");
+    let allMembers = [];
+
+    function showState(title, message, loading = false) {
+      grid.replaceChildren();
+      const state = document.createElement("div");
+      state.className = "members-state";
+      const inner = document.createElement("div");
+      if (loading) {
+        const spinner = document.createElement("div");
+        spinner.className = "members-loader";
+        inner.append(spinner);
+      }
+      const heading = document.createElement("strong");
+      heading.textContent = title;
+      const paragraph = document.createElement("p");
+      paragraph.textContent = message;
+      inner.append(heading, paragraph);
+      state.append(inner);
+      grid.append(state);
+    }
+
+    function safeImageUrl(value) {
+      if (typeof value !== "string" || !value.trim()) return "";
+      const url = value.trim();
+      if (url.startsWith("/") || url.startsWith("./") || url.startsWith("../")) return url;
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" ? url : "";
+      } catch { return ""; }
+    }
+
+    function createMemberCard(member) {
+      const card = document.createElement("article");
+      card.className = "member-entry";
+
+      const imageWrap = document.createElement("div");
+      imageWrap.className = "member-image";
+      const imageUrl = safeImageUrl(member.photoURL || member.photoUrl || member.imageUrl || member.image || member.photo);
+      const name = String(member.name || member.fullName || member.displayName || "RCMU Member").trim();
+      if (imageUrl) {
+        const img = document.createElement("img");
+        img.src = imageUrl;
+        img.alt = name;
+        img.loading = "lazy";
+        img.onerror = () => {
+          const fallback = document.createElement("div");
+          fallback.className = "member-image-fallback";
+          fallback.textContent = name.charAt(0).toUpperCase();
+          imageWrap.replaceChildren(fallback);
+        };
+        imageWrap.append(img);
+      } else {
+        const fallback = document.createElement("div");
+        fallback.className = "member-image-fallback";
+        fallback.textContent = name.charAt(0).toUpperCase();
+        imageWrap.append(fallback);
+      }
+
+      const details = document.createElement("div");
+      details.className = "member-details";
+      const role = String(member.position || member.role || member.title || member.category || "Member").trim();
+      const roleLabel = document.createElement("span");
+      roleLabel.className = "member-role";
+      roleLabel.textContent = role;
+      const heading = document.createElement("h2");
+      heading.textContent = name;
+      details.append(roleLabel, heading);
+
+      const metaValue = [member.year || member.batch, member.section || member.team].filter(Boolean).join(" · ");
+      if (metaValue) {
+        const meta = document.createElement("div");
+        meta.className = "member-meta";
+        meta.textContent = String(metaValue);
+        details.append(meta);
+      }
+      card.append(imageWrap, details);
+      return card;
+    }
+
+    function renderMembers() {
+      const term = search.value.trim().toLowerCase();
+      const filtered = allMembers.filter(member => {
+        const searchable = [member.name, member.fullName, member.displayName, member.position, member.role, member.title, member.category, member.year, member.batch, member.team, member.section].filter(Boolean).join(" ").toLowerCase();
+        return searchable.includes(term);
+      });
+      count.textContent = String(allMembers.length);
+      grid.replaceChildren();
+      if (!allMembers.length) {
+        showState("No members added yet", "The member directory is ready. Member profiles will appear here once the RCMU admin adds them in Firestore.");
+        return;
+      }
+      if (!filtered.length) {
+        showState("No matching members", "Try another name, role or team.");
+        return;
+      }
+      filtered.forEach(member => grid.append(createMemberCard(member)));
+    }
+
+    search.addEventListener("input", renderMembers);
+
+    onSnapshot(collection(db, "members"), snapshot => {
+      allMembers = snapshot.docs.map(document => ({ id: document.id, ...document.data() }));
+      allMembers.sort((a, b) => {
+        const orderA = Number.isFinite(Number(a.order)) ? Number(a.order) : 9999;
+        const orderB = Number.isFinite(Number(b.order)) ? Number(b.order) : 9999;
+        return orderA - orderB || String(a.name || a.fullName || "").localeCompare(String(b.name || b.fullName || ""));
+      });
+      renderMembers();
+    }, error => {
+      console.error("Unable to load RCMU members from Firestore:", error);
+      if (error.code === "permission-denied") {
+        showState("Members are currently unavailable", "Firestore access is restricted. Please check the members collection read rules in the Firebase Console.");
+      } else {
+        showState("Unable to load members", "Please check your connection and make sure Cloud Firestore has been created for the rcmu-members project.");
+      }
+    });
+  </script>
+</body>
+</html>
