@@ -167,3 +167,7 @@ body{font-family:'HONOR Sans',sans-serif;background:#010615}
 @media(min-width:1500px){
   .hero-logos .hero-logo{width:180px;height:180px}
 }
+
+
+/* Homepage hero headings use sentence case */
+.hero-kicker{text-transform:none!important}
