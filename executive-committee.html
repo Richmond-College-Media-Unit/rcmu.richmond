@@ -31,11 +31,8 @@
     .member-info{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:38px 18px 20px;text-align:left}
     .member-role{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border:1px solid rgba(155,197,255,.38);border-radius:5px;background:rgba(28,83,158,.52);color:#d2e5ff;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-bottom:9px;backdrop-filter:blur(9px)}
     .member-info h2{font:700 19px/1.35 'HONOR Sans',sans-serif;color:#fff;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.55)}
-    .organizers-title{display:flex;align-items:center;justify-content:center;gap:16px;font:800 21px 'HONOR Sans',sans-serif;color:#f7faff;margin:62px 0 24px;text-align:center}
-    .organizers-title:before,.organizers-title:after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,#5c94e8)}
-    .organizers-title:after{transform:rotate(180deg)}
     @media(max-width:850px){.committee-grid,.organizers-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
-    @media(max-width:560px){.committee-page{padding:125px 5% 70px}.committee-heading{margin-bottom:34px}.committee-grid,.organizers-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.member-card{width:100%;border-radius:14px}.member-info{padding:28px 10px 12px}.member-role{font-size:7px;letter-spacing:.07em;padding:5px 6px;margin-bottom:6px}.member-info h2{font-size:13px}.organizers-title{margin:44px 0 20px}}
+    @media(max-width:560px){.committee-page{padding:125px 5% 70px}.committee-heading{margin-bottom:34px}.committee-grid,.organizers-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.member-card{width:100%;border-radius:14px}.member-info{padding:28px 10px 12px}.member-role{font-size:7px;letter-spacing:.07em;padding:5px 6px;margin-bottom:6px}.member-info h2{font-size:13px}}
     @media(prefers-reduced-motion:reduce){.member-card,.member-photo img{transition:none}}
   </style>
 </head>
@@ -48,23 +45,21 @@
         <h1>Executive Committee</h1>
         <p>The students leading, supporting and bringing the Media Unit's work to life.</p>
       </header>
-      <h2 class="organizers-title">Leadership</h2>
-      <section class="committee-grid" aria-label="Executive committee leaders">
-        <article class="member-card">
-          <div class="member-photo"><img src="assets/images/team/TKemika.png" alt="Thisaga Kemika" loading="lazy"></div>
-          <div class="member-info"><span class="member-role">President</span><h2>Thisaga Kemika</h2></div>
-        </article>
+      <section class="committee-grid" aria-label="Executive committee">
         <article class="member-card">
           <div class="member-photo"><img src="assets/images/team/Malithu.jpg" alt="Malithu Minrutha" loading="lazy"></div>
           <div class="member-info"><span class="member-role">Secretary</span><h2>Malithu Minrutha</h2></div>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><img src="assets/images/team/TKemika.png" alt="Thisaga Kemika" loading="lazy"></div>
+          <div class="member-info"><span class="member-role">President</span><h2>Thisaga Kemika</h2></div>
         </article>
         <article class="member-card">
           <div class="member-photo"><img src="assets/images/team/Chamal.jpg" alt="Chamal Dilanka" loading="lazy"></div>
           <div class="member-info"><span class="member-role">Assistant Secretary</span><h2>Chamal Dilanka</h2></div>
         </article>
       </section>
-      <h2 class="organizers-title">Chief Organizers</h2>
-      <section class="organizers-grid" aria-label="Chief organizers">
+      <section class="organizers-grid" aria-label="Executive committee members">
         <article class="member-card">
           <div class="member-photo"><img src="assets/images/team/Bhashana.jpg" alt="Bhashana Jayawardhane" loading="lazy"></div>
           <div class="member-info"><span class="member-role">Chief Organizer</span><h2>Bhashana Jayawardhane</h2></div>
