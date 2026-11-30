@@ -25,6 +25,9 @@
     .members-search::placeholder{color:#7189ad}
     .members-search:focus{border-color:#5d9df4;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
     .members-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .grade-group-heading{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:18px 0 0;padding:0 2px 12px;border-bottom:1px solid rgba(117,166,245,.2);color:#f3f7ff;font:800 21px 'HONOR Sans',sans-serif;letter-spacing:-.02em}
+    .grade-group-heading:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(117,166,245,.28),transparent)}
+    .grade-group-heading small{color:#8eacd6;font:600 10px 'HONOR Sans',sans-serif;letter-spacing:.08em}
     .member-entry{position:relative;min-width:0;overflow:hidden;border:1px solid rgba(117,166,245,.2);border-radius:17px;background:linear-gradient(145deg,rgba(9,33,77,.9),rgba(3,13,34,.98));box-shadow:0 16px 42px rgba(0,0,0,.22);transition:transform .25s,border-color .25s,box-shadow .25s}
     .member-entry:hover{transform:translateY(-5px);border-color:rgba(132,184,255,.58);box-shadow:0 23px 48px rgba(0,0,0,.32)}
     .member-image{position:relative;aspect-ratio:4/4.15;overflow:hidden;background:linear-gradient(145deg,#0c2b61,#06132c)}
@@ -146,7 +149,26 @@
         showState("No matching members", "Try another name, role or team.");
         return;
       }
-      filtered.forEach(member => grid.append(createMemberCard(member)));
+      // Group the visible members by grade, keeping grades in ascending order.
+      const groups = new Map();
+      filtered.forEach(member => {
+        const gradeValue = String(member.grade || "").trim();
+        const groupKey = /^([6-9]|1[0-3])$/.test(gradeValue) ? Number(gradeValue) : 99;
+        if (!groups.has(groupKey)) groups.set(groupKey, []);
+        groups.get(groupKey).push(member);
+      });
+      [...groups.keys()].sort((a, b) => a - b).forEach(grade => {
+        const groupMembers = groups.get(grade);
+        const heading = document.createElement("h2");
+        heading.className = "grade-group-heading";
+        const title = document.createElement("span");
+        title.textContent = grade === 99 ? "Other Members" : "Grade " + grade;
+        const total = document.createElement("small");
+        total.textContent = groupMembers.length + (groupMembers.length === 1 ? " MEMBER" : " MEMBERS");
+        heading.append(title, total);
+        grid.append(heading);
+        groupMembers.forEach(member => grid.append(createMemberCard(member)));
+      });
     }
 
     search.addEventListener("input", renderMembers);
