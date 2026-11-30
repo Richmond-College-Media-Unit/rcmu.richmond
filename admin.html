@@ -325,7 +325,9 @@
       if (!/^[0-9]{4}$/.test(indexNo)) {
         message(notice, "Index No. must contain exactly 4 digits.");
         $("member-index").focus();
-          const data = {
+        return;
+      }
+      const data = {
         name,
         role: "Member",
         grade: $("member-grade").value,
