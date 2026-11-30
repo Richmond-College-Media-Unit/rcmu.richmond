@@ -151,7 +151,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-    import { getFirestore, collection, doc, getDocs, addDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAPLZAjm78HtYiuwWKq1T7IjsbbotviTA",
@@ -223,6 +223,7 @@
       try {
         authorized = checkAdmin(user);
         setSignedIn(user);
+        await ensureMembersCollection();
         await loadMembers();
       } catch (error) {
         console.error(error);
@@ -235,12 +236,21 @@
     $("logout-button").addEventListener("click", () => signOut(auth));
     $("admin-search").addEventListener("input", renderRows);
 
+    // Create a hidden starter document after the first successful admin sign-in.
+    // Firestore creates the members collection automatically when this document is written.
+    async function ensureMembersCollection() {
+      await setDoc(doc(db, "members", "_system"), {
+        _system: true,
+        initializedAt: serverTimestamp()
+      }, { merge: true });
+    }
+
     async function loadMembers() {
       const body = $("member-rows");
       body.innerHTML = '<tr><td colspan="3" class="empty-state">Loading members…</td></tr>';
       try {
         const snap = await getDocs(collection(db, "members"));
-        members = snap.docs.map(item => ({ id: item.id, ...item.data() }));
+        members = snap.docs.filter(item => item.id !== "_system").map(item => ({ id: item.id, ...item.data() }));
         members.sort((a,b) => (Number(a.order) || 9999) - (Number(b.order) || 9999) || String(a.name || "").localeCompare(String(b.name || "")));
         renderRows();
       } catch (error) {
