@@ -17,5 +17,43 @@ service cloud.firestore {
       // Only the designated RCMU Nexus admin can create, edit or delete members.
       allow create, update, delete: if isAdmin();
     }
+
+    match /applications/{applicationId} {
+      // Applicants may submit a new application, but cannot read or alter applications.
+      allow create: if request.auth == null
+        && request.resource.data.keys().hasAll([
+          "fullName", "grade", "indexNo", "contactNumber", "email",
+          "interests", "reason", "status", "createdAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "fullName", "grade", "indexNo", "contactNumber", "email",
+          "interests", "reason", "status", "createdAt"
+        ])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 3
+        && request.resource.data.fullName.size() <= 100
+        && request.resource.data.grade in [
+          "6", "7", "8", "9", "10", "11", "12", "13"
+        ]
+        && request.resource.data.indexNo is string
+        && request.resource.data.indexNo.size() >= 1
+        && request.resource.data.indexNo.size() <= 20
+        && request.resource.data.contactNumber is string
+        && request.resource.data.contactNumber.size() >= 7
+        && request.resource.data.contactNumber.size() <= 20
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.interests is list
+        && request.resource.data.interests.size() >= 1
+        && request.resource.data.interests.size() <= 8
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 20
+        && request.resource.data.reason.size() <= 1200
+        && request.resource.data.status == "Pending"
+        && request.resource.data.createdAt == request.time;
+      // Only the designated administrator can review, update or remove applications.
+      allow read, update, delete: if isAdmin();
+    }
   }
 }
