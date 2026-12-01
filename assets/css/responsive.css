@@ -113,3 +113,39 @@ button,a,input,select,textarea{touch-action:manipulation}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Mobile homepage hero hierarchy inspired by mcdssc.lk:
+   make the institution identity the primary headline and the slogan secondary. */
+@media(max-width:760px){
+  .hero-content{
+    width:min(100%,520px);
+    padding:128px 14px 92px;
+  }
+  .hero-kicker{
+    width:min(100%,13ch);
+    margin:0 auto 13px;
+    font-size:clamp(30px,8.8vw,43px)!important;
+    line-height:1.06!important;
+    letter-spacing:-.025em!important;
+    font-weight:800!important;
+    text-wrap:balance;
+    overflow-wrap:normal;
+  }
+  .hero h1.hero-slogan{
+    width:100%;
+    margin:0 auto;
+    font-size:clamp(14px,3.8vw,18px)!important;
+    line-height:1.3!important;
+    letter-spacing:.16em!important;
+    font-weight:700!important;
+    color:#d9e9ff;
+  }
+}
+@media(max-width:420px){
+  .hero-content{padding:122px 10px 88px}
+  .hero-kicker{
+    width:min(100%,12ch);
+    font-size:clamp(29px,9.2vw,38px)!important;
+  }
+  .hero h1.hero-slogan{font-size:13px!important;letter-spacing:.14em!important}
+}
