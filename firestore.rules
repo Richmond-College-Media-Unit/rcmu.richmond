@@ -22,7 +22,7 @@ service cloud.firestore {
       // Applicants may submit a new application, but cannot read or alter applications.
       allow create: if request.resource.data.keys().hasAll([
           "fullName", "grade", "indexNo", "contactNumber", "email",
-          "interests", "reason", "status", "createdAt"
+          "reason", "status", "createdAt"
         ])
         && request.resource.data.keys().hasOnly([
           "fullName", "grade", "indexNo", "contactNumber", "email",
@@ -43,9 +43,6 @@ service cloud.firestore {
         && request.resource.data.email is string
         && request.resource.data.email.size() >= 5
         && request.resource.data.email.size() <= 120
-        && request.resource.data.interests is list
-        && request.resource.data.interests.size() >= 1
-        && request.resource.data.interests.size() <= 8
         && request.resource.data.reason is string
         && request.resource.data.reason.size() >= 20
         && request.resource.data.reason.size() <= 1200
