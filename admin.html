@@ -186,11 +186,6 @@
             <strong>Members Management</strong><span class="main-card-description">Add new members, update profiles and manage the RCMU directory.</span>
             <span class="main-card-action">Open Members <span aria-hidden="true">→</span></span>
           </button>
-          <button class="dashboard-main-card news-main-card" type="button" data-open-section="news">
-            <span class="main-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg></span><span class="main-card-kicker">CONTENT STUDIO</span>
-            <strong>News Management</strong><span class="main-card-description">Publish announcements, manage drafts and update the latest news.</span>
-            <span class="main-card-action">Open News <span aria-hidden="true">→</span></span>
-          </button>
         </div>
         <section class="management-section" id="members-section" hidden>
           <div class="section-back-row"><button class="admin-secondary" type="button" data-back-dashboard>← Dashboard</button><span class="admin-eyebrow">MEMBERS MANAGEMENT</span></div>
@@ -227,27 +222,6 @@
             <p class="security-note">Member profiles are displayed on the public directory.</p>
           </section>
         </div>
-        </section>
-        <section class="management-section" id="news-section" hidden>
-          <div class="section-back-row"><button class="admin-secondary" type="button" data-back-dashboard>← Dashboard</button><span class="admin-eyebrow">NEWS MANAGEMENT</span></div>
-        <div class="news-workspace-heading"><div><span class="admin-eyebrow">NEWSROOM · CONTENT STUDIO</span><h2>News management</h2><p>Create announcements, manage drafts and keep the RCMU community updated.</p></div><span class="news-workspace-mark" aria-hidden="true">✦</span></div>
-<div class="dashboard-grid news-admin-grid">
-<section class="admin-panel form-panel news-compose-panel">
-<div class="news-panel-heading"><span class="news-panel-icon" aria-hidden="true">＋</span><div><span class="news-panel-kicker">CREATE & EDIT</span><h2 id="news-form-title">Publish news</h2><p class="admin-muted">Share an update with the RCMU community. Add a clear headline and a strong photo.</p></div></div>
-<form id="news-form"><input type="hidden" id="news-edit-id">
-<div class="form-grid">
-<div class="full"><label class="admin-label" for="news-type">Update type *</label><select class="admin-input" id="news-type" required><option value="news" selected>News</option><option value="eagle-awards">Eagle Awards</option></select></div>
-<div class="full"><label class="admin-label" for="news-headline">News headline *</label><input class="admin-input" id="news-headline" maxlength="180" required placeholder="Enter news headline"></div>
-<div class="full"><label class="admin-label" for="news-image-url">News image URL *</label><input class="admin-input" id="news-image-url" type="url" inputmode="url" autocomplete="url" required placeholder="https://example.com/news-image.jpg"><div class="news-image-preview-wrap" id="news-image-preview-wrap" hidden><img id="news-image-preview" alt="News image preview"><span id="news-image-current">Image preview</span></div><p class="security-note">Paste a direct image URL (HTTPS recommended). The image must be publicly accessible.</p></div>
-<div><label class="admin-label" for="news-date">Date *</label><input class="admin-input" id="news-date" type="date" required></div>
-<div><label class="admin-label" for="news-link">News link (optional)</label><input class="admin-input" id="news-link" type="url" placeholder="https://..."></div>
-<div class="full"><label class="admin-label" for="news-description">Short description</label><textarea class="admin-input" id="news-description" maxlength="400" placeholder="A short summary..."></textarea></div>
-<div class="full"><label class="admin-label" for="news-published">Publication status</label><select class="admin-input" id="news-published"><option value="true">Published — show on homepage</option><option value="false">Draft — hidden from public</option></select></div>
-</div>
-<div class="form-actions"><button class="admin-submit" id="news-save" type="submit">Publish news</button><button class="admin-secondary" id="news-cancel" type="button" hidden>Cancel</button></div><div class="admin-message" id="news-message" role="status"></div>
-</form></section>
-<section class="admin-panel list-panel news-library-panel"><div class="news-library-heading"><div><span class="news-panel-kicker">CONTENT LIBRARY</span><h2>All News <span class="member-total" id="news-total">(—)</span></h2><p class="admin-muted">Review published stories and drafts in one place.</p></div><span class="news-library-icon" aria-hidden="true">▤</span></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Headline</th><th>Status</th><th>Actions</th></tr></thead><tbody id="news-rows"><tr><td colspan="3" class="empty-state">Loading news…</td></tr></tbody></table></div></section>
-</div>
         </section>
       </section>
     </div>
@@ -354,7 +328,6 @@
         setSignedIn(user);
         await ensureMembersCollection();
         await loadMembers();
-        await loadNews();
       } catch (error) {
         console.error(error);
         await signOut(auth);
@@ -364,14 +337,13 @@
     });
 
     function showDashboardHome(){
-      $("dashboard-home").hidden=false;$("members-section").hidden=true;$("news-section").hidden=true;
+      $("dashboard-home").hidden=false;$("members-section").hidden=true;
       window.scrollTo({top:0,behavior:"smooth"});
     }
     function openDashboardSection(name){
       $("dashboard-home").hidden=true;
       $("members-section").hidden=name!=="members";
-      $("news-section").hidden=name!=="news";
-      const target=name==="members"?$("members-section"):$("news-section");
+      const target=$("members-section");
       target.setAttribute("tabindex","-1");
       requestAnimationFrame(()=>{
         target.scrollIntoView({behavior:"smooth",block:"start"});
@@ -503,78 +475,6 @@
       }
     });
 
-
-    // Latest News management — protected by the same approved admin UID.
-    let newsItems=[];
-    let currentNewsImageUrl="";
-    let currentNewsImagePath="";
-    const newsCollection=collection(db,"news");
-    async function loadNews(){
-      const body=$("news-rows"); body.innerHTML='<tr><td colspan="3" class="empty-state">Loading news…</td></tr>';
-      try{
-        const snap=await getDocs(newsCollection);
-        newsItems=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
-        $("news-total").textContent="("+newsItems.length+")"; body.replaceChildren();
-        if(!newsItems.length){body.innerHTML='<tr><td colspan="3" class="empty-state">No news yet. Publish your first update.</td></tr>';return;}
-        newsItems.forEach(item=>{
-          const tr=document.createElement("tr"),title=document.createElement("td");title.textContent=item.headline||"Untitled";
-          const status=document.createElement("td");status.textContent=item.published?"Published":"Draft";
-          const actionsCell=document.createElement("td"),actions=document.createElement("div");actions.className="row-actions";
-          const edit=document.createElement("button");edit.type="button";edit.className="admin-edit";edit.textContent="Edit";edit.addEventListener("click",()=>editNews(item));
-          const toggle=document.createElement("button");toggle.type="button";toggle.className="admin-edit";toggle.textContent=item.published?"Unpublish":"Publish";toggle.addEventListener("click",()=>toggleNews(item));
-          const del=document.createElement("button");del.type="button";del.className="admin-delete";del.textContent="Delete";del.addEventListener("click",()=>deleteNews(item));
-          actions.append(edit,toggle,del);actionsCell.append(actions);tr.append(title,status,actionsCell);body.append(tr);
-        });
-      }catch(e){console.error(e);body.innerHTML='<tr><td colspan="3" class="empty-state">Could not load news.</td></tr>';}
-    }
-    function editNews(n){
-      $("news-edit-id").value=n.id;$("news-type").value=n.type==="eagle-awards"?"eagle-awards":"news";$("news-headline").value=n.headline||"";
-      currentNewsImageUrl=n.imageUrl||"";currentNewsImagePath=n.imagePath||"";$("news-image-url").value=currentNewsImageUrl;
-      if(currentNewsImageUrl){$("news-image-preview").src=currentNewsImageUrl;$("news-image-preview-wrap").hidden=false;$("news-image-current").textContent="Current image";}else{$("news-image-preview-wrap").hidden=true;$("news-image-preview").removeAttribute("src");}
-      $("news-date").value=n.date||"";$("news-link").value=n.link||"";$("news-description").value=n.description||"";
-      $("news-published").value=String(!!n.published);$("news-form-title").textContent="Edit news";
-      $("news-save").textContent="Save changes";$("news-cancel").hidden=false;hideMessage($("news-message"));
-      $("news-headline").focus();window.scrollTo({top:0,behavior:"smooth"});
-    }
-    function resetNewsForm(){
-      $("news-form").reset();$("news-edit-id").value="";$("news-type").value="news";$("news-published").value="true";currentNewsImageUrl="";currentNewsImagePath="";$("news-image-preview-wrap").hidden=true;$("news-image-preview").removeAttribute("src");
-      $("news-form-title").textContent="Publish news";$("news-save").textContent="Publish news";$("news-cancel").hidden=true;hideMessage($("news-message"));
-    }
-    $("news-cancel").addEventListener("click",resetNewsForm);
-    $("news-image-url").addEventListener("input",()=>{const value=$("news-image-url").value.trim();if(!value){$("news-image-preview-wrap").hidden=true;$("news-image-preview").removeAttribute("src");return;}try{const url=new URL(value);if(!["http:","https:"].includes(url.protocol))throw new Error("Invalid protocol");$("news-image-preview").src=url.href;$("news-image-preview-wrap").hidden=false;$("news-image-current").textContent="Image preview";}catch{$("news-image-preview-wrap").hidden=true;$("news-image-preview").removeAttribute("src");}});
-    $("news-image-preview").addEventListener("error",()=>{if($("news-image-url").value.trim()){$("news-image-current").textContent="Image preview unavailable — check the URL";}});
-    $("news-form").addEventListener("submit",async e=>{
-      e.preventDefault();if(!auth.currentUser||!authorized)return;
-      const button=$("news-save");button.disabled=true;hideMessage($("news-message"));
-      const id=$("news-edit-id").value;
-      const defaultButtonText=id?"Save changes":"Publish news";
-      const imageUrl=$("news-image-url").value.trim();
-      let validImageUrl=false;
-      try{const parsedImageUrl=new URL(imageUrl);validImageUrl=["http:","https:"].includes(parsedImageUrl.protocol);}catch{}
-      if(!validImageUrl){message($("news-message"),"Please enter a valid image URL starting with https:// or http://.");button.disabled=false;button.textContent=defaultButtonText;return;}
-      const data={type:$("news-type").value||"news",headline:$("news-headline").value.trim(),imageUrl,date:$("news-date").value,link:$("news-link").value.trim(),description:$("news-description").value.trim(),published:$("news-published").value==="true",updatedAt:serverTimestamp()};
-      if(currentNewsImagePath)data.imagePath=currentNewsImagePath;
-      try{
-        button.textContent="Saving news…";
-        if(id)await updateDoc(doc(db,"news",id),data);
-        else{data.createdAt=serverTimestamp();data.createdBy=auth.currentUser.uid;await addDoc(newsCollection,data);}
-        button.textContent="Refreshing list…";
-        await loadNews();
-        resetNewsForm();message($("news-message"),id?"News updated successfully.":"News published successfully.",true);
-      }catch(err){console.error("News save failed:",err);message($("news-message"),friendlyError(err));}
-      finally{button.disabled=false;button.textContent=$("news-edit-id").value?"Save changes":"Publish news";}
-    });
-    async function toggleNews(n){
-      if(!auth.currentUser||!authorized)return;
-      try{await updateDoc(doc(db,"news",n.id),{published:!n.published,updatedAt:serverTimestamp()});await loadNews();}
-      catch(e){alert(friendlyError(e));}
-    }
-    async function deleteNews(n){
-      if(!auth.currentUser||!authorized)return;
-      if(!window.confirm('Delete "'+(n.headline||"this news item")+'"? This cannot be undone.'))return;
-      try{await deleteDoc(doc(db,"news",n.id));if(n.imagePath){try{await deleteObject(storageRef(storage,n.imagePath));}catch(storageError){console.warn("Could not remove news image:",storageError);}}await loadNews();}
-      catch(e){alert(friendlyError(e));}
-    }
 
     let pendingDeleteMember = null;
     const deleteModal = $("delete-confirm");
