@@ -92,6 +92,45 @@
     .confirm-delete{border:1px solid rgba(248,113,113,.2);background:linear-gradient(135deg,#dc4545,#a91f35);color:#fff}
     .confirm-delete:disabled{opacity:.6;cursor:wait}
 
+
+    /* Newsroom UI refresh */
+    .news-workspace-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:38px 0 18px;padding:24px 27px;border:1px solid rgba(123,174,255,.2);border-radius:17px;background:radial-gradient(circle at 88% 20%,rgba(45,112,220,.2),transparent 30%),linear-gradient(115deg,rgba(10,37,82,.94),rgba(4,17,42,.9))}
+    .news-workspace-heading h2{margin:7px 0 5px;font:800 clamp(22px,3vw,30px)/1.15 'HONOR Sans',sans-serif;letter-spacing:-.04em;color:#f6f9ff}
+    .news-workspace-heading p{margin:0;color:#a8bddc;font-size:12px;line-height:1.7}
+    .news-workspace-mark{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border:1px solid rgba(143,190,255,.25);border-radius:15px;background:rgba(39,104,205,.18);color:#9bc5ff;font-size:25px}
+    .news-admin-grid{margin-top:0;grid-template-columns:minmax(300px,.88fr) minmax(0,1.35fr);gap:18px}
+    .news-admin-grid .form-panel,.news-admin-grid .list-panel{padding:25px;border-color:rgba(129,178,255,.2);background:linear-gradient(155deg,rgba(7,25,57,.97),rgba(3,14,34,.98));box-shadow:0 18px 48px rgba(0,0,0,.18)}
+    .news-panel-heading{display:flex;align-items:flex-start;gap:13px;margin-bottom:20px}
+    .news-panel-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid rgba(105,166,255,.27);border-radius:12px;background:linear-gradient(145deg,rgba(43,116,237,.28),rgba(13,49,105,.3));color:#b9d5ff;font-size:25px}
+    .news-panel-kicker{display:block;margin:1px 0 7px;color:#7eafff;font-size:9px;font-weight:800;letter-spacing:.17em}
+    .news-panel-heading h2{margin:0 0 6px!important;font-size:21px!important}
+    .news-panel-heading .admin-muted{margin:0!important;font-size:11px;line-height:1.65}
+    #news-form .admin-label{margin-top:15px}
+    #news-form .admin-input{background:rgba(1,10,27,.8);border-color:rgba(132,177,245,.2);transition:border-color .2s,box-shadow .2s}
+    #news-form .admin-input:focus{border-color:#69a7ff;box-shadow:0 0 0 3px rgba(65,139,244,.13)}
+    #news-image-file{min-height:52px;padding:8px;border-style:dashed;background:rgba(15,43,86,.34)!important;color:#bcd2f2}
+    #news-image-file::file-selector-button{margin-right:12px;padding:9px 13px;border:0;border-radius:7px;background:#1b5ec5;color:#fff;font:700 10px 'HONOR Sans',sans-serif;cursor:pointer}
+    #news-form textarea.admin-input{min-height:104px}
+    #news-form .security-note{margin-top:8px}
+    .news-image-preview-wrap{padding:10px;border:1px solid rgba(129,178,255,.18);border-radius:11px;background:rgba(12,37,78,.45)}
+    .news-image-preview-wrap img{width:120px;height:78px;border-radius:7px}
+    .news-image-preview-wrap span{font-size:11px;line-height:1.6}
+    #news-save{min-height:48px;background:linear-gradient(110deg,#347ff0,#1450b1);box-shadow:0 9px 24px rgba(24,91,199,.24)}
+    #news-save:not(:disabled):hover{box-shadow:0 12px 28px rgba(24,91,199,.36);transform:translateY(-2px)}
+    .news-library-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}
+    .news-library-heading h2{margin:0 0 6px;font:800 21px 'HONOR Sans',sans-serif;letter-spacing:-.03em}
+    .news-library-heading .admin-muted{margin:0;font-size:11px}
+    .news-library-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid rgba(105,166,255,.22);border-radius:12px;background:rgba(35,94,183,.16);color:#a9ceff;font-size:20px}
+    .news-library-panel .admin-table{min-width:520px;border-collapse:separate;border-spacing:0 7px}
+    .news-library-panel .admin-table th{padding:11px 12px;border-bottom-color:rgba(129,178,255,.2)}
+    .news-library-panel .admin-table td{padding:14px 12px;background:rgba(11,34,72,.52);border-top:1px solid rgba(129,178,255,.1);border-bottom:1px solid rgba(129,178,255,.1)}
+    .news-library-panel .admin-table td:first-child{border-left:1px solid rgba(129,178,255,.1);border-radius:9px 0 0 9px}
+    .news-library-panel .admin-table td:last-child{border-right:1px solid rgba(129,178,255,.1);border-radius:0 9px 9px 0}
+    .news-library-panel .admin-table tbody tr:hover td{background:rgba(20,57,111,.7)}
+    .news-library-panel .admin-table .empty-state{background:transparent;border:0}
+    @media(max-width:900px){.news-admin-grid{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:560px){.news-workspace-heading{margin:28px 0 14px;padding:19px;border-radius:13px}.news-workspace-mark{width:43px;height:43px;flex-basis:43px}.news-admin-grid .form-panel,.news-admin-grid .list-panel{padding:18px}.news-panel-heading{gap:10px}.news-panel-heading h2{font-size:19px!important}.news-library-heading h2{font-size:19px}}
+
     @media(max-width:900px){.dashboard-grid{grid-template-columns:1fr}.admin-top{align-items:flex-start;flex-direction:column}.admin-user{width:100%;justify-content:space-between}}
     @media(max-width:560px){.admin-page{padding:125px 4% 65px}.login-panel{padding:25px 20px}.form-panel,.list-panel{padding:17px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.list-head{align-items:stretch;flex-direction:column}.member-search{max-width:none}}
   
@@ -157,9 +196,10 @@
             </div>
             <p class="security-note">Member profiles are displayed on the public directory.</p>
           </section>
-        <div class="dashboard-grid news-admin-grid">
-<section class="admin-panel form-panel">
-<h2 id="news-form-title">Publish news</h2><p class="admin-muted">Add a headline and upload a news photo directly from your device.</p>
+        <div class="news-workspace-heading"><div><span class="admin-eyebrow">NEWSROOM · CONTENT STUDIO</span><h2>News management</h2><p>Create announcements, manage drafts and keep the RCMU community updated.</p></div><span class="news-workspace-mark" aria-hidden="true">✦</span></div>
+<div class="dashboard-grid news-admin-grid">
+<section class="admin-panel form-panel news-compose-panel">
+<div class="news-panel-heading"><span class="news-panel-icon" aria-hidden="true">＋</span><div><span class="news-panel-kicker">CREATE & EDIT</span><h2 id="news-form-title">Publish news</h2><p class="admin-muted">Share an update with the RCMU community. Add a clear headline and a strong photo.</p></div></div>
 <form id="news-form"><input type="hidden" id="news-edit-id">
 <div class="form-grid">
 <div class="full"><label class="admin-label" for="news-headline">News headline *</label><input class="admin-input" id="news-headline" maxlength="180" required placeholder="Enter news headline"></div>
@@ -171,7 +211,7 @@
 </div>
 <div class="form-actions"><button class="admin-submit" id="news-save" type="submit">Publish news</button><button class="admin-secondary" id="news-cancel" type="button" hidden>Cancel</button></div><div class="admin-message" id="news-message" role="status"></div>
 </form></section>
-<section class="admin-panel list-panel"><div class="list-head"><h2>All News <span class="member-total" id="news-total">(—)</span></h2></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Headline</th><th>Status</th><th>Actions</th></tr></thead><tbody id="news-rows"><tr><td colspan="3" class="empty-state">Loading news…</td></tr></tbody></table></div></section>
+<section class="admin-panel list-panel news-library-panel"><div class="news-library-heading"><div><span class="news-panel-kicker">CONTENT LIBRARY</span><h2>All News <span class="member-total" id="news-total">(—)</span></h2><p class="admin-muted">Review published stories and drafts in one place.</p></div><span class="news-library-icon" aria-hidden="true">▤</span></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Headline</th><th>Status</th><th>Actions</th></tr></thead><tbody id="news-rows"><tr><td colspan="3" class="empty-state">Loading news…</td></tr></tbody></table></div></section>
 </div>
       </section>
     </div>
