@@ -625,3 +625,14 @@ body.release-notice-open{overflow:hidden}
 @keyframes home-about-scan{0%,15%{left:-45%}65%,100%{left:125%}}
 @media(max-width:600px){.home-about-inner{grid-template-columns:1fr;gap:20px}.home-about-mark{width:112px;margin:auto}.home-about-inner:after{width:140px;right:-55px;top:-50px}.home-about-copy h2{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.home-about-inner:before,.home-about-mark:after{animation:none}}
+
+
+/* Thissa Jayawardhane Memorial competition feature card */
+.rcmu-memorial-photo{display:grid;place-items:center;isolation:isolate;background:radial-gradient(circle at 50% 45%,rgba(67,132,220,.3),transparent 42%),linear-gradient(135deg,#0b2851,#07152f 72%)}
+.rcmu-memorial-photo:before{content:"";position:absolute;inset:12%;border:1px solid rgba(169,211,255,.22);border-radius:50%;box-shadow:0 0 0 18px rgba(169,211,255,.035),0 0 0 38px rgba(169,211,255,.025)}
+.rcmu-memorial-photo img{position:relative;z-index:1;width:34%;height:64%;object-fit:contain;filter:drop-shadow(0 0 22px rgba(126,183,255,.38));transition:transform .45s ease,filter .45s ease}
+.rcmu-memorial-card:hover .rcmu-memorial-photo img{transform:scale(1.06);filter:drop-shadow(0 0 30px rgba(126,183,255,.55))}
+.rcmu-memorial-orbit{position:absolute;z-index:0;width:48%;aspect-ratio:1;border:1px dashed rgba(169,211,255,.28);border-radius:50%;animation:rcmu-memorial-spin 34s linear infinite}
+.rcmu-memorial-tag{position:absolute;z-index:2;bottom:15px;left:50%;transform:translateX(-50%);padding:7px 12px;border:1px solid rgba(169,211,255,.25);border-radius:999px;background:rgba(3,12,29,.7);color:#c7e2ff;font-size:8px;font-weight:850;letter-spacing:.16em;white-space:nowrap}
+@keyframes rcmu-memorial-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.rcmu-memorial-orbit{animation:none}.rcmu-memorial-photo img{transition:none}}
