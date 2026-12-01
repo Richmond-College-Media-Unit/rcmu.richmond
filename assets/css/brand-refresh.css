@@ -609,10 +609,9 @@ body.release-notice-open{overflow:hidden}
 .home-about{background:radial-gradient(ellipse at 15% 45%,rgba(54,126,232,.25),transparent 38%),radial-gradient(ellipse at 88% 18%,rgba(168,50,80,.2),transparent 34%),linear-gradient(135deg,#040d20 0%,#071b3b 52%,#08152e 100%)}
 .home-about-inner{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:clamp(116px,17vw,188px) minmax(0,1fr);border:1px solid transparent;border-radius:28px;background:linear-gradient(125deg,rgba(13,37,74,.88),rgba(5,17,39,.92)) padding-box,linear-gradient(120deg,rgba(117,180,255,.7),rgba(255,255,255,.08) 42%,rgba(168,50,80,.65)) border-box;box-shadow:0 28px 80px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .home-about-inner:before{content:"";position:absolute;z-index:-1;inset:-60% auto -60% -35%;width:48%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(169,211,255,.08),transparent);animation:home-about-scan 9s ease-in-out infinite}
-.home-about-inner:after{content:"";position:absolute;z-index:-1;right:-50px;top:-65px;width:210px;aspect-ratio:1;border:1px solid rgba(169,211,255,.12);border-radius:50%;box-shadow:0 0 0 24px rgba(169,211,255,.025),0 0 0 48px rgba(169,211,255,.018);pointer-events:none}
+/* Decorative circular orbit intentionally removed from About preview. */
 .home-about-mark{position:relative;overflow:hidden;border-radius:24px;border-color:rgba(169,211,255,.24);background:radial-gradient(circle at 50% 42%,rgba(69,139,235,.32),rgba(8,27,57,.5) 68%);box-shadow:inset 0 0 32px rgba(75,145,245,.1),0 12px 34px rgba(0,0,0,.2)}
 .home-about-mark:before,.home-about-mark:after{content:none;display:none}
-.home-about-inner:after{content:none;display:none}
 .home-about-mark img{position:relative;z-index:1;width:68%;height:68%;filter:drop-shadow(0 0 18px rgba(115,177,255,.35))}
 .home-about-kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid rgba(169,211,255,.18);border-radius:999px;background:rgba(68,123,194,.1);color:#b8d9ff;font-size:9px;letter-spacing:.17em}
 .home-about-kicker:before{content:"";width:6px;height:6px;border-radius:50%;background:#83c4ff;box-shadow:0 0 10px #83c4ff}
@@ -622,7 +621,7 @@ body.release-notice-open{overflow:hidden}
 .home-about-link:hover{box-shadow:0 15px 34px rgba(4,12,30,.36),0 0 28px rgba(91,157,255,.24),inset 0 1px 0 rgba(255,255,255,.24)}
 @keyframes home-about-orbit{to{transform:rotate(360deg)}}
 @keyframes home-about-scan{0%,15%{left:-45%}65%,100%{left:125%}}
-@media(max-width:600px){.home-about-inner{grid-template-columns:1fr;gap:20px}.home-about-mark{width:112px;margin:auto}.home-about-inner:after{width:140px;right:-55px;top:-50px}.home-about-copy h2{margin-top:10px}}
+@media(max-width:600px){.home-about-inner{grid-template-columns:1fr;gap:20px}.home-about-mark{width:112px;margin:auto}.home-about-copy h2{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.home-about-inner:before,.home-about-mark:after{animation:none}}
 
 
