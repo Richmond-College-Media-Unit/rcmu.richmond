@@ -634,3 +634,16 @@ body.release-notice-open{overflow:hidden}
 .rcmu-memorial-tag{position:absolute;z-index:2;bottom:15px;left:50%;transform:translateX(-50%);padding:7px 12px;border:1px solid rgba(169,211,255,.25);border-radius:999px;background:rgba(3,12,29,.7);color:#c7e2ff;font-size:8px;font-weight:850;letter-spacing:.16em;white-space:nowrap}
 @keyframes rcmu-memorial-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.rcmu-memorial-orbit{animation:none}.rcmu-memorial-photo img{transition:none}}
+
+/* Thissa Jayawardhane Memorial competition card */
+.thissa-join{position:relative;isolation:isolate;padding:34px 6%;overflow:hidden;background:linear-gradient(135deg,#07152e 0%,#0a1c3a 55%,#10172f 100%)}
+.thissa-join-inner{width:min(1080px,100%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(24px,4vw,38px);border:1px solid transparent;border-radius:26px;background:linear-gradient(125deg,rgba(16,43,80,.94),rgba(5,17,39,.96)) padding-box,linear-gradient(115deg,rgba(117,180,255,.65),rgba(168,50,80,.58)) border-box;box-shadow:0 22px 60px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.07)}
+.thissa-join-copy{min-width:0}
+.thissa-join-kicker{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid rgba(169,211,255,.2);border-radius:999px;background:rgba(68,123,194,.1);color:#b8d9ff;font-size:9px;font-weight:850;letter-spacing:.17em}
+.thissa-join-copy h2{max-width:760px;margin:14px 0 0;color:#f7faff;font-size:clamp(22px,3vw,34px);font-weight:850;line-height:1.2;letter-spacing:-.035em}
+.thissa-join-copy p{margin:10px 0 0;color:#c5d5ec;font-size:14px;line-height:1.7}
+.thissa-join-link{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:46px;min-width:148px;padding:12px 24px;border:1px solid rgba(169,211,255,.42);border-radius:999px;color:#fff;background:linear-gradient(105deg,#a83250 0%,#632846 48%,#17549a 100%);font-size:10px;font-weight:850;letter-spacing:.1em;text-decoration:none;box-shadow:0 10px 28px rgba(4,12,30,.3),0 0 20px rgba(69,139,235,.12);transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
+.thissa-join-link[aria-disabled="true"]{cursor:default;opacity:.78}
+.thissa-join-link:hover{color:#fff;filter:brightness(1.08);box-shadow:0 14px 32px rgba(4,12,30,.34)}
+@media(max-width:600px){.thissa-join{padding:28px 18px}.thissa-join-inner{flex-direction:column;align-items:stretch;gap:20px;padding:22px;border-radius:21px;text-align:center}.thissa-join-link{width:100%}}
+@media(prefers-reduced-motion:reduce){.thissa-join-link{transition:none}}
