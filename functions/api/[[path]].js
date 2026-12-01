@@ -135,6 +135,25 @@ async function handle(request, env) {
   const user = await requireAdmin(request, env);
   const adminOnly = async () => user ? null : fail("Administrator sign-in required.", 401);
 
+  if (path === "/api/admin/import" && method === "POST") {
+    const denied = await adminOnly(); if (denied) return denied;
+    const body = await readJson(request);
+    if (!body || !Array.isArray(body.members) || !Array.isArray(body.news)) return fail("Provide members and news arrays.");
+    if (body.members.length > 5000 || body.news.length > 5000) return fail("Import is limited to 5,000 members and 5,000 news records per request.", 413);
+    let memberCount = 0, newsCount = 0;
+    for (const item of body.members) {
+      if (!item || !String(item.id || "").trim() || !String(item.name || item.fullName || "").trim()) continue;
+      await saveMember(env, String(item.id), item, true); memberCount++;
+    }
+    for (const item of body.news) {
+      if (!item || !String(item.id || "").trim() || !String(item.headline || "").trim()) continue;
+      await saveNews(env, String(item.id), item); newsCount++;
+    }
+    await env.DB.prepare("INSERT INTO migration_log (source,record_type,record_count,completed_at,notes) VALUES (?,?,?,?,?)").bind("firestore-json","members",memberCount,now(),"Imported via authenticated admin API").run();
+    await env.DB.prepare("INSERT INTO migration_log (source,record_type,record_count,completed_at,notes) VALUES (?,?,?,?,?)").bind("firestore-json","news",newsCount,now(),"Imported via authenticated admin API").run();
+    return json({ ok: true, imported: { members: memberCount, news: newsCount }, note: "Existing records with matching IDs were updated; records absent from this import were not deleted." });
+  }
+
   if (path === "/api/members" && method === "GET") {
     const rows = await env.DB.prepare("SELECT * FROM members ORDER BY COALESCE(order_index,9999), name").all();
     return json({ items: (rows.results || []).map(memberOut) });
