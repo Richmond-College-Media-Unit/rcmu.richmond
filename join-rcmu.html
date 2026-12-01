@@ -34,16 +34,24 @@
     .join-rcmu-field input:focus,.join-rcmu-field select:focus,.join-rcmu-field textarea:focus{border-color:#79b1ff;box-shadow:0 0 0 3px rgba(65,139,244,.14)}
     .join-rcmu-field input::placeholder,.join-rcmu-field textarea::placeholder{color:#7186a8}
     .join-rcmu-hint{display:block;margin-top:7px;color:#8098bb;font-size:10px;line-height:1.6}
-    .join-rcmu-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .join-rcmu-option{display:flex;align-items:center;gap:10px;min-height:45px;padding:10px 12px;border:1px solid rgba(145,187,255,.16);border-radius:10px;background:rgba(7,25,55,.58);color:#c7d8f1;font-size:12px;cursor:pointer}
-    .join-rcmu-option input{width:16px;height:16px;accent-color:#438cf2}
+    .join-rcmu-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+    .join-rcmu-option{position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:58px;padding:13px 15px;border:1px solid rgba(145,187,255,.17);border-radius:13px;background:linear-gradient(135deg,rgba(13,39,79,.72),rgba(5,21,48,.78));color:#d5e3f8;font-size:13px;font-weight:600;line-height:1.45;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s,transform .2s}
+    .join-rcmu-option:hover{border-color:rgba(125,179,255,.58);background:rgba(29,69,125,.48);transform:translateY(-1px)}
+    .join-rcmu-option:has(input:checked){border-color:#6eabff;background:linear-gradient(135deg,rgba(43,112,204,.32),rgba(19,62,119,.3));box-shadow:inset 0 0 0 1px rgba(110,171,255,.16),0 7px 20px rgba(0,0,0,.12);color:#fff}
+    .join-rcmu-option input{appearance:none;-webkit-appearance:none;flex:0 0 19px;width:19px;height:19px;margin:0;border:1.5px solid #6883a9;border-radius:6px;background:rgba(1,10,27,.5);cursor:pointer;display:grid;place-content:center;transition:background .2s,border-color .2s}
+    .join-rcmu-option input:before{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) scale(0);transition:transform .15s}
+    .join-rcmu-option input:checked{border-color:#438cf2;background:#347ff0}
+    .join-rcmu-option input:checked:before{transform:rotate(-45deg) scale(1)}
+    .join-rcmu-option input:focus-visible{outline:3px solid rgba(111,174,255,.35);outline-offset:3px}
+    .join-rcmu-legend{margin-bottom:12px;font-size:13px}
+    .join-rcmu-fieldset-note{display:block;margin:-5px 0 14px;color:#8fa7c9;font-size:11px;line-height:1.6}
     .join-rcmu-submit{width:100%;min-height:52px;margin-top:25px;border:0;border-radius:12px;background:linear-gradient(105deg,#347ff0,#174fae);color:white;font:800 13px 'HONOR Sans',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 12px 28px rgba(25,91,194,.25);transition:transform .2s,box-shadow .2s}
     .join-rcmu-submit:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(25,91,194,.38)}
     .join-rcmu-submit:disabled{opacity:.65;cursor:wait;transform:none}
     .join-rcmu-message{display:none;margin-top:16px;padding:14px 16px;border:1px solid rgba(125,181,255,.25);border-radius:11px;background:rgba(31,89,158,.17);color:#d8e8ff;font-size:12px;line-height:1.7}
     .join-rcmu-message.error{border-color:rgba(255,115,133,.3);background:rgba(130,31,55,.18);color:#ffd9df}
     .join-rcmu-privacy{margin:16px 0 0;color:#7f96b8;text-align:center;font-size:10px;line-height:1.7}
-    @media(max-width:620px){.join-rcmu-page{padding:120px 13px 65px}.join-rcmu-grid,.join-rcmu-options{grid-template-columns:1fr}.join-rcmu-card{border-radius:18px}.join-rcmu-card-head{align-items:flex-start}.join-rcmu-step{font-size:8px}}
+    @media(max-width:620px){.join-rcmu-page{padding:120px 13px 65px}.join-rcmu-grid{grid-template-columns:1fr}.join-rcmu-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.join-rcmu-option{min-height:56px;padding:11px 10px;font-size:11px;gap:9px}.join-rcmu-card{border-radius:18px}.join-rcmu-card-head{align-items:flex-start}.join-rcmu-step{font-size:8px}}@media(max-width:370px){.join-rcmu-options{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -64,7 +72,8 @@
             <div class="join-rcmu-field"><label for="app-index">Admission / index number *</label><input id="app-index" name="indexNo" maxlength="20" required placeholder="Enter your student number"></div>
             <div class="join-rcmu-field"><label for="app-contact">Contact number *</label><input id="app-contact" name="contactNumber" type="tel" inputmode="tel" maxlength="20" minlength="7" required placeholder="07X XXX XXXX"></div>
             <div class="join-rcmu-field full"><label for="app-email">Email address *</label><input id="app-email" name="email" type="email" maxlength="120" autocomplete="email" required placeholder="you@example.com"></div>
-            <fieldset class="join-rcmu-field full" style="border:0;padding:0;margin:0"><legend class="join-rcmu-legend">Areas you are interested in *</legend>
+            <fieldset class="join-rcmu-field full" style="border:0;padding:0;margin:0"><legend class="join-rcmu-legend">Areas you are interested in <span aria-hidden="true">*</span></legend>
+              <span class="join-rcmu-fieldset-note">Choose one or more areas that match your interests.</span>
               <div class="join-rcmu-options">
                 <label class="join-rcmu-option"><input type="checkbox" name="interest" value="Photography"> Photography</label>
                 <label class="join-rcmu-option"><input type="checkbox" name="interest" value="Videography"> Videography</label>
