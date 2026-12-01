@@ -38,8 +38,9 @@
     .join-rcmu-option{position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:58px;padding:13px 15px;border:1px solid rgba(145,187,255,.17);border-radius:13px;background:linear-gradient(135deg,rgba(13,39,79,.72),rgba(5,21,48,.78));color:#d5e3f8;font-size:13px;font-weight:600;line-height:1.45;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s,transform .2s}
     .join-rcmu-option:hover{border-color:rgba(125,179,255,.58);background:rgba(29,69,125,.48);transform:translateY(-1px)}
     .join-rcmu-option:has(input:checked){border-color:#6eabff;background:linear-gradient(135deg,rgba(43,112,204,.32),rgba(19,62,119,.3));box-shadow:inset 0 0 0 1px rgba(110,171,255,.16),0 7px 20px rgba(0,0,0,.12);color:#fff}
-    .join-rcmu-option input{appearance:auto;-webkit-appearance:checkbox;flex:0 0 14px;width:14px;height:14px;margin:0;accent-color:#438cf2;cursor:pointer}
+    .join-rcmu-option input{flex:0 0 auto;width:auto;height:auto;margin:0 2px 0 0;accent-color:#438cf2;cursor:pointer}
     .join-rcmu-option input:focus-visible{outline:2px solid rgba(111,174,255,.45);outline-offset:2px}
+    @media(forced-colors:active){.join-rcmu-option{border:1px solid CanvasText}.join-rcmu-option input{forced-color-adjust:auto}}
     .join-rcmu-legend{margin-bottom:12px;font-size:13px}
     .join-rcmu-fieldset-note{display:block;margin:-5px 0 14px;color:#8fa7c9;font-size:11px;line-height:1.6}
     .join-rcmu-submit{width:100%;min-height:52px;margin-top:25px;border:0;border-radius:12px;background:linear-gradient(105deg,#347ff0,#174fae);color:white;font:800 13px 'HONOR Sans',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 12px 28px rgba(25,91,194,.25);transition:transform .2s,box-shadow .2s}
