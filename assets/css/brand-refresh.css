@@ -260,3 +260,20 @@ body{background-image:radial-gradient(ellipse at 8% 18%,rgba(20,88,212,.10),tran
   :where(.about-main,.members-page,.committee-page,.admin-page,.error-page,.eagle-page) *,
   :where(body) button:not(.hero button){transition:none!important}
 }
+
+
+/* Pre-release announcement */
+.release-notice{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:22px;background:rgba(2,8,22,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+.release-notice.is-visible{opacity:1;visibility:visible}
+.release-notice__panel{position:relative;width:min(100%,480px);padding:clamp(28px,5vw,42px);overflow:hidden;text-align:center;color:#f5f8ff;background:linear-gradient(145deg,rgba(12,31,61,.98),rgba(6,17,38,.98));border:1px solid rgba(169,211,255,.25);border-radius:28px;box-shadow:0 28px 90px rgba(0,0,0,.48),0 0 45px rgba(91,157,255,.12);transform:translateY(14px) scale(.98);transition:transform .3s ease}
+.release-notice.is-visible .release-notice__panel{transform:translateY(0) scale(1)}
+.release-notice__mark{width:62px;height:62px;margin:0 auto 22px;display:grid;place-items:center;border-radius:20px;color:#fff;background:linear-gradient(135deg,#a83250,#183b70);box-shadow:0 10px 30px rgba(168,50,80,.25)}
+.release-notice__mark svg{width:29px;height:29px}
+.release-notice__eyebrow{margin:0 0 10px;color:#a9d3ff;font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.release-notice__title{margin:0;color:#fff;font-size:clamp(1.55rem,5vw,2rem);line-height:1.16;letter-spacing:-.035em}
+.release-notice__copy{max-width:360px;margin:15px auto 26px;color:#c7d7ec;font-size:.96rem;line-height:1.7}
+.release-notice__continue{width:100%;min-height:50px;padding:12px 22px;border:0;border-radius:15px;color:#fff;font:inherit;font-weight:750;cursor:pointer;background:linear-gradient(105deg,#a83250,#183b70);box-shadow:0 10px 28px rgba(132,36,63,.25);transition:transform .2s ease,filter .2s ease}
+.release-notice__continue:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.release-notice__continue:focus-visible{outline:3px solid #a9d3ff;outline-offset:4px}
+body.release-notice-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.release-notice,.release-notice__panel,.release-notice__continue{transition:none}}
