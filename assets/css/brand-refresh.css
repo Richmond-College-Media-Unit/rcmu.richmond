@@ -277,3 +277,63 @@ body{background-image:radial-gradient(ellipse at 8% 18%,rgba(20,88,212,.10),tran
 .release-notice__continue:focus-visible{outline:3px solid #a9d3ff;outline-offset:4px}
 body.release-notice-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.release-notice,.release-notice__panel,.release-notice__continue{transition:none}}
+
+
+/* Rounded premium CTA buttons for the three homepage story cards */
+.rcmu-work .rcmu-work-read{
+  position:relative;
+  display:inline-flex;
+  width:max-content;
+  max-width:100%;
+  min-height:42px;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin-top:18px;
+  padding:0 19px;
+  overflow:hidden;
+  border:1px solid rgba(169,211,255,.3);
+  border-radius:999px;
+  color:#fff;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.12em;
+  line-height:1;
+  text-decoration:none;
+  background:linear-gradient(110deg,rgba(168,50,80,.96),rgba(20,55,101,.98));
+  box-shadow:0 8px 22px rgba(4,12,30,.24),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,filter .22s ease;
+}
+.rcmu-work .rcmu-work-read:hover{
+  gap:12px;
+  color:#fff;
+  border-color:rgba(169,211,255,.68);
+  transform:translateY(-3px);
+  filter:brightness(1.12);
+  box-shadow:0 13px 28px rgba(4,12,30,.32),0 0 20px rgba(91,157,255,.15),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.rcmu-work .rcmu-work-read span{
+  display:inline-grid;
+  width:20px;
+  height:20px;
+  place-items:center;
+  border-radius:50%;
+  color:#fff;
+  font-size:13px;
+  background:rgba(255,255,255,.14);
+  transition:transform .22s ease,background .22s ease;
+}
+.rcmu-work .rcmu-work-read:hover span{
+  transform:translate(2px,-2px);
+  background:rgba(255,255,255,.24);
+}
+.rcmu-work .rcmu-work-read:focus-visible{
+  outline:2px solid #a9d3ff;
+  outline-offset:4px;
+}
+@media(max-width:600px){
+  .rcmu-work .rcmu-work-read{min-height:44px;padding-inline:18px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rcmu-work .rcmu-work-read,.rcmu-work .rcmu-work-read span{transition:none}
+}
