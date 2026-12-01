@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06142f">
+  <meta name="description" content="EAGLE AWARDS 2026 — the grand awarding ceremony of the Thissa Jayawardhane Memorial All Island Media Competition 2025, presented by Richmond College Media Unit.">
+  <title>EAGLE AWARDS 2026 | RCMU</title>
+  <link rel="icon" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/brand-refresh.css">
+  <style>
+    .eagle-page{background:#030b1c;color:#f7faff;overflow:hidden}
+    .eagle-hero{position:relative;isolation:isolate;min-height:min(790px,100svh);height: min(790px,100svh);display:flex;align-items:flex-end;overflow:hidden;background:#030b1c}
+    .eagle-hero-video,.eagle-hero-poster,.eagle-hero-shade{position:absolute;inset:0;width:100%;height:100%}
+    .eagle-hero-video{z-index:-3;object-fit:cover;object-position:center 42%;background:#030b1c}
+    .eagle-hero-poster{z-index:-4;object-fit:cover;object-position:center}
+    .eagle-hero-shade{z-index:-2;background:linear-gradient(90deg,rgba(2,8,22,.88) 0%,rgba(3,12,29,.62) 47%,rgba(3,12,29,.22) 100%),linear-gradient(0deg,rgba(2,7,19,.96) 0%,rgba(2,8,22,.5) 34%,rgba(2,8,22,.08) 75%)}
+    .eagle-hero:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;border-bottom:1px solid rgba(169,211,255,.2);background:radial-gradient(ellipse at 82% 28%,rgba(132,36,63,.18),transparent 34%)}
+    .eagle-hero-content{width:min(1240px,100%);margin:0 auto;padding:190px clamp(22px,7vw,96px) 92px;position:relative}
+    .eagle-overline{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;color:#c9e2ff;font-size:10px;font-weight:800;letter-spacing:.25em;text-transform:uppercase}
+    .eagle-overline:before{content:"";width:28px;height:2px;background:#a83250}
+    .eagle-hero h1{max-width:900px;margin:0;color:#fff;font:800 clamp(42px,7.4vw,88px)/.98 'HONOR Sans',sans-serif;letter-spacing:-.065em;text-wrap:balance;text-shadow:0 8px 36px rgba(0,0,0,.38)}
+    .eagle-hero h1 span{display:block;color:#b9d9fa}
+    .eagle-hero-sub{max-width:630px;margin:23px 0 0;color:#d5e2f3;font-size:clamp(13px,1.4vw,16px);line-height:1.8}
+    .eagle-hero-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px;color:#d9e8fa;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .eagle-hero-meta span{padding:9px 12px;border:1px solid rgba(169,211,255,.3);background:rgba(4,15,34,.48);backdrop-filter:blur(8px);border-radius:4px}
+    .eagle-content{width:min(1160px,calc(100% - 44px));margin:0 auto;padding:76px 0 100px}
+    .eagle-intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:42px;align-items:start}
+    .eagle-kicker{color:#b9d9fa;font-size:9px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+    .eagle-section-title{margin:12px 0 18px;color:#fff;font:750 clamp(27px,3.3vw,39px)/1.12 'HONOR Sans',sans-serif;letter-spacing:-.04em}
+    .eagle-copy p{margin:0 0 17px;color:#c2d1e4;font-size:14px;line-height:1.95}
+    .eagle-feature-image{position:relative;overflow:hidden;border:1px solid rgba(169,211,255,.23);border-radius:9px;background:#0a1a34;box-shadow:0 22px 60px rgba(0,0,0,.3)}
+    .eagle-feature-image img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center}
+    .eagle-feature-caption{padding:13px 15px;color:#c7d9ee;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+    .eagle-divider{height:1px;margin:58px 0;background:linear-gradient(90deg,transparent,rgba(169,211,255,.25),transparent)}
+    .eagle-results-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+    .eagle-results-head p{max-width:430px;margin:0;color:#9fb4d0;font-size:12px;line-height:1.7}
+    .eagle-awards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .eagle-award-card{min-height:185px;padding:23px;border:1px solid rgba(169,211,255,.2);border-radius:8px;background:linear-gradient(145deg,#10284a,#07152d)}
+    .eagle-award-card.primary{border-color:rgba(168,50,80,.62);background:linear-gradient(145deg,rgba(132,36,63,.42),#0b1c38 76%)}
+    .eagle-award-label{color:#b9d9fa;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .eagle-award-card h3{margin:20px 0 7px;color:#fff;font:750 20px/1.25 'HONOR Sans',sans-serif}
+    .eagle-award-card p{margin:0;color:#b7c9df;font-size:12px;line-height:1.65}
+    .eagle-committee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;border-top:1px solid rgba(169,211,255,.2)}
+    .eagle-committee-row{display:flex;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid rgba(169,211,255,.14);font-size:12px}
+    .eagle-committee-row span{color:#9fb5d1}
+    .eagle-committee-row strong{color:#f4f8ff;text-align:right;font-weight:700}
+    .eagle-source{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:55px;padding:23px 25px;border:1px solid rgba(169,211,255,.2);border-radius:8px;background:linear-gradient(110deg,rgba(132,36,63,.2),rgba(10,31,61,.8))}
+    .eagle-source p{margin:0;color:#c3d3e7;font-size:12px;line-height:1.7}
+    .eagle-source a{flex-shrink:0;padding:12px 16px;border-radius:4px;background:#84243f;color:#fff;font-size:9px;font-weight:800;letter-spacing:.1em}
+    @media(max-width:800px){.eagle-hero{height:86svh;min-height:610px}.eagle-hero-content{padding:150px 24px 70px}.eagle-intro{grid-template-columns:1fr}.eagle-feature-image{max-width:560px}.eagle-feature-image img{aspect-ratio:16/9}.eagle-awards-grid{grid-template-columns:1fr 1fr}.eagle-results-head{display:block}.eagle-results-head p{margin-top:12px}}
+    @media(max-width:540px){.eagle-hero{height:82svh;min-height:570px}.eagle-hero-video{object-position:57% center}.eagle-hero-shade{background:linear-gradient(90deg,rgba(2,8,22,.78),rgba(3,12,29,.42)),linear-gradient(0deg,rgba(2,7,19,.97),rgba(2,8,22,.18) 75%)}.eagle-hero-content{padding:130px 20px 56px}.eagle-hero h1{font-size:clamp(39px,12vw,58px)}.eagle-content{width:calc(100% - 36px);padding:56px 0 72px}.eagle-awards-grid,.eagle-committee{grid-template-columns:1fr}.eagle-award-card{min-height:0}.eagle-source{align-items:flex-start;flex-direction:column}.eagle-source a{width:100%;text-align:center}.eagle-committee-row{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){.eagle-hero-video{display:none}}
+  </style>
+</head>
+<body class="eagle-page">
+  <header class="site-header"><div data-include="navbar"></div></header>
+  <main>
+    <section class="eagle-hero" aria-labelledby="eagle-title">
+      <img class="eagle-hero-poster" src="https://backend.richmondcollege.lk/storage/v1/object/public/uploads/news/1795334807248_compressed.webp" alt="" aria-hidden="true">
+      <video class="eagle-hero-video" autoplay muted loop playsinline preload="metadata" poster="https://backend.richmondcollege.lk/storage/v1/object/public/uploads/news/1795334807248_compressed.webp" aria-label="EAGLE AWARDS 2026 event video">
+        <source src="assets/images/events/AQNjJK26C6TEz_G3Ou_CJI06ssfr9pGnFL8szcQQLK5ZK-MrFsPjVpqlqrmtkP-2zYly7PfzVYiX13Gb8f83FINUhVzQNRE89bAzoyedZoNACQ.mp4" type="video/mp4">
+      </video>
+      <div class="eagle-hero-shade"></div>
+      <div class="eagle-hero-content">
+        <div class="eagle-overline">Richmond College Media Unit presents</div>
+        <h1 id="eagle-title">EAGLE AWARDS 2026 <span>SUCCESSFULLY CONCLUDED</span></h1>
+        <p class="eagle-hero-sub">The Grand Awarding Ceremony of the Thissa Jayawardhane Memorial All Island Media Competition 2025.</p>
+        <div class="eagle-hero-meta"><span>16 October 2026</span><span>Official Event Highlights</span></div>
+      </div>
+    </section>
+
+    <section class="eagle-content">
+      <div class="eagle-intro">
+        <div class="eagle-copy">
+          <span class="eagle-kicker">A celebration of young media talent</span>
+          <h2 class="eagle-section-title">A Night of Recognition, Creativity and Excellence</h2>
+          <p>The Richmond College Media Unit proudly presented EAGLE AWARDS 2026, the Grand Awarding Ceremony of the Thissa Jayawardhane Memorial All Island Media Competition 2025. The event brought together talented young media enthusiasts from across the island to celebrate creativity, dedication and excellence in school media.</p>
+          <p>The ceremony was graced by Mr. Chandana Sooriyabandara, Founder and Chairman of the Young Memory Institute and Media Advisor to the President of Sri Lanka, as the Chief Guest. Mr. Tharindu Dananjaya Weerasinghe, Senior Lecturer at the University of Kelaniya and Founding President of the Richmond College Media Unit, attended as the Guest of Honour.</p>
+          <p>The occasion celebrated the achievements of students and schools while strengthening the spirit of collaboration and healthy competition among school media units throughout the country.</p>
+        </div>
+        <figure class="eagle-feature-image">
+          <img src="https://backend.richmondcollege.lk/storage/v1/object/public/uploads/news/1795334807248_compressed.webp" alt="EAGLE AWARDS 2026 grand awarding ceremony" loading="lazy">
+          <figcaption class="eagle-feature-caption">EAGLE AWARDS 2026 · Grand Awarding Ceremony</figcaption>
+        </figure>
+      </div>
+
+      <div class="eagle-divider"></div>
+
+      <section aria-labelledby="eagle-results-title">
+        <div class="eagle-results-head">
+          <div><span class="eagle-kicker">Competition results</span><h2 class="eagle-section-title" id="eagle-results-title">Overall Award Winners</h2></div>
+          <p>Recognising the schools and individual media personality whose outstanding performance defined this year’s competition.</p>
+        </div>
+        <div class="eagle-awards-grid">
+          <article class="eagle-award-card primary"><span class="eagle-award-label">Overall Champion</span><h3>Ananda College</h3><p>Colombo · Secured the championship for the second consecutive year.</p></article>
+          <article class="eagle-award-card"><span class="eagle-award-label">Overall Runner-up</span><h3>Southlands College</h3><p>Galle · Recognised for an outstanding competition performance.</p></article>
+          <article class="eagle-award-card"><span class="eagle-award-label">Raja Weerasinghe Challenge Trophy</span><h3>Sithum Sandeepa</h3><p>Ananda College, Colombo · Best Media Personality of the Year 2025.</p></article>
+        </div>
+      </section>
+
+      <div class="eagle-divider"></div>
+
+      <section aria-labelledby="eagle-committee-title">
+        <span class="eagle-kicker">Event leadership</span>
+        <h2 class="eagle-section-title" id="eagle-committee-title">Executive Committee</h2>
+        <div class="eagle-committee">
+          <div class="eagle-committee-row"><span>President</span><strong>Thisaga Kemika</strong></div>
+          <div class="eagle-committee-row"><span>Secretary</span><strong>Malithu De Silva</strong></div>
+          <div class="eagle-committee-row"><span>Assistant Secretary</span><strong>Chamal Mendis</strong></div>
+          <div class="eagle-committee-row"><span>Chief Organizers</span><strong>Bhashana Jayawardhane</strong></div>
+          <div class="eagle-committee-row"><span>Chief Organizers</span><strong>Danindu Dananjaya</strong></div>
+          <div class="eagle-committee-row"><span>Chief Organizers</span><strong>Daham Dinuwara</strong></div>
+        </div>
+      </section>
+
+      <div class="eagle-source">
+        <p>Read the official EAGLE AWARDS 2026 announcement and full event report on the Richmond College website.</p>
+        <a href="https://www.richmondcollege.lk/news/eagle-awards-2026-concludes-with-grandeur-and-distinction" target="_blank" rel="noopener">OFFICIAL EVENT STORY ↗</a>
+      </div>
+    </section>
+  </main>
+  <div data-include="footer"></div>
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
