@@ -196,6 +196,9 @@
     .application-details strong{color:#edf4ff}.application-details[hidden]{display:none}
     .application-status{min-width:125px;padding:8px 9px;border:1px solid rgba(129,178,255,.24);border-radius:9px;background:#071a39;color:#e8f1ff;font-size:11px}
     .application-view{padding:8px 11px;border:1px solid rgba(129,178,255,.25);border-radius:8px;background:rgba(37,93,174,.2);color:#d8e8ff;font-size:11px;cursor:pointer}
+    .application-add{margin:0 7px 0 0;padding:8px 11px;border:1px solid rgba(74,222,128,.28);border-radius:8px;background:rgba(22,101,52,.2);color:#bbf7d0;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+    .application-add:hover:not(:disabled){background:rgba(22,101,52,.36);border-color:rgba(74,222,128,.5)}
+    .application-add:disabled{opacity:.55;cursor:default}
     .application-delete{padding:8px 11px;border:1px solid rgba(255,119,139,.25);border-radius:8px;background:rgba(139,36,57,.18);color:#ffc4ce;font-size:11px;cursor:pointer}
     .application-empty{padding:40px!important;text-align:center;color:#9db2d2!important}
     @media(max-width:650px){#applications-section{padding:8px}#applications-section .applications-shell{padding:16px 12px;border-radius:16px}.applications-heading{align-items:flex-start;flex-direction:column}.applications-filters .admin-input{max-width:none;width:100%}}
@@ -638,13 +641,65 @@
         });
         statusCell.append(select);
         const actions = document.createElement("td");
+        const addMember = document.createElement("button");
+        addMember.type = "button";
+        addMember.className = "application-add";
+        addMember.textContent = item.addedToMembers || item.memberId ? "Added to Members" : "Add to Members";
+        addMember.disabled = Boolean(item.addedToMembers || item.memberId);
+        addMember.addEventListener("click", async () => {
+          if (!auth.currentUser || !authorized || addMember.disabled) return;
+          const applicantIndex = String(item.indexNo || "").trim();
+          if (!/^\d{4}$/.test(applicantIndex)) {
+            alert("This applicant's index number must contain exactly 4 digits before they can be added. Please correct the application details first.");
+            return;
+          }
+          const duplicate = members.find(member =>
+            String(member.indexNo || "").trim() === applicantIndex &&
+            member.id !== "application_" + item.id
+          );
+          if (duplicate) {
+            alert("A member with this index number is already in the Members Directory.");
+            return;
+          }
+          addMember.disabled = true;
+          addMember.textContent = "Adding…";
+          try {
+            const memberId = "application_" + item.id;
+            await setDoc(doc(db, "members", memberId), {
+              name: String(item.fullName || "").trim(),
+              role: "Member",
+              grade: String(item.grade || ""),
+              indexNo: applicantIndex,
+              contactNumber: String(item.contactNumber || ""),
+              email: String(item.email || ""),
+              createdAt: serverTimestamp(),
+              sourceApplicationId: item.id
+            });
+            await updateDoc(doc(db, "applications", item.id), {
+              status: "Accepted",
+              addedToMembers: true,
+              memberId,
+              addedAt: serverTimestamp()
+            });
+            item.status = "Accepted";
+            item.addedToMembers = true;
+            item.memberId = memberId;
+            await loadMembers();
+            renderApplications();
+          } catch (error) {
+            console.error("Unable to add applicant to Members Directory:", error);
+            alert("Could not add this applicant to the Members Directory. " + friendlyError(error));
+            addMember.disabled = false;
+            addMember.textContent = "Add to Members";
+          }
+        });
         const view = document.createElement("button"); view.type="button";view.className="application-view";view.textContent="View";
         const remove = document.createElement("button");remove.type="button";remove.className="application-delete";remove.textContent="Delete";remove.style.marginLeft="7px";
-        actions.append(view,remove);
+        actions.append(addMember,view,remove);
         const detailRow=document.createElement("tr"),detailCell=document.createElement("td");
         detailCell.colSpan=5;const detail=document.createElement("div");detail.className="application-details";detail.hidden=true;
         const line=(label,value)=>{const p=document.createElement("div"),strong=document.createElement("strong");strong.textContent=label+": ";p.append(strong,document.createTextNode(value||"—"));return p;};
-        detail.append(line("Contact",item.contactNumber),line("Email",item.email),line("Interested areas",Array.isArray(item.interests)?item.interests.join(", "):""),line("Why they want to join",item.reason));
+        detail.append(line("Contact",item.contactNumber),line("Email",item.email),line("Why they want to join",item.reason));
         detailCell.append(detail);detailRow.append(detailCell);
         view.addEventListener("click",()=>{detail.hidden=!detail.hidden;view.textContent=detail.hidden?"View":"Hide";});
         remove.addEventListener("click",async()=>{
