@@ -94,7 +94,10 @@
 
     @media(max-width:900px){.dashboard-grid{grid-template-columns:1fr}.admin-top{align-items:flex-start;flex-direction:column}.admin-user{width:100%;justify-content:space-between}}
     @media(max-width:560px){.admin-page{padding:125px 4% 65px}.login-panel{padding:25px 20px}.form-panel,.list-panel{padding:17px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.list-head{align-items:stretch;flex-direction:column}.member-search{max-width:none}}
-  </style>
+  
+    .news-admin-grid{margin-top:22px}.news-admin-grid .form-panel,.news-admin-grid .list-panel{min-width:0}
+    .news-admin-grid .admin-table{min-width:520px}
+    </style>
 </head>
 <body>
   <header class="site-header"><div data-include="navbar"></div></header>
@@ -151,7 +154,22 @@
             </div>
             <p class="security-note">Member profiles are displayed on the public directory.</p>
           </section>
-        </div>
+        <div class="dashboard-grid news-admin-grid">
+<section class="admin-panel form-panel">
+<h2 id="news-form-title">Publish news</h2><p class="admin-muted">Add a headline and image URL. Published news appears on the public homepage.</p>
+<form id="news-form"><input type="hidden" id="news-edit-id">
+<div class="form-grid">
+<div class="full"><label class="admin-label" for="news-headline">News headline *</label><input class="admin-input" id="news-headline" maxlength="180" required placeholder="Enter news headline"></div>
+<div class="full"><label class="admin-label" for="news-image">Image URL *</label><input class="admin-input" id="news-image" type="url" required placeholder="https://..."></div>
+<div><label class="admin-label" for="news-date">Date *</label><input class="admin-input" id="news-date" type="date" required></div>
+<div><label class="admin-label" for="news-link">News link (optional)</label><input class="admin-input" id="news-link" type="url" placeholder="https://..."></div>
+<div class="full"><label class="admin-label" for="news-description">Short description</label><textarea class="admin-input" id="news-description" maxlength="400" placeholder="A short summary..."></textarea></div>
+<div class="full"><label class="admin-label" for="news-published">Publication status</label><select class="admin-input" id="news-published"><option value="true">Published — show on homepage</option><option value="false">Draft — hidden from public</option></select></div>
+</div>
+<div class="form-actions"><button class="admin-submit" id="news-save" type="submit">Publish news</button><button class="admin-secondary" id="news-cancel" type="button" hidden>Cancel</button></div><div class="admin-message" id="news-message" role="status"></div>
+</form></section>
+<section class="admin-panel list-panel"><div class="list-head"><h2>All News <span class="member-total" id="news-total">(—)</span></h2></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Headline</th><th>Status</th><th>Actions</th></tr></thead><tbody id="news-rows"><tr><td colspan="3" class="empty-state">Loading news…</td></tr></tbody></table></div></section>
+</div>
       </section>
     </div>
   </main>
@@ -251,6 +269,7 @@
         setSignedIn(user);
         await ensureMembersCollection();
         await loadMembers();
+        await loadNews();
       } catch (error) {
         console.error(error);
         await signOut(auth);
@@ -381,6 +400,66 @@
         button.textContent = $("edit-id").value ? "Save changes" : "Add member";
       }
     });
+
+
+    // Latest News management — protected by the same approved admin UID.
+    let newsItems=[];
+    const newsCollection=collection(db,"news");
+    async function loadNews(){
+      const body=$("news-rows"); body.innerHTML='<tr><td colspan="3" class="empty-state">Loading news…</td></tr>';
+      try{
+        const snap=await getDocs(newsCollection);
+        newsItems=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+        $("news-total").textContent="("+newsItems.length+")"; body.replaceChildren();
+        if(!newsItems.length){body.innerHTML='<tr><td colspan="3" class="empty-state">No news yet. Publish your first update.</td></tr>';return;}
+        newsItems.forEach(item=>{
+          const tr=document.createElement("tr"),title=document.createElement("td");title.textContent=item.headline||"Untitled";
+          const status=document.createElement("td");status.textContent=item.published?"Published":"Draft";
+          const actionsCell=document.createElement("td"),actions=document.createElement("div");actions.className="row-actions";
+          const edit=document.createElement("button");edit.type="button";edit.className="admin-edit";edit.textContent="Edit";edit.addEventListener("click",()=>editNews(item));
+          const toggle=document.createElement("button");toggle.type="button";toggle.className="admin-edit";toggle.textContent=item.published?"Unpublish":"Publish";toggle.addEventListener("click",()=>toggleNews(item));
+          const del=document.createElement("button");del.type="button";del.className="admin-delete";del.textContent="Delete";del.addEventListener("click",()=>deleteNews(item));
+          actions.append(edit,toggle,del);actionsCell.append(actions);tr.append(title,status,actionsCell);body.append(tr);
+        });
+      }catch(e){console.error(e);body.innerHTML='<tr><td colspan="3" class="empty-state">Could not load news.</td></tr>';}
+    }
+    function editNews(n){
+      $("news-edit-id").value=n.id;$("news-headline").value=n.headline||"";$("news-image").value=n.imageUrl||"";
+      $("news-date").value=n.date||"";$("news-link").value=n.link||"";$("news-description").value=n.description||"";
+      $("news-published").value=String(!!n.published);$("news-form-title").textContent="Edit news";
+      $("news-save").textContent="Save changes";$("news-cancel").hidden=false;hideMessage($("news-message"));
+      $("news-headline").focus();window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function resetNewsForm(){
+      $("news-form").reset();$("news-edit-id").value="";$("news-published").value="true";
+      $("news-form-title").textContent="Publish news";$("news-save").textContent="Publish news";$("news-cancel").hidden=true;hideMessage($("news-message"));
+    }
+    $("news-cancel").addEventListener("click",resetNewsForm);
+    $("news-form").addEventListener("submit",async e=>{
+      e.preventDefault();if(!auth.currentUser||!authorized)return;
+      const button=$("news-save");button.disabled=true;button.textContent="Saving…";hideMessage($("news-message"));
+      const imageUrl=$("news-image").value.trim();
+      if(!/^https?:\/\//i.test(imageUrl)){message($("news-message"),"Please enter a valid image URL.");button.disabled=false;button.textContent="Publish news";return;}
+      const data={headline:$("news-headline").value.trim(),imageUrl,date:$("news-date").value,link:$("news-link").value.trim(),description:$("news-description").value.trim(),published:$("news-published").value==="true",updatedAt:serverTimestamp()};
+      try{
+        const id=$("news-edit-id").value;
+        if(id)await updateDoc(doc(db,"news",id),data);
+        else{data.createdAt=serverTimestamp();data.createdBy=auth.currentUser.uid;await addDoc(newsCollection,data);}
+        resetNewsForm();await loadNews();message($("news-message"),id?"News updated successfully.":"News published successfully.",true);
+      }catch(err){console.error(err);message($("news-message"),friendlyError(err));}
+      finally{button.disabled=false;button.textContent=$("news-edit-id").value?"Save changes":"Publish news";}
+    });
+    async function toggleNews(n){
+      if(!auth.currentUser||!authorized)return;
+      try{await updateDoc(doc(db,"news",n.id),{published:!n.published,updatedAt:serverTimestamp()});await loadNews();}
+      catch(e){alert(friendlyError(e));}
+    }
+    async function deleteNews(n){
+      if(!auth.currentUser||!authorized)return;
+      if(!window.confirm('Delete "'+(n.headline||"this news item")+'"? This cannot be undone.'))return;
+      try{await deleteDoc(doc(db,"news",n.id));await loadNews();}
+      catch(e){alert(friendlyError(e));}
+    }
 
     let pendingDeleteMember = null;
     const deleteModal = $("delete-confirm");
