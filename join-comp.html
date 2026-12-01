@@ -21,6 +21,33 @@
     .join-comp-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#ffbd78;box-shadow:0 0 12px rgba(255,189,120,.7)}
     .join-comp-back{display:inline-flex;justify-content:center;align-items:center;min-height:44px;margin-top:28px;padding:11px 22px;border:1px solid rgba(169,211,255,.38);border-radius:999px;background:linear-gradient(105deg,#a83250,#632846 48%,#17549a);color:#fff;text-decoration:none;font-size:10px;font-weight:850;letter-spacing:.1em}
     @media(prefers-reduced-motion:reduce){.join-comp-back{transition:none}}
+
+    .comp-rules{width:min(1120px,100%);margin:0 auto;padding:12px 20px 100px;color:#f7faff}
+    .comp-rules-heading{text-align:center;max-width:720px;margin:0 auto 34px}
+    .comp-rules-heading h2{margin:18px 0 10px;font-size:clamp(30px,4vw,44px);letter-spacing:-.04em}
+    .comp-rules-heading p{margin:0;color:#c5d5ec;font-size:14px;line-height:1.8}
+    .comp-rules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .comp-rule-card{position:relative;overflow:hidden;padding:27px;border:1px solid rgba(157,195,240,.17);border-radius:22px;background:linear-gradient(145deg,rgba(18,44,80,.88),rgba(5,18,40,.94));box-shadow:0 18px 44px rgba(0,0,0,.16)}
+    .comp-rule-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#8dc8ff,#a83250)}
+    .comp-rule-card-wide{grid-column:1/-1}
+    .comp-rule-number{display:inline-grid;place-items:center;width:36px;height:36px;margin-bottom:18px;border:1px solid rgba(164,205,255,.24);border-radius:12px;background:rgba(92,147,210,.12);color:#b9dcff;font-size:12px;font-weight:900}
+    .comp-rule-kicker{display:block;color:#9fcaff;font-size:9px;font-weight:900;letter-spacing:.16em}
+    .comp-rule-card h3,.comp-pdf-copy h3{margin:8px 0 13px;color:#fff;font-size:21px;letter-spacing:-.025em}
+    .comp-rule-card ul{margin:0;padding-left:19px;color:#cbd9ec;font-size:13px;line-height:1.8}
+    .comp-rule-card li{padding-left:4px;margin:0 0 7px}
+    .comp-rule-card li:last-child{margin-bottom:0}
+    .comp-rule-card strong{color:#fff}
+    .comp-rule-contact p{color:#cbd9ec;font-size:13px;line-height:1.7}
+    .comp-contact-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:13px 0;border-top:1px solid rgba(157,195,240,.13);font-size:12px}
+    .comp-contact-row strong{color:#fff}.comp-contact-row span{color:#9fb5d1}.comp-contact-row a{grid-column:1/-1;color:#a9d2ff;text-decoration:none;font-weight:800}
+    .comp-pdf-panel{display:flex;align-items:center;gap:20px;margin-top:22px;padding:25px;border:1px solid rgba(157,195,240,.22);border-radius:22px;background:linear-gradient(110deg,rgba(26,61,105,.9),rgba(8,24,50,.96));box-shadow:0 20px 50px rgba(0,0,0,.2)}
+    .comp-pdf-icon{display:grid;place-items:center;flex:0 0 58px;height:66px;border-radius:15px;background:linear-gradient(145deg,#a83250,#17549a);color:#fff;font-size:15px;font-weight:950;letter-spacing:.06em}
+    .comp-pdf-copy{flex:1}.comp-pdf-copy h3{margin-bottom:5px}.comp-pdf-copy p{margin:0;color:#c5d5ec;font-size:12px;line-height:1.7}
+    .comp-pdf-actions{display:flex;flex-wrap:wrap;gap:9px}
+    .comp-pdf-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border:1px solid rgba(169,211,255,.35);border-radius:999px;background:linear-gradient(105deg,#a83250,#632846 48%,#17549a);color:#fff;text-decoration:none;font-size:9px;font-weight:900;letter-spacing:.1em;white-space:nowrap}
+    .comp-pdf-secondary{background:rgba(89,139,197,.12)}
+    @media(max-width:700px){.comp-rules{padding:8px 16px 70px}.comp-rules-grid{grid-template-columns:1fr}.comp-rule-card-wide{grid-column:auto}.comp-pdf-panel{align-items:flex-start;flex-wrap:wrap}.comp-pdf-copy{flex-basis:calc(100% - 80px)}.comp-pdf-actions{width:100%}.comp-pdf-button{flex:1}}
+    @media(prefers-reduced-motion:reduce){.comp-rule-card,.comp-pdf-button{transition:none}}
   </style>
 </head>
 <body>
@@ -32,6 +59,96 @@
       <p>Competition information and registration details will be announced here. Please check back soon for updates.</p>
       <div class="join-comp-status">UNDER DEVELOPMENT</div>
       <div><a class="join-comp-back" href="index.html">BACK TO HOME</a></div>
+    </section>
+
+    <section class="comp-rules" aria-labelledby="comp-rules-title">
+      <div class="comp-rules-heading">
+        <span class="join-comp-label">OFFICIAL COMPETITION INFORMATION · 2025</span>
+        <h2 id="comp-rules-title">Rules &amp; Regulations</h2>
+        <p>Please review the official competition regulations before taking part. These rules are reproduced from the 2025 regulations document.</p>
+      </div>
+
+      <div class="comp-rules-grid">
+        <article class="comp-rule-card comp-rule-card-wide">
+          <span class="comp-rule-number">01</span>
+          <div><span class="comp-rule-kicker">IMPORTANT INFORMATION</span><h3>General Competition Rules</h3></div>
+          <ul>
+            <li>All contestants must be born on or after <strong>31 January 2006</strong>.</li>
+            <li>The competition will be held in <strong>Sinhala and English</strong> medium only.</li>
+            <li>A letter certified by the respective school principal, confirming contestants' identities, is mandatory.</li>
+            <li>Only <strong>two contestants</strong> from one school may participate in one category. For Sinhala Announcing, up to <strong>four contestants</strong> may participate.</li>
+            <li>Each contestant may participate in <strong>one competition category only</strong>.</li>
+            <li>The top four selected schools will face the second round, held on the same day.</li>
+            <li>All contestants must wear their relevant school uniforms.</li>
+            <li>All contestants must be at the venue by <strong>8.00 a.m.</strong> on the competition day.</li>
+            <li>The judges' decision is final. The judging panel consists of experienced professionals in Media and Journalism.</li>
+            <li>Contestants must maintain discipline throughout the competition. Disciplinary matters are handled by the Judge Board and Organizing Committee.</li>
+          </ul>
+        </article>
+
+        <article class="comp-rule-card">
+          <span class="comp-rule-number">02</span>
+          <span class="comp-rule-kicker">CATEGORY GUIDELINES</span>
+          <h3>Announcing</h3>
+          <ul>
+            <li>Open competition in Sinhala and English.</li>
+            <li>Sinhala: maximum <strong>4 students</strong> per school.</li>
+            <li>English: maximum <strong>2 students</strong> per school.</li>
+            <li>Contestants take part in News Reading, Documentary and Live Reporting.</li>
+          </ul>
+        </article>
+
+        <article class="comp-rule-card">
+          <span class="comp-rule-number">03</span>
+          <span class="comp-rule-kicker">CATEGORY GUIDELINES</span>
+          <h3>Editing</h3>
+          <ul>
+            <li>Open competition in Sinhala and English.</li>
+            <li><strong>Two contestants</strong> may participate from each language medium.</li>
+            <li>Stationery and other necessary documents will be provided by the Organizing Committee.</li>
+          </ul>
+        </article>
+
+        <article class="comp-rule-card">
+          <span class="comp-rule-number">04</span>
+          <span class="comp-rule-kicker">CATEGORY GUIDELINES</span>
+          <h3>Sports Commentary</h3>
+          <ul>
+            <li>Open competition in Sinhala and English.</li>
+            <li><strong>Two contestants</strong> may participate from each language medium.</li>
+            <li>Each contestant may choose one sport: Football, Cricket, Swimming, Rugby, Netball, Volleyball or Athletics.</li>
+          </ul>
+        </article>
+
+        <article class="comp-rule-card">
+          <span class="comp-rule-number">05</span>
+          <span class="comp-rule-kicker">CATEGORY GUIDELINES</span>
+          <h3>Dubbing</h3>
+          <ul>
+            <li>Open competition in Sinhala and English.</li>
+            <li><strong>Two contestants</strong> may participate from each language medium.</li>
+            <li>Contestants must dub a randomly selected clip using the script provided.</li>
+            <li>A preparation time of <strong>5 minutes</strong> will be given before the performance.</li>
+          </ul>
+        </article>
+
+        <article class="comp-rule-card comp-rule-contact">
+          <span class="comp-rule-kicker">NEED CLARIFICATION?</span>
+          <h3>Contact the Organizing Committee</h3>
+          <p>For further clarifications, contact the organizing committee:</p>
+          <div class="comp-contact-row"><strong>Pawan Udara</strong><span>President</span><a href="tel:0705856470">070 585 6470</a></div>
+          <div class="comp-contact-row"><strong>Kaweesha Madugalla</strong><span>Assistant Secretary</span><a href="tel:0741769540">074 176 9540</a></div>
+        </article>
+      </div>
+
+      <div class="comp-pdf-panel">
+        <div class="comp-pdf-icon" aria-hidden="true">PDF</div>
+        <div class="comp-pdf-copy"><span class="comp-rule-kicker">ORIGINAL DOCUMENT</span><h3>Official Competition Regulations 2025</h3><p>Read the complete four-page regulations document, including the original Sinhala and English rules.</p></div>
+        <div class="comp-pdf-actions">
+          <a href="assets/40b88e3e-5079-4c40-a89a-af0bbcaebfed_Competition-Regulations-2025.pdf" class="comp-pdf-button comp-pdf-secondary" target="_blank" rel="noopener">VIEW PDF</a>
+          <a href="assets/40b88e3e-5079-4c40-a89a-af0bbcaebfed_Competition-Regulations-2025.pdf" class="comp-pdf-button" download="Thissa-Jayawardhane-Memorial-Competition-Regulations-2025.pdf">DOWNLOAD RULES</a>
+        </div>
+      </div>
     </section>
   </main>
   <div data-include="footer"></div>
