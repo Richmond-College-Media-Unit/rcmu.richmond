@@ -26,7 +26,7 @@ service cloud.firestore {
         ])
         && request.resource.data.keys().hasOnly([
           "fullName", "grade", "indexNo", "contactNumber", "email",
-          "interests", "reason", "status", "createdAt"
+          "reason", "status", "createdAt"
         ])
         && request.resource.data.fullName is string
         && request.resource.data.fullName.size() >= 3
