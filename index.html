@@ -30,28 +30,7 @@
 </div><div class="hero-shade"></div>
 <div class="hero-content"><div class="hero-logos"><img class="hero-logo" src="assets/icons/150%20logo.png" alt="Richmond College logo"><img class="hero-logo rcmu" src="assets/icons/logowhite-02.png" alt="Richmond College Media Unit logo"></div><div class="hero-kicker">MEDIA UNIT OF RICHMOND COLLEGE</div><h1 class="hero-slogan">EXPLORE THE TRUTH</h1></div>
 </section>
-<section class="section news-section" id="latest-news"><div class="news-heading"><div><span class="section-eyebrow">FROM THE MEDIA UNIT</span><h2>Latest News</h2><p>Stories, updates and highlights from the Richmond College community.</p></div></div><div class="news-grid" id="latest-news-grid"><div class="news-loading">Loading latest news…</div></div></section>
 </main>
 <div data-include="footer"></div>
 <script src="assets/js/navigation.js"></script>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-const app=initializeApp({apiKey:"AIzaSyAfPj_5BaQZSNUZjxqpwWGxntCHWJtJj-I",authDomain:"rcmu-nexus.firebaseapp.com",projectId:"rcmu-nexus",storageBucket:"rcmu-nexus.firebasestorage.app",messagingSenderId:"292204659873",appId:"1:292204659873:web:8ceca8131ef526a0269ce0"});
-const grid=document.getElementById("latest-news-grid");
-try{
- const snap=await getDocs(collection(getFirestore(app),"news"));
- const items=snap.docs.map(d=>({id:d.id,...d.data()})).filter(n=>n.published===true).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).slice(0,3);
- grid.replaceChildren();
- if(!items.length){grid.innerHTML='<div class="news-empty">No news published yet. Check back soon.</div>';}
- items.forEach(n=>{
-  const card=document.createElement("article");card.className="news-card";
-  const title=document.createElement("h3");title.textContent=n.headline||"Untitled news";
-  const link=document.createElement("a");link.className="news-image-link";link.href="#latest-news";link.setAttribute("aria-label",n.headline||"Read news");
-  const img=document.createElement("img");img.src=n.imageUrl||"";img.alt=n.headline||"News image";img.loading="lazy";img.onerror=()=>{img.style.display="none";};
-  link.append(img);const meta=document.createElement("div");meta.className="news-meta";meta.textContent=n.date||"RCMU News";
-  const desc=document.createElement("p");desc.textContent=n.description||"";
-  card.append(title,link,meta,desc);grid.append(card);
- });
-}catch(e){console.error("Latest news:",e);grid.innerHTML='<div class="news-empty">News is temporarily unavailable.</div>';}
-</script><script src="assets/js/slideshow.js"></script><script src="assets/js/main.js"></script></body></html>
+<script src="assets/js/slideshow.js"></script><script src="assets/js/main.js"></script></body></html>
