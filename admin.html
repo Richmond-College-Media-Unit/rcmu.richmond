@@ -302,6 +302,10 @@
       if (code === "auth/too-many-requests") return "Too many attempts. Please wait and try again later.";
       if (code === "auth/network-request-failed") return "Network error. Check your internet connection.";
       if (code === "permission-denied" || code === "firestore/permission-denied") return "Permission denied. Your account does not have permission to perform this action.";
+      if (code === "storage/unauthorized") return "Image upload blocked by Firebase Storage Rules. Publish the latest storage.rules in Firebase Console → Storage → Rules.";
+      if (code === "storage/bucket-not-found" || code === "storage/project-not-found") return "Firebase Storage bucket was not found. Check that Storage is enabled for the rcmu-nexus project.";
+      if (code === "storage/retry-limit-exceeded" || code === "storage/canceled") return "Image upload did not finish. Check your connection and try again.";
+      if (code === "storage/unknown") return "Firebase Storage could not complete the upload. Check Storage setup and browser console for details.";
       return error?.message || "Something went wrong. Please try again.";
     }
     function setSignedIn(user) {
