@@ -46,6 +46,24 @@
     .admin-submit:disabled{opacity:.55;cursor:wait;transform:none}
     .admin-message{display:none;margin-top:15px;padding:11px 13px;border:1px solid rgba(248,113,113,.25);border-radius:8px;background:rgba(127,29,29,.16);color:#fecaca;font-size:12px;line-height:1.6}
     .admin-message.success{border-color:rgba(74,222,128,.25);background:rgba(20,83,45,.2);color:#bbf7d0}
+
+    .dashboard-home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:34px 0 12px}
+    .dashboard-main-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:245px;padding:30px;text-align:left;border:1px solid rgba(129,178,255,.22);border-radius:18px;background:radial-gradient(circle at 90% 8%,rgba(55,125,235,.22),transparent 34%),linear-gradient(145deg,rgba(10,37,82,.98),rgba(3,14,34,.98));color:#f5f8ff;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+    .dashboard-main-card:hover{transform:translateY(-3px);border-color:rgba(125,180,255,.58);box-shadow:0 22px 50px rgba(0,0,0,.24)}
+    .main-card-icon{width:50px;height:50px;display:grid;place-items:center;margin-bottom:25px;border:1px solid rgba(129,178,255,.25);border-radius:14px;background:rgba(44,112,220,.2);color:#b9d5ff;font-size:25px}
+    .news-main-card .main-card-icon{background:rgba(32,151,190,.16);color:#9de5f3}
+    .main-card-kicker{color:#81b5ff;font-size:9px;font-weight:800;letter-spacing:.18em}
+    .dashboard-main-card strong{margin:8px 0;font:800 clamp(21px,2.5vw,27px)/1.2 'HONOR Sans',sans-serif}
+    .main-card-description{max-width:420px;color:#a9bddb;font-size:12px;line-height:1.75}
+    .main-card-action{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:22px;color:#c4dcff;font-size:11px;font-weight:800}
+    .main-card-action span{font-size:17px;transition:transform .2s}
+    .dashboard-main-card:hover .main-card-action span{transform:translateX(4px)}
+    .management-section[hidden]{display:none!important}
+    .section-back-row{display:flex;align-items:center;gap:16px;margin:28px 0 20px}
+    .section-back-row .admin-secondary{min-height:36px}
+    .section-back-row .admin-eyebrow{margin-left:auto}
+    @media(max-width:700px){.dashboard-home{grid-template-columns:1fr;gap:14px;margin-top:24px}.dashboard-main-card{min-height:210px;padding:23px}.main-card-icon{margin-bottom:18px}.section-back-row{margin:20px 0 15px}}
+
     .dashboard{display:none}
     .dashboard-grid{display:grid;grid-template-columns:minmax(300px,.82fr) minmax(0,1.5fr);gap:20px;align-items:start}
     .form-panel{padding:23px}
@@ -162,7 +180,7 @@
 
       <section id="dashboard-view" class="dashboard">
         <header class="admin-top">
-          <div><span class="admin-eyebrow">RCMU · Control panel</span><h1>Members Management</h1><p>Add, update and manage the people in your Media Unit directory.</p></div>
+          <div><span class="admin-eyebrow">RCMU · Control panel</span><h1>Admin Dashboard</h1><p>Choose a workspace to manage the RCMU Media Unit.</p></div>
           <div class="admin-user"><span id="admin-email"></span><button class="admin-logout" id="logout-button" type="button">Sign out</button></div>
         </header>
         <div class="dashboard-grid">
@@ -197,6 +215,24 @@
             </div>
             <p class="security-note">Member profiles are displayed on the public directory.</p>
           </section>
+        </div>
+        <div class="dashboard-home" id="dashboard-home">
+          <button class="dashboard-main-card members-main-card" type="button" data-open-section="members">
+            <span class="main-card-icon" aria-hidden="true">♙</span><span class="main-card-kicker">MEMBERS DIRECTORY</span>
+            <strong>Members Management</strong><span class="main-card-description">Add new members, update profiles and manage the RCMU directory.</span>
+            <span class="main-card-action">Open Members <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="dashboard-main-card news-main-card" type="button" data-open-section="news">
+            <span class="main-card-icon" aria-hidden="true">▤</span><span class="main-card-kicker">CONTENT STUDIO</span>
+            <strong>News Management</strong><span class="main-card-description">Publish announcements, manage drafts and update the latest news.</span>
+            <span class="main-card-action">Open News <span aria-hidden="true">→</span></span>
+          </button>
+        </div>
+        <section class="management-section" id="members-section" hidden>
+          <div class="section-back-row"><button class="admin-secondary" type="button" data-back-dashboard>← Dashboard</button><span class="admin-eyebrow">MEMBERS MANAGEMENT</span></div>
+        </section>
+        <section class="management-section" id="news-section" hidden>
+          <div class="section-back-row"><button class="admin-secondary" type="button" data-back-dashboard>← Dashboard</button><span class="admin-eyebrow">NEWS MANAGEMENT</span></div>
         <div class="news-workspace-heading"><div><span class="admin-eyebrow">NEWSROOM · CONTENT STUDIO</span><h2>News management</h2><p>Create announcements, manage drafts and keep the RCMU community updated.</p></div><span class="news-workspace-mark" aria-hidden="true">✦</span></div>
 <div class="dashboard-grid news-admin-grid">
 <section class="admin-panel form-panel news-compose-panel">
@@ -214,6 +250,7 @@
 </form></section>
 <section class="admin-panel list-panel news-library-panel"><div class="news-library-heading"><div><span class="news-panel-kicker">CONTENT LIBRARY</span><h2>All News <span class="member-total" id="news-total">(—)</span></h2><p class="admin-muted">Review published stories and drafts in one place.</p></div><span class="news-library-icon" aria-hidden="true">▤</span></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Headline</th><th>Status</th><th>Actions</th></tr></thead><tbody id="news-rows"><tr><td colspan="3" class="empty-state">Loading news…</td></tr></tbody></table></div></section>
 </div>
+        </section>
       </section>
     </div>
   </main>
@@ -324,6 +361,16 @@
       }
     });
 
+    function showDashboardHome(){
+      $("dashboard-home").hidden=false;$("members-section").hidden=true;$("news-section").hidden=true;
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function openDashboardSection(name){
+      $("dashboard-home").hidden=true;$("members-section").hidden=name!=="members";$("news-section").hidden=name!=="news";
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    document.querySelectorAll("[data-open-section]").forEach(button=>button.addEventListener("click",()=>openDashboardSection(button.dataset.openSection)));
+    document.querySelectorAll("[data-back-dashboard]").forEach(button=>button.addEventListener("click",showDashboardHome));
     $("logout-button").addEventListener("click", () => signOut(auth));
     $("admin-search").addEventListener("input", renderRows);
     $("member-index").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0,4); });
