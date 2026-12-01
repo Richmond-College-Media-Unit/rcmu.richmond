@@ -183,6 +183,19 @@
           <div><span class="admin-eyebrow">RCMU · Control panel</span><h1>Admin Dashboard</h1><p>Choose a workspace to manage the RCMU Media Unit.</p></div>
           <div class="admin-user"><span id="admin-email"></span><button class="admin-logout" id="logout-button" type="button">Sign out</button></div>
         </header>
+        <div class="dashboard-home" id="dashboard-home"><button class="dashboard-main-card members-main-card" type="button" data-open-section="members">
+            <span class="main-card-icon" aria-hidden="true">♙</span><span class="main-card-kicker">MEMBERS DIRECTORY</span>
+            <strong>Members Management</strong><span class="main-card-description">Add new members, update profiles and manage the RCMU directory.</span>
+            <span class="main-card-action">Open Members <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="dashboard-main-card news-main-card" type="button" data-open-section="news">
+            <span class="main-card-icon" aria-hidden="true">▤</span><span class="main-card-kicker">CONTENT STUDIO</span>
+            <strong>News Management</strong><span class="main-card-description">Publish announcements, manage drafts and update the latest news.</span>
+            <span class="main-card-action">Open News <span aria-hidden="true">→</span></span>
+          </button>
+        </div>
+        <section class="management-section" id="members-section" hidden>
+          <div class="section-back-row"><button class="admin-secondary" type="button" data-back-dashboard>← Dashboard</button><span class="admin-eyebrow">MEMBERS MANAGEMENT</span></div>
         <div class="dashboard-grid">
           <section class="admin-panel form-panel">
             <h2 id="form-title">Add a member</h2>
@@ -216,20 +229,6 @@
             <p class="security-note">Member profiles are displayed on the public directory.</p>
           </section>
         </div>
-        <div class="dashboard-home" id="dashboard-home">
-          <button class="dashboard-main-card members-main-card" type="button" data-open-section="members">
-            <span class="main-card-icon" aria-hidden="true">♙</span><span class="main-card-kicker">MEMBERS DIRECTORY</span>
-            <strong>Members Management</strong><span class="main-card-description">Add new members, update profiles and manage the RCMU directory.</span>
-            <span class="main-card-action">Open Members <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="dashboard-main-card news-main-card" type="button" data-open-section="news">
-            <span class="main-card-icon" aria-hidden="true">▤</span><span class="main-card-kicker">CONTENT STUDIO</span>
-            <strong>News Management</strong><span class="main-card-description">Publish announcements, manage drafts and update the latest news.</span>
-            <span class="main-card-action">Open News <span aria-hidden="true">→</span></span>
-          </button>
-        </div>
-        <section class="management-section" id="members-section" hidden>
-          <div class="section-back-row"><button class="admin-secondary" type="button" data-back-dashboard>← Dashboard</button><span class="admin-eyebrow">MEMBERS MANAGEMENT</span></div>
         </section>
         <section class="management-section" id="news-section" hidden>
           <div class="section-back-row"><button class="admin-secondary" type="button" data-back-dashboard>← Dashboard</button><span class="admin-eyebrow">NEWS MANAGEMENT</span></div>
