@@ -21,12 +21,12 @@ service cloud.firestore {
     match /applications/{applicationId} {
       // Applicants may submit a new application, but cannot read or alter applications.
       allow create: if request.resource.data.keys().hasAll([
-          "fullName", "grade", "indexNo", "contactNumber", "email",
-          "reason", "status", "createdAt"
+          "fullName", "grade", "indexNo", "contactNumber",
+          "status", "createdAt"
         ])
         && request.resource.data.keys().hasOnly([
           "fullName", "grade", "indexNo", "contactNumber", "email",
-          "reason", "status", "createdAt"
+          "status", "createdAt"
         ])
         && request.resource.data.fullName is string
         && request.resource.data.fullName.size() >= 3
@@ -40,12 +40,10 @@ service cloud.firestore {
         && request.resource.data.contactNumber is string
         && request.resource.data.contactNumber.size() >= 7
         && request.resource.data.contactNumber.size() <= 20
-        && request.resource.data.email is string
-        && request.resource.data.email.size() >= 5
-        && request.resource.data.email.size() <= 120
-        && request.resource.data.reason is string
-        && request.resource.data.reason.size() >= 20
-        && request.resource.data.reason.size() <= 1200
+        && (!("email" in request.resource.data)
+          || (request.resource.data.email is string
+            && request.resource.data.email.size() >= 5
+            && request.resource.data.email.size() <= 120))
         && request.resource.data.status == "Pending"
         && request.resource.data.createdAt == request.time;
       // Only the designated administrator can review, update or remove applications.
