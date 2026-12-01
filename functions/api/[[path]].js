@@ -70,6 +70,7 @@ async function handle(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method.toUpperCase();
+  if (!["GET", "HEAD", "OPTIONS"].includes(method) && !sameOrigin(request)) return fail("Invalid request origin.", 403);
 
   if (path === "/api/health" && method === "GET") {
     try { await env.DB.prepare("SELECT 1").first(); return json({ ok: true, service: "RCMU Cloudflare API" }); } catch { return fail("D1 database is not ready.", 503); }
