@@ -337,3 +337,21 @@ body.release-notice-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .rcmu-work .rcmu-work-read,.rcmu-work .rcmu-work-read span{transition:none}
 }
+
+
+/* Keep homepage story-card actions aligned along one shared baseline */
+.rcmu-work-grid{align-items:stretch}
+.rcmu-work-card{height:100%}
+.rcmu-work-body{height:100%;min-width:0}
+.rcmu-work .rcmu-work-read{
+  margin-top:auto;
+  flex:0 0 auto;
+  min-height:42px;
+  white-space:nowrap;
+}
+@media(max-width:900px){
+  .rcmu-work-card:last-child .rcmu-work-body{height:auto}
+}
+@media(max-width:600px){
+  .rcmu-work .rcmu-work-read{margin-top:18px}
+}
