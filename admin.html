@@ -50,7 +50,7 @@
     .dashboard-home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:34px 0 12px}
     .dashboard-main-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:245px;padding:30px;text-align:left;border:1px solid rgba(129,178,255,.22);border-radius:18px;background:radial-gradient(circle at 90% 8%,rgba(55,125,235,.22),transparent 34%),linear-gradient(145deg,rgba(10,37,82,.98),rgba(3,14,34,.98));color:#f5f8ff;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
     .dashboard-main-card:hover{transform:translateY(-3px);border-color:rgba(125,180,255,.58);box-shadow:0 22px 50px rgba(0,0,0,.24)}
-    .main-card-icon{width:50px;height:50px;display:grid;place-items:center;margin-bottom:25px;border:1px solid rgba(129,178,255,.25);border-radius:14px;background:rgba(44,112,220,.2);color:#b9d5ff;font-size:25px}
+    .main-card-icon{width:50px;height:50px;display:grid;place-items:center;margin-bottom:25px;border:1px solid rgba(129,178,255,.25);border-radius:14px;background:rgba(44,112,220,.2);color:#b9d5ff}.main-card-icon svg{width:25px;height:25px;display:block}
     .news-main-card .main-card-icon{background:rgba(32,151,190,.16);color:#9de5f3}
     .main-card-kicker{color:#81b5ff;font-size:9px;font-weight:800;letter-spacing:.18em}
     .dashboard-main-card strong{margin:8px 0;font:800 clamp(21px,2.5vw,27px)/1.2 'HONOR Sans',sans-serif}
@@ -184,12 +184,12 @@
           <div class="admin-user"><span id="admin-email"></span><button class="admin-logout" id="logout-button" type="button">Sign out</button></div>
         </header>
         <div class="dashboard-home" id="dashboard-home"><button class="dashboard-main-card members-main-card" type="button" data-open-section="members">
-            <span class="main-card-icon" aria-hidden="true">♙</span><span class="main-card-kicker">MEMBERS DIRECTORY</span>
+            <span class="main-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="main-card-kicker">MEMBERS DIRECTORY</span>
             <strong>Members Management</strong><span class="main-card-description">Add new members, update profiles and manage the RCMU directory.</span>
             <span class="main-card-action">Open Members <span aria-hidden="true">→</span></span>
           </button>
           <button class="dashboard-main-card news-main-card" type="button" data-open-section="news">
-            <span class="main-card-icon" aria-hidden="true">▤</span><span class="main-card-kicker">CONTENT STUDIO</span>
+            <span class="main-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg></span><span class="main-card-kicker">CONTENT STUDIO</span>
             <strong>News Management</strong><span class="main-card-description">Publish announcements, manage drafts and update the latest news.</span>
             <span class="main-card-action">Open News <span aria-hidden="true">→</span></span>
           </button>
@@ -369,8 +369,15 @@
       window.scrollTo({top:0,behavior:"smooth"});
     }
     function openDashboardSection(name){
-      $("dashboard-home").hidden=true;$("members-section").hidden=name!=="members";$("news-section").hidden=name!=="news";
-      window.scrollTo({top:0,behavior:"smooth"});
+      $("dashboard-home").hidden=true;
+      $("members-section").hidden=name!=="members";
+      $("news-section").hidden=name!=="news";
+      const target=name==="members"?$("members-section"):$("news-section");
+      target.setAttribute("tabindex","-1");
+      requestAnimationFrame(()=>{
+        target.scrollIntoView({behavior:"smooth",block:"start"});
+        target.focus({preventScroll:true});
+      });
     }
     document.querySelectorAll("[data-open-section]").forEach(button=>button.addEventListener("click",()=>openDashboardSection(button.dataset.openSection)));
     document.querySelectorAll("[data-back-dashboard]").forEach(button=>button.addEventListener("click",showDashboardHome));
