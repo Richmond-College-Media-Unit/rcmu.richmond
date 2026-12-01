@@ -47,7 +47,7 @@
     .admin-message{display:none;margin-top:15px;padding:11px 13px;border:1px solid rgba(248,113,113,.25);border-radius:8px;background:rgba(127,29,29,.16);color:#fecaca;font-size:12px;line-height:1.6}
     .admin-message.success{border-color:rgba(74,222,128,.25);background:rgba(20,83,45,.2);color:#bbf7d0}
 
-    .dashboard-home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:34px 0 12px}
+    .dashboard-home{display:grid;grid-template-columns:minmax(280px,520px);justify-content:center;gap:22px;margin:34px auto 12px;max-width:100%}
     .dashboard-main-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:245px;padding:30px;text-align:left;border:1px solid rgba(129,178,255,.22);border-radius:18px;background:radial-gradient(circle at 90% 8%,rgba(55,125,235,.22),transparent 34%),linear-gradient(145deg,rgba(10,37,82,.98),rgba(3,14,34,.98));color:#f5f8ff;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
     .dashboard-main-card:hover{transform:translateY(-3px);border-color:rgba(125,180,255,.58);box-shadow:0 22px 50px rgba(0,0,0,.24)}
     .main-card-icon{width:50px;height:50px;display:grid;place-items:center;margin-bottom:25px;border:1px solid rgba(129,178,255,.25);border-radius:14px;background:rgba(44,112,220,.2);color:#b9d5ff}.main-card-icon svg{width:25px;height:25px;display:block}
@@ -59,6 +59,14 @@
     .main-card-action span{font-size:17px;transition:transform .2s}
     .dashboard-main-card:hover .main-card-action span{transform:translateX(4px)}
     .management-section[hidden]{display:none!important}
+    #members-section{position:fixed;inset:0;z-index:1000;overflow-y:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,38px);background:rgba(1,7,20,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+    #members-section:not([hidden]){display:block!important}
+    #members-section .members-modal-shell{width:min(1500px,100%);min-height:calc(100vh - 2 * clamp(16px,3vw,38px));margin:0 auto;padding:clamp(18px,2.5vw,34px);border:1px solid rgba(129,178,255,.2);border-radius:22px;background:linear-gradient(150deg,#071a3b,#030d21);box-shadow:0 28px 90px rgba(0,0,0,.48);animation:membersModalIn .22s ease-out}
+    @keyframes membersModalIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+    #members-section .section-back-row{position:sticky;top:0;z-index:2;margin:-2px 0 24px;padding:8px 0 14px;background:linear-gradient(#071a3b 75%,transparent)}
+    #members-section .dashboard-grid{grid-template-columns:minmax(280px,.72fr) minmax(0,1.6fr);gap:22px}
+    @media(max-width:850px){#members-section .dashboard-grid{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:700px){#members-section{padding:9px}#members-section .members-modal-shell{min-height:calc(100vh - 18px);padding:17px 13px;border-radius:16px}#members-section .section-back-row{margin-bottom:17px}}
     .section-back-row{display:flex;align-items:center;gap:16px;margin:28px 0 20px}
     .section-back-row .admin-secondary{min-height:36px}
     .section-back-row .admin-eyebrow{margin-left:auto}
@@ -188,6 +196,7 @@
           </button>
         </div>
         <section class="management-section" id="members-section" hidden>
+          <div class="members-modal-shell">
           <div class="section-back-row"><button class="admin-secondary" type="button" data-back-dashboard>← Dashboard</button><span class="admin-eyebrow">MEMBERS MANAGEMENT</span></div>
         <div class="dashboard-grid">
           <section class="admin-panel form-panel">
@@ -222,6 +231,7 @@
             <p class="security-note">Member profiles are displayed on the public directory.</p>
           </section>
         </div>
+          </div>
         </section>
       </section>
     </div>
@@ -338,18 +348,20 @@
 
     function showDashboardHome(){
       $("dashboard-home").hidden=false;$("members-section").hidden=true;
+      document.body.style.overflow="";
       window.scrollTo({top:0,behavior:"smooth"});
     }
     function openDashboardSection(name){
+      if(name!=="members")return;
       $("dashboard-home").hidden=true;
-      $("members-section").hidden=name!=="members";
-      const target=$("members-section");
-      target.setAttribute("tabindex","-1");
-      requestAnimationFrame(()=>{
-        target.scrollIntoView({behavior:"smooth",block:"start"});
-        target.focus({preventScroll:true});
-      });
+      $("members-section").hidden=false;
+      document.body.style.overflow="hidden";
+      $("members-section").setAttribute("tabindex","-1");
+      requestAnimationFrame(()=>$("members-section").focus({preventScroll:true}));
     }
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape"&&!$("members-section").hidden)showDashboardHome();
+    });
     document.querySelectorAll("[data-open-section]").forEach(button=>button.addEventListener("click",()=>openDashboardSection(button.dataset.openSection)));
     document.querySelectorAll("[data-back-dashboard]").forEach(button=>button.addEventListener("click",showDashboardHome));
     $("logout-button").addEventListener("click", () => signOut(auth));
