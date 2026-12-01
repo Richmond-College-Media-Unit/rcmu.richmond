@@ -306,3 +306,23 @@ body{font-family:'HONOR Sans',sans-serif;background:#010615}
 @font-face{font-family:'HONOR Sans';src:url('../fonts/HONORSans-Light.ttf') format('truetype');font-style:normal;font-weight:300;font-display:swap}
 @font-face{font-family:'HONOR Sans';src:url('../fonts/HONORSans-Heavy.ttf') format('truetype');font-style:normal;font-weight:900;font-display:swap}
 html,body,body *:not(svg):not(svg *){font-family:'HONOR Sans',sans-serif!important}
+
+
+/* Latest News — editorial cards inspired by Richmond College's news layout */
+.news-section{background:linear-gradient(180deg,#06132d 0%,#02091b 100%);padding:clamp(64px,8vw,108px) clamp(18px,5vw,76px)}
+.news-heading{max-width:1240px;margin:0 auto 32px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.news-heading h2{margin:9px 0;font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.04em;color:#f7faff}
+.news-heading p{margin:0;color:#9fb3d2;font-size:14px;line-height:1.7}
+.news-view-all{flex:0 0 auto;color:#9bc4ff;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.14em;padding:13px 16px;border:1px solid rgba(129,178,255,.25);border-radius:8px}
+.news-view-all:hover{background:rgba(45,112,220,.15);border-color:#72aaff}
+.news-grid{width:min(1240px,100%);margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.news-card{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.news-card h3{order:0;margin:0 0 13px;color:#f4f8ff;font-size:clamp(17px,1.7vw,22px);line-height:1.35;font-weight:700;letter-spacing:-.02em}
+.news-image-link{order:1;display:block;overflow:hidden;aspect-ratio:16/10;border-radius:13px;background:#0b2148;border:1px solid rgba(128,176,255,.15)}
+.news-image-link img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease}
+.news-card:hover .news-image-link img{transform:scale(1.035)}
+.news-meta{order:2;margin-top:15px;color:#81b2ff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.news-card p{order:3;margin:8px 0 0;color:#a8bad5;font-size:12px;line-height:1.75}
+.news-loading,.news-empty{grid-column:1/-1;padding:30px;color:#9fb3d2;text-align:center;border:1px solid rgba(129,178,255,.14);border-radius:12px}
+@media(max-width:850px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media(max-width:560px){.news-heading{align-items:flex-start;flex-direction:column;margin-bottom:24px}.news-grid{grid-template-columns:1fr;gap:28px}.news-card h3{font-size:19px}.news-image-link{aspect-ratio:16/9}.news-section{padding:58px 18px}}
