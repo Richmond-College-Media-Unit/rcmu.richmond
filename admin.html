@@ -649,8 +649,8 @@
         addMember.addEventListener("click", async () => {
           if (!auth.currentUser || !authorized || addMember.disabled) return;
           const applicantIndex = String(item.indexNo || "").trim();
-          if (!/^\d{4}$/.test(applicantIndex)) {
-            alert("This applicant's index number must contain exactly 4 digits before they can be added. Please correct the application details first.");
+          if (!applicantIndex) {
+            alert("This application does not include an index number, so it cannot be added yet.");
             return;
           }
           const duplicate = members.find(member =>
