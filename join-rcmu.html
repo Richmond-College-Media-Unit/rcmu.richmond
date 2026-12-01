@@ -69,8 +69,7 @@
             <div class="join-rcmu-field"><label for="app-grade">Current grade *</label><select id="app-grade" name="grade" required><option value="">Select your grade</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option></select></div>
             <div class="join-rcmu-field"><label for="app-index">Admission / index number *</label><input id="app-index" name="indexNo" maxlength="20" required placeholder="Enter your student number"></div>
             <div class="join-rcmu-field"><label for="app-contact">Contact number *</label><input id="app-contact" name="contactNumber" type="tel" inputmode="tel" maxlength="20" minlength="7" required placeholder="07X XXX XXXX"></div>
-            <div class="join-rcmu-field full"><label for="app-email">Email address *</label><input id="app-email" name="email" type="email" maxlength="120" autocomplete="email" required placeholder="you@example.com"></div>
-            <div class="join-rcmu-field full"><label for="app-reason">Why do you want to join RCMU? *</label><textarea id="app-reason" name="reason" minlength="20" maxlength="1200" required placeholder="Tell us about your interests, experience and what you hope to contribute (at least 20 characters)."></textarea><span class="join-rcmu-hint">20–1200 characters</span></div>
+            <div class="join-rcmu-field full"><label for="app-email">Email address (optional)</label><input id="app-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com"></div>
           </div>
           <button class="join-rcmu-submit" id="join-submit" type="submit">Submit application <span aria-hidden="true">→</span></button>
           <div class="join-rcmu-message" id="join-message" role="status" aria-live="polite"></div>
@@ -111,7 +110,6 @@
         indexNo: document.getElementById("app-index").value.trim(),
         contactNumber: document.getElementById("app-contact").value.trim(),
         email: document.getElementById("app-email").value.trim(),
-        reason: document.getElementById("app-reason").value.trim(),
         status: "Pending",
         createdAt: serverTimestamp()
       };
