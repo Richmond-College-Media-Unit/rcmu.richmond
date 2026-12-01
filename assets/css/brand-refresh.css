@@ -522,3 +522,68 @@ body.release-notice-open{overflow:hidden}
   :where(body) a[class*="btn"],
   :where(body) [role="button"]{transition:none}
 }
+
+
+/* Final CTA UX polish: clean labels, clear interaction and accessible targets */
+:where(body) button:not(.hero button):not(.nav-toggle):not(.slide-dot),
+:where(body) input[type="button"],
+:where(body) input[type="submit"],
+:where(body) input[type="reset"],
+:where(body) .btn,
+:where(body) a.button,
+:where(body) a[class*="btn"],
+:where(body) .nav-join,
+:where(body) .rcmu-work-read,
+:where(body) .eagle-gallery-link,
+:where(body) .error-home,
+:where(body) .error-back{
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  -webkit-font-smoothing:antialiased;
+}
+:where(body) button:not(.hero button):not(.nav-toggle):not(.slide-dot):not(:disabled):active,
+:where(body) input[type="button"]:not(:disabled):active,
+:where(body) input[type="submit"]:not(:disabled):active,
+:where(body) input[type="reset"]:not(:disabled):active,
+:where(body) .btn:active,
+:where(body) a.button:active,
+:where(body) a[class*="btn"]:active,
+:where(body) .nav-join:active,
+:where(body) .rcmu-work-read:active,
+:where(body) .eagle-gallery-link:active,
+:where(body) .error-home:active,
+:where(body) .error-back:active{
+  transform:translateY(0) scale(.97);
+  filter:brightness(.96);
+  box-shadow:0 3px 10px rgba(4,12,30,.24),inset 0 1px 2px rgba(0,0,0,.12);
+}
+:where(body) button:not(.hero button):focus-visible,
+:where(body) input[type="button"]:focus-visible,
+:where(body) input[type="submit"]:focus-visible,
+:where(body) input[type="reset"]:focus-visible,
+:where(body) .btn:focus-visible,
+:where(body) a.button:focus-visible,
+:where(body) a[class*="btn"]:focus-visible,
+:where(body) .nav-join:focus-visible,
+:where(body) .rcmu-work-read:focus-visible,
+:where(body) .eagle-gallery-link:focus-visible,
+:where(body) .error-home:focus-visible,
+:where(body) .error-back:focus-visible{
+  outline:2px solid #b9d9fa;
+  outline-offset:4px;
+}
+@media(hover:none){
+  :where(body) button:not(.hero button):not(.nav-toggle):not(.slide-dot):hover,
+  :where(body) .btn:hover,
+  :where(body) a.button:hover,
+  :where(body) a[class*="btn"]:hover,
+  :where(body) .nav-join:hover,
+  :where(body) .rcmu-work-read:hover,
+  :where(body) .eagle-gallery-link:hover,
+  :where(body) .error-home:hover,
+  :where(body) .error-back:hover{
+    transform:none;
+    filter:none;
+  }
+}
