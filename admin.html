@@ -194,6 +194,21 @@
     }
     .admin-page .dashboard-home > .dashboard-main-card:focus-visible{outline:2px solid #a9d3ff;outline-offset:4px}
     @media(max-width:700px){.admin-page .dashboard-home > .dashboard-main-card{min-height:210px;padding:23px}}
+    /* Keep scrolling contained within the Members Management popup. */
+    #members-section{overflow:hidden!important;overscroll-behavior:none}
+    #members-section .members-modal-shell{
+      height:calc(100dvh - 2 * clamp(12px,2.4vw,32px));
+      max-height:calc(100dvh - 2 * clamp(12px,2.4vw,32px));
+      overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+      scrollbar-width:thin;scrollbar-color:rgba(130,177,245,.58) rgba(3,14,34,.35);
+    }
+    #members-section .members-modal-shell::-webkit-scrollbar{width:8px}
+    #members-section .members-modal-shell::-webkit-scrollbar-track{margin:18px 0;border-radius:99px;background:rgba(3,14,34,.35)}
+    #members-section .members-modal-shell::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:99px;background:rgba(130,177,245,.58);background-clip:padding-box}
+    #members-section .members-modal-shell::-webkit-scrollbar-thumb:hover{background:rgba(164,199,255,.82);background-clip:padding-box}
+    @media(max-width:700px){
+      #members-section .members-modal-shell{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}
+    }
   </style>
 </head>
 <body>
