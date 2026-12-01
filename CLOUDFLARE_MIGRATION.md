@@ -1,31 +1,46 @@
 # RCMU Cloudflare migration
 
-This repository is being prepared to move RCMU from Firebase to Cloudflare D1, R2, and Pages Functions / Workers.
-
 ## Target architecture
+- Cloudflare Pages serves the existing static website.
+- Pages Functions / Workers provide the same-origin API and authorization.
+- D1 stores members, news, administrator accounts and hashed sessions.
+- R2 stores news and member image objects; image bytes are never stored in D1.
 
-- D1: members, news, administrator accounts, and server-side sessions.
-- R2: member/news image objects. Image bytes must not be stored in D1.
-- Pages Functions / Workers: same-origin API, authentication, authorization, uploads, and CRUD.
-- Static Pages site: existing public pages and design remain in place while their data sources are migrated.
+## Implemented repository stage
+- `functions/api/[[path]].js`: D1/R2 API, admin bootstrap, PBKDF2 password hashes, HttpOnly session cookies, public member/news reads, protected CRUD, image upload.
+- `migrations/0001_initial_schema.sql`: D1 schema preserving original document fields in `data_json`.
+- `wrangler.toml`: D1 and R2 binding template.
+- `CLOUDFLARE_MIGRATION.md`: deployment and migration checklist.
 
-## Safety rules
+The existing `admin.html`, `index.html`, `news.html`, and `members.html` still use Firebase at this stage. Frontend cutover and data import must be completed and tested before removing those references.
 
-1. Do not delete or disable the Firebase project during migration.
-2. Keep Firestore document IDs as D1 primary keys.
-3. Keep a complete export of Firestore documents and Storage objects before cutover.
-4. Keep legacy image URLs readable until every image has been copied to R2 and verified.
-5. Never put Cloudflare API tokens, R2 credentials, passwords, or bootstrap secrets in Git.
-6. Test against a separate staging D1 database and R2 bucket before production cutover.
+## Cloudflare setup required
+1. Create a D1 database named `rcmu-database`.
+2. Create a private R2 bucket named `rcmu-media`; do not enable public bucket access.
+3. Replace `REPLACE_WITH_D1_DATABASE_ID` in `wrangler.toml` with the real D1 database ID.
+4. Add Pages bindings `DB` (D1) and `MEDIA` (R2) for both Preview and Production environments.
+5. Apply schema with `npx wrangler d1 migrations apply rcmu-database --remote`.
+6. Add the secret `RCMU_BOOTSTRAP_SECRET` in Pages → Settings → Variables and Secrets. Never put it in Git.
+7. Deploy and verify `/api/health` returns `{"ok":true}`.
 
-## D1 schema
+## First administrator
+After the D1 migration is applied and the API is deployed, call `POST /api/admin/bootstrap` once with JSON containing `secret`, `email`, and a new password of at least 12 characters. The endpoint refuses to create another administrator once the table is non-empty. Remove the bootstrap secret immediately after setup. Firebase passwords cannot be exported; the current admin must set a new Cloudflare password.
 
-Apply migrations/0001_initial_schema.sql to a newly created D1 database using Wrangler. The schema includes data_json columns to retain original Firestore fields that are not yet represented as first-class columns.
+## API routes
+- `GET /api/health`
+- `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
+- `GET /api/members`; protected create/update/delete routes
+- `GET /api/news` (published only); `GET /api/news?admin=1` and protected create/update/delete routes
+- `POST /api/uploads` (authenticated multipart image upload, up to 8 MB)
+- `GET /api/media/:key` (R2-backed image delivery)
 
-## Administrator migration
+## Safe data migration and cutover
+1. Export Firestore `members` and `news` documents, preserving document IDs and every field.
+2. Export/copy every image referenced by news documents from Firebase Storage into R2; verify object counts and image responses.
+3. Import records into D1 and compare counts, document IDs, dates, published flags and image availability.
+4. Test login, members CRUD, news CRUD, draft visibility, publishing, image upload and deletion on a staging deployment.
+5. Only after verification, switch public/admin pages to the Cloudflare API.
+6. Keep Firebase data and both rules files intact for rollback until the new production site is confirmed stable.
 
-Firebase Authentication does not provide the existing plaintext password or a portable password hash for this custom login system. The existing administrator email and authorization identity can be retained, but the administrator must set a new password once through a secure, one-time bootstrap flow. Do not attempt to copy Firebase passwords or expose them in an export.
-
-## Current stage
-
-Stage 1: repository schema preparation only. The live site still uses Firebase until the D1/R2 resources, API, data export/import, and verification steps are completed. No production data has been changed or deleted.
+## Current live status
+No Firebase records, users, rules or buckets have been deleted or modified. The public pages and admin dashboard remain on Firebase until the frontend migration and data verification stages are complete.
