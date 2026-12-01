@@ -126,8 +126,6 @@
     #news-form .admin-label{margin-top:15px}
     #news-form .admin-input{background:rgba(1,10,27,.8);border-color:rgba(132,177,245,.2);transition:border-color .2s,box-shadow .2s}
     #news-form .admin-input:focus{border-color:#69a7ff;box-shadow:0 0 0 3px rgba(65,139,244,.13)}
-    #news-image-file{min-height:52px;padding:8px;border-style:dashed;background:rgba(15,43,86,.34)!important;color:#bcd2f2}
-    #news-image-file::file-selector-button{margin-right:12px;padding:9px 13px;border:0;border-radius:7px;background:#1b5ec5;color:#fff;font:700 10px 'HONOR Sans',sans-serif;cursor:pointer}
     #news-form textarea.admin-input{min-height:104px}
     #news-form .security-note{margin-top:8px}
     .news-image-preview-wrap{padding:10px;border:1px solid rgba(129,178,255,.18);border-radius:11px;background:rgba(12,37,78,.45)}
@@ -239,7 +237,7 @@
 <form id="news-form"><input type="hidden" id="news-edit-id">
 <div class="form-grid">
 <div class="full"><label class="admin-label" for="news-headline">News headline *</label><input class="admin-input" id="news-headline" maxlength="180" required placeholder="Enter news headline"></div>
-<div class="full"><label class="admin-label" for="news-image-file">News image *</label><input class="admin-input" id="news-image-file" type="file" accept="image/*"><div class="news-image-preview-wrap" id="news-image-preview-wrap" hidden><img id="news-image-preview" alt="Selected news image preview"><span id="news-image-current">Current image</span></div><p class="security-note">Choose an image from your device. JPG, PNG or WebP recommended (maximum 8 MB).</p></div>
+<div class="full"><label class="admin-label" for="news-image-url">News image URL *</label><input class="admin-input" id="news-image-url" type="url" inputmode="url" autocomplete="url" required placeholder="https://example.com/news-image.jpg"><div class="news-image-preview-wrap" id="news-image-preview-wrap" hidden><img id="news-image-preview" alt="News image preview"><span id="news-image-current">Image preview</span></div><p class="security-note">Paste a direct image URL (HTTPS recommended). The image must be publicly accessible.</p></div>
 <div><label class="admin-label" for="news-date">Date *</label><input class="admin-input" id="news-date" type="date" required></div>
 <div><label class="admin-label" for="news-link">News link (optional)</label><input class="admin-input" id="news-link" type="url" placeholder="https://..."></div>
 <div class="full"><label class="admin-label" for="news-description">Short description</label><textarea class="admin-input" id="news-description" maxlength="400" placeholder="A short summary..."></textarea></div>
@@ -530,41 +528,32 @@
     }
     function editNews(n){
       $("news-edit-id").value=n.id;$("news-headline").value=n.headline||"";
-      currentNewsImageUrl=n.imageUrl||"";currentNewsImagePath=n.imagePath||"";$("news-image-file").required=false;
-      if(currentNewsImageUrl){$("news-image-preview").src=currentNewsImageUrl;$("news-image-preview-wrap").hidden=false;$("news-image-current").textContent="Current image — upload a new file to replace it";}else{$("news-image-preview-wrap").hidden=true;}
+      currentNewsImageUrl=n.imageUrl||"";currentNewsImagePath=n.imagePath||"";$("news-image-url").value=currentNewsImageUrl;
+      if(currentNewsImageUrl){$("news-image-preview").src=currentNewsImageUrl;$("news-image-preview-wrap").hidden=false;$("news-image-current").textContent="Current image";}else{$("news-image-preview-wrap").hidden=true;$("news-image-preview").removeAttribute("src");}
       $("news-date").value=n.date||"";$("news-link").value=n.link||"";$("news-description").value=n.description||"";
       $("news-published").value=String(!!n.published);$("news-form-title").textContent="Edit news";
       $("news-save").textContent="Save changes";$("news-cancel").hidden=false;hideMessage($("news-message"));
       $("news-headline").focus();window.scrollTo({top:0,behavior:"smooth"});
     }
     function resetNewsForm(){
-      $("news-form").reset();$("news-edit-id").value="";$("news-published").value="true";currentNewsImageUrl="";currentNewsImagePath="";$("news-image-file").required=true;$("news-image-preview-wrap").hidden=true;$("news-image-preview").removeAttribute("src");
+      $("news-form").reset();$("news-edit-id").value="";$("news-published").value="true";currentNewsImageUrl="";currentNewsImagePath="";$("news-image-preview-wrap").hidden=true;$("news-image-preview").removeAttribute("src");
       $("news-form-title").textContent="Publish news";$("news-save").textContent="Publish news";$("news-cancel").hidden=true;hideMessage($("news-message"));
     }
     $("news-cancel").addEventListener("click",resetNewsForm);
-    $("news-image-file").addEventListener("change",()=>{const file=$("news-image-file").files[0];if(!file)return;if(!file.type.startsWith("image/")||file.size>8*1024*1024){$("news-image-file").value="";message($("news-message"),"Choose an image under 8 MB.");return;}$("news-image-preview").src=URL.createObjectURL(file);$("news-image-preview-wrap").hidden=false;$("news-image-current").textContent="New image selected";});
+    $("news-image-url").addEventListener("input",()=>{const value=$("news-image-url").value.trim();if(!value){$("news-image-preview-wrap").hidden=true;$("news-image-preview").removeAttribute("src");return;}try{const url=new URL(value);if(!["http:","https:"].includes(url.protocol))throw new Error("Invalid protocol");$("news-image-preview").src=url.href;$("news-image-preview-wrap").hidden=false;$("news-image-current").textContent="Image preview";}catch{$("news-image-preview-wrap").hidden=true;$("news-image-preview").removeAttribute("src");}});
+    $("news-image-preview").addEventListener("error",()=>{if($("news-image-url").value.trim()){$("news-image-current").textContent="Image preview unavailable — check the URL";}});
     $("news-form").addEventListener("submit",async e=>{
       e.preventDefault();if(!auth.currentUser||!authorized)return;
       const button=$("news-save");button.disabled=true;hideMessage($("news-message"));
-      const file=$("news-image-file").files[0],id=$("news-edit-id").value;
+      const id=$("news-edit-id").value;
       const defaultButtonText=id?"Save changes":"Publish news";
-      if(!file&&!currentNewsImageUrl){message($("news-message"),"Please choose a news image.");button.disabled=false;button.textContent=defaultButtonText;return;}
-      if(file&&(!file.type.startsWith("image/")||file.size>8*1024*1024)){message($("news-message"),"Choose an image under 8 MB.");button.disabled=false;button.textContent=defaultButtonText;return;}
-      const data={headline:$("news-headline").value.trim(),date:$("news-date").value,link:$("news-link").value.trim(),description:$("news-description").value.trim(),published:$("news-published").value==="true",updatedAt:serverTimestamp()};
+      const imageUrl=$("news-image-url").value.trim();
+      let validImageUrl=false;
+      try{const parsedImageUrl=new URL(imageUrl);validImageUrl=["http:","https:"].includes(parsedImageUrl.protocol);}catch{}
+      if(!validImageUrl){message($("news-message"),"Please enter a valid image URL starting with https:// or http://.");button.disabled=false;button.textContent=defaultButtonText;return;}
+      const data={headline:$("news-headline").value.trim(),imageUrl,date:$("news-date").value,link:$("news-link").value.trim(),description:$("news-description").value.trim(),published:$("news-published").value==="true",updatedAt:serverTimestamp()};
+      if(currentNewsImagePath)data.imagePath=currentNewsImagePath;
       try{
-        if(file){
-          const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"-"),imagePath="news/"+(id||("news-"+Date.now()))+"/"+Date.now()+"-"+safeName,imageRef=storageRef(storage,imagePath);
-          const uploadTask=uploadBytesResumable(imageRef,file,{contentType:file.type});
-          await new Promise((resolve,reject)=>{
-            uploadTask.on("state_changed",snapshot=>{
-              const percent=Math.round((snapshot.bytesTransferred/snapshot.totalBytes)*100);
-              button.textContent="Uploading image "+percent+"%…";
-            },reject,async()=>{
-              try{data.imageUrl=await getDownloadURL(uploadTask.snapshot.ref);data.imagePath=imagePath;resolve();}
-              catch(error){reject(error);}
-            });
-          });
-        }else{data.imageUrl=currentNewsImageUrl;if(currentNewsImagePath)data.imagePath=currentNewsImagePath;}
         button.textContent="Saving news…";
         if(id)await updateDoc(doc(db,"news",id),data);
         else{data.createdAt=serverTimestamp();data.createdBy=auth.currentUser.uid;await addDoc(newsCollection,data);}
