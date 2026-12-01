@@ -17,7 +17,7 @@ The existing `admin.html`, `index.html`, `news.html`, and `members.html` still u
 ## Cloudflare setup required
 1. Create a D1 database named `rcmu-database`.
 2. Create a private R2 bucket named `rcmu-media`; do not enable public bucket access.
-3. Replace `REPLACE_WITH_D1_DATABASE_ID` in `wrangler.toml` with the real D1 database ID.
+3. Copy `wrangler.toml.example` to `wrangler.toml` in your local deployment workspace, then replace `REPLACE_WITH_D1_DATABASE_ID` with the real D1 database ID. The example file is intentionally not auto-loaded by the live Pages deployment.
 4. Add Pages bindings `DB` (D1) and `MEDIA` (R2) for both Preview and Production environments.
 5. Apply schema with `npx wrangler d1 migrations apply rcmu-database --remote`.
 6. Add the secret `RCMU_BOOTSTRAP_SECRET` in Pages → Settings → Variables and Secrets. Never put it in Git.
@@ -32,6 +32,7 @@ After the D1 migration is applied and the API is deployed, call `POST /api/admin
 - `GET /api/members`; protected create/update/delete routes
 - `GET /api/news` (published only); `GET /api/news?admin=1` and protected create/update/delete routes
 - `POST /api/uploads` (authenticated multipart image upload, up to 8 MB)
+- `POST /api/admin/import` (authenticated, non-destructive JSON import of members/news; matching IDs are updated and other rows are never deleted)
 - `GET /api/media/:key` (R2-backed image delivery)
 
 ## Safe data migration and cutover
