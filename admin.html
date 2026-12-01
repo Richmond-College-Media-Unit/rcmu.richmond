@@ -177,6 +177,24 @@
     .news-image-preview-wrap[hidden]{display:none}
     </style>
   <link rel="stylesheet" href="assets/css/brand-refresh.css">
+  <style>
+    /* Keep the Members Directory dashboard tile as a full feature card,
+       not a site-wide pill button. */
+    .admin-page .dashboard-home > .dashboard-main-card{
+      display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+      width:100%;min-height:245px;padding:30px;text-align:left;white-space:normal;
+      border:1px solid rgba(129,178,255,.22);border-radius:18px;
+      background:radial-gradient(circle at 90% 8%,rgba(55,125,235,.22),transparent 34%),linear-gradient(145deg,rgba(10,37,82,.98),rgba(3,14,34,.98));
+      color:#f5f8ff;box-shadow:none;font:inherit;letter-spacing:normal;
+      -webkit-appearance:none;appearance:none;
+    }
+    .admin-page .dashboard-home > .dashboard-main-card:hover{
+      border-color:rgba(125,180,255,.58);background:radial-gradient(circle at 90% 8%,rgba(55,125,235,.25),transparent 34%),linear-gradient(145deg,rgba(10,37,82,.98),rgba(3,14,34,.98));
+      box-shadow:0 22px 50px rgba(0,0,0,.24);transform:translateY(-3px);
+    }
+    .admin-page .dashboard-home > .dashboard-main-card:focus-visible{outline:2px solid #a9d3ff;outline-offset:4px}
+    @media(max-width:700px){.admin-page .dashboard-home > .dashboard-main-card{min-height:210px;padding:23px}}
+  </style>
 </head>
 <body>
   <header class="site-header"><div data-include="navbar"></div></header>
