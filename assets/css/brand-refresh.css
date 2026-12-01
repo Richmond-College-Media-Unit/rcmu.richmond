@@ -160,3 +160,103 @@ input,select,textarea{accent-color:#a83250}
 @media(max-width:900px){.rcmu-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rcmu-work-card:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.rcmu-work-card:last-child .rcmu-work-photo{height:100%;min-height:220px;aspect-ratio:auto}}
 @media(max-width:600px){.rcmu-work{padding:56px 16px}.rcmu-work-heading{align-items:flex-start;gap:12px}.rcmu-work-heading h2{font-size:34px}.rcmu-work-heading>a{margin-top:20px;font-size:8px}.rcmu-work-grid{grid-template-columns:1fr;gap:14px}.rcmu-work-card:last-child{display:flex;grid-column:auto}.rcmu-work-card:last-child .rcmu-work-photo{height:auto;min-height:0;aspect-ratio:16/9}.rcmu-work-body{padding:17px 18px 19px}.rcmu-work-body h3{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.rcmu-work-card,.rcmu-work-photo img,.rcmu-work-heading>a,.rcmu-work-read{transition:none}}
+
+
+/* RCMU AI-inspired design system — shared interior pages only.
+   The homepage hero is intentionally excluded from every rule below. */
+:root{
+  --rcmu-surface:rgba(12,31,62,.76);
+  --rcmu-surface-strong:rgba(15,39,75,.94);
+  --rcmu-glass-border:rgba(169,211,255,.2);
+  --rcmu-glow-blue:0 0 34px rgba(91,157,255,.12);
+  --rcmu-glow-red:0 0 30px rgba(132,36,63,.15);
+  --rcmu-radius-sm:12px;
+  --rcmu-radius-md:18px;
+  --rcmu-radius-lg:26px;
+}
+body{background-image:radial-gradient(ellipse at 8% 18%,rgba(20,88,212,.10),transparent 32%),radial-gradient(ellipse at 92% 78%,rgba(132,36,63,.09),transparent 30%)}
+:where(main, .about-main, .members-page, .committee-page, .admin-page, .error-page, .eagle-page) :where(h1,h2,h3){
+  text-wrap:balance;
+  letter-spacing:-.035em;
+}
+:where(main, .about-main, .members-page, .committee-page, .admin-page, .error-page, .eagle-page) :where(p,li){
+  text-wrap:pretty;
+}
+:where(.about-main,.members-page,.committee-page,.admin-page,.error-page,.eagle-page) :where(article,.card,.feature-card,.member-card,.committee-card,.about-card,.info-card,.stat-card,.achievement-card,.admin-card,.panel,.content-card){
+  border:1px solid var(--rcmu-glass-border);
+  border-radius:var(--rcmu-radius-lg);
+  background:linear-gradient(145deg,rgba(17,43,79,.88),rgba(5,18,40,.88));
+  box-shadow:0 18px 54px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease;
+}
+:where(.about-main,.members-page,.committee-page,.admin-page,.error-page,.eagle-page) :where(article,.card,.feature-card,.member-card,.committee-card,.about-card,.info-card,.stat-card,.achievement-card,.admin-card,.panel,.content-card):hover{
+  border-color:rgba(169,211,255,.38);
+  box-shadow:0 24px 64px rgba(0,0,0,.27),var(--rcmu-glow-blue);
+}
+:where(body) button:not(.hero button),
+:where(body) input[type="submit"]:not(.hero input),
+:where(body) .btn:not(.hero .btn),
+:where(body) a.button:not(.hero a),
+:where(body) a[class*="btn"]:not(.hero a){
+  border:1px solid rgba(169,211,255,.32);
+  border-radius:999px;
+  background:linear-gradient(115deg,#8f2948 0%,#74213b 48%,#174b91 100%);
+  color:#fff;
+  font-weight:750;
+  letter-spacing:.015em;
+  box-shadow:0 9px 26px rgba(132,36,63,.22),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+:where(body) button:not(.hero button):hover,
+:where(body) input[type="submit"]:not(.hero input):hover,
+:where(body) .btn:not(.hero .btn):hover,
+:where(body) a.button:not(.hero a):hover,
+:where(body) a[class*="btn"]:not(.hero a):hover{
+  transform:translateY(-2px);
+  filter:brightness(1.1);
+  box-shadow:0 14px 34px rgba(132,36,63,.28),0 0 24px rgba(91,157,255,.13);
+}
+:where(body) button:not(.hero button):focus-visible,
+:where(body) a:not(.hero a):focus-visible,
+:where(body) input:focus-visible,
+:where(body) select:focus-visible,
+:where(body) textarea:focus-visible{
+  outline:2px solid var(--rcmu-light-blue);
+  outline-offset:3px;
+}
+:where(.about-main,.members-page,.committee-page,.admin-page,.error-page,.eagle-page) :where(input,select,textarea){
+  min-height:48px;
+  border:1px solid rgba(169,211,255,.24);
+  border-radius:14px;
+  background:rgba(2,12,29,.68);
+  color:#f4f8ff;
+  box-shadow:inset 0 1px 4px rgba(0,0,0,.16);
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+:where(.about-main,.members-page,.committee-page,.admin-page,.error-page,.eagle-page) :where(input,select,textarea):focus{
+  border-color:#91c4ff;
+  background:rgba(4,18,41,.92);
+  box-shadow:0 0 0 4px rgba(91,157,255,.12);
+  outline:0;
+}
+:where(.about-main,.members-page,.committee-page,.admin-page,.error-page,.eagle-page) :where(label){
+  color:#dceaff;
+  font-weight:650;
+}
+:where(.about-main,.members-page,.committee-page,.admin-page,.error-page,.eagle-page) :where(hr){
+  border:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(169,211,255,.35),rgba(132,36,63,.4),transparent);
+}
+.site-footer{position:relative;isolation:isolate}
+.site-footer:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#a9d3ff66,#a8325077,transparent)}
+@media(max-width:760px){
+  :where(.about-main,.members-page,.committee-page,.admin-page,.error-page,.eagle-page) :where(article,.card,.feature-card,.member-card,.committee-card,.about-card,.info-card,.stat-card,.achievement-card,.admin-card,.panel,.content-card){border-radius:20px}
+  :where(body) button:not(.hero button),:where(body) .btn:not(.hero .btn),:where(body) a.button:not(.hero a),:where(body) a[class*="btn"]:not(.hero a){min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){
+  :where(.about-main,.members-page,.committee-page,.admin-page,.error-page,.eagle-page) *,
+  :where(body) button:not(.hero button){transition:none!important}
+}
