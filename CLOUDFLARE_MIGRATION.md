@@ -41,7 +41,7 @@ After the D1 migration is applied and the API is deployed, call `POST /api/admin
 3. Import records into D1 and compare counts, document IDs, dates, published flags and image availability.
 4. Test login, members CRUD, news CRUD, draft visibility, publishing, image upload and deletion on a staging deployment.
 5. Only after verification, switch public/admin pages to the Cloudflare API.
-6. Keep Firebase data and both rules files intact for rollback until the new production site is confirmed stable.
+6. The Firebase rules source files are removed from this migration branch. The currently deployed rules inside Firebase Console are not changed by GitHub file deletion; leave the Firebase project and its data intact as a rollback source until the Cloudflare production cutover is verified.
 
 ## Current live status
 No Firebase records, users, rules or buckets have been deleted or modified. The public pages and admin dashboard remain on Firebase until the frontend migration and data verification stages are complete.
