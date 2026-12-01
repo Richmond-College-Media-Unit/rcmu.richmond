@@ -366,7 +366,7 @@
       if(name!=="members")return;
       $("dashboard-home").hidden=true;
       $("members-section").hidden=false;
-      document.body.style.overflow="hidden";
+      document.body.style.overflowY="scroll";
       $("members-section").setAttribute("tabindex","-1");
       requestAnimationFrame(()=>$("members-section").focus({preventScroll:true}));
     }
