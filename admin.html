@@ -175,7 +175,31 @@
     .news-image-preview-wrap{display:flex;align-items:center;gap:12px;margin-top:12px;color:#a9ceff;font-size:11px}
     .news-image-preview-wrap img{width:112px;height:76px;object-fit:cover;border-radius:8px;border:1px solid rgba(133,180,255,.25)}
     .news-image-preview-wrap[hidden]{display:none}
-    </style>
+      .dashboard-home{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));max-width:1100px}
+    .applications-main-card .main-card-icon{background:rgba(145,74,112,.18);color:#ffc0d6}
+    #applications-section{position:fixed;inset:0;z-index:1000;overflow:auto;padding:clamp(12px,2.4vw,32px);background:rgba(1,7,20,.92);backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%)}
+    #applications-section:not([hidden]){display:block!important}
+    #applications-section .applications-shell{width:min(1500px,100%);min-height:calc(100vh - 2 * clamp(12px,2.4vw,32px));margin:auto;padding:clamp(18px,2.8vw,40px);border:1px solid rgba(129,178,255,.24);border-radius:24px;background:radial-gradient(ellipse at 92% 0%,rgba(36,107,229,.16),transparent 34%),linear-gradient(150deg,#081d43 0%,#04132e 52%,#020b1d 100%);box-shadow:0 32px 110px rgba(0,0,0,.58)}
+    #applications-section .section-back-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 25px;padding:8px 0 17px;border-bottom:1px solid rgba(129,178,255,.13)}
+    .applications-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}
+    .applications-heading h2{margin:0 0 6px;font:800 clamp(22px,3vw,30px) 'HONOR Sans',sans-serif}
+    .applications-heading p{margin:0;color:#a8bddc;font-size:12px;line-height:1.7}
+    .applications-filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+    .applications-filters .admin-input{max-width:320px}
+    .applications-table-wrap{overflow:auto;border:1px solid rgba(129,178,255,.14);border-radius:13px;background:rgba(1,9,24,.24)}
+    .applications-table{width:100%;min-width:780px;border-collapse:collapse}
+    .applications-table th{padding:14px;text-align:left;color:#9fc5ff;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:#071a3b}
+    .applications-table td{padding:14px;border-top:1px solid rgba(129,178,255,.1);color:#dce8fa;font-size:12px;vertical-align:top}
+    .applications-table tr:hover td{background:rgba(27,68,132,.16)}
+    .application-name{font-weight:800;color:#fff}.application-sub{margin-top:5px;color:#8fa8ca;font-size:10px}
+    .application-details{margin-top:10px;padding:14px;border:1px solid rgba(129,178,255,.14);border-radius:10px;background:rgba(1,10,27,.45);color:#b8cbe6;line-height:1.75;white-space:normal;overflow-wrap:anywhere}
+    .application-details strong{color:#edf4ff}.application-details[hidden]{display:none}
+    .application-status{min-width:125px;padding:8px 9px;border:1px solid rgba(129,178,255,.24);border-radius:9px;background:#071a39;color:#e8f1ff;font-size:11px}
+    .application-view{padding:8px 11px;border:1px solid rgba(129,178,255,.25);border-radius:8px;background:rgba(37,93,174,.2);color:#d8e8ff;font-size:11px;cursor:pointer}
+    .application-delete{padding:8px 11px;border:1px solid rgba(255,119,139,.25);border-radius:8px;background:rgba(139,36,57,.18);color:#ffc4ce;font-size:11px;cursor:pointer}
+    .application-empty{padding:40px!important;text-align:center;color:#9db2d2!important}
+    @media(max-width:650px){#applications-section{padding:8px}#applications-section .applications-shell{padding:16px 12px;border-radius:16px}.applications-heading{align-items:flex-start;flex-direction:column}.applications-filters .admin-input{max-width:none;width:100%}}
+  </style>
   <link rel="stylesheet" href="assets/css/brand-refresh.css">
   <style>
     /* Keep the Members Directory dashboard tile as a full feature card,
@@ -239,6 +263,11 @@
             <strong>Members Management</strong><span class="main-card-description">Add new members, update profiles and manage the RCMU directory.</span>
             <span class="main-card-action">Open Members <span aria-hidden="true">→</span></span>
           </button>
+          <button class="dashboard-main-card applications-main-card" type="button" data-open-section="applications">
+            <span class="main-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l4 4v12H4V4z"/><path d="M8 4v5h8V4M8 14h8M8 17h5"/></svg></span><span class="main-card-kicker">JOIN RCMU</span>
+            <strong>Applications</strong><span class="main-card-description">Review new membership applications, update applicant status and manage submissions.</span>
+            <span class="main-card-action">Review Applications <span aria-hidden="true">→</span></span>
+          </button>
         </div>
         <section class="management-section" id="members-section" hidden>
           <div class="members-modal-shell">
@@ -276,6 +305,20 @@
             <p class="security-note">Member profiles are displayed on the public directory.</p>
           </section>
         </div>
+          </div>
+        </section>
+        <section class="management-section" id="applications-section" hidden>
+          <div class="applications-shell">
+            <div class="section-back-row"><button class="admin-secondary" type="button" data-back-dashboard>← Dashboard</button><span class="admin-eyebrow">JOIN RCMU · APPLICATIONS</span></div>
+            <div class="applications-heading"><div><h2>Membership Applications</h2><p>Review applicant details and keep each application status up to date.</p></div><span class="admin-eyebrow" id="application-total">0 APPLICATIONS</span></div>
+            <div class="applications-filters">
+              <input class="admin-input" id="application-search" type="search" placeholder="Search name, grade, index or email…" aria-label="Search applications">
+              <select class="admin-input" id="application-filter" aria-label="Filter by application status"><option value="">All statuses</option><option>Pending</option><option>Reviewed</option><option>Accepted</option><option>Declined</option></select>
+            </div>
+            <div class="applications-table-wrap"><table class="applications-table">
+              <thead><tr><th>Applicant</th><th>Grade / Index</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="application-rows"><tr><td class="application-empty" colspan="5">Loading applications…</td></tr></tbody>
+            </table></div>
           </div>
         </section>
       </section>
@@ -316,6 +359,7 @@
     const storage = getStorage(app);
     const $ = id => document.getElementById(id);
     let members = [];
+    let applications = [];
     let authorized = false;
 
     function message(element, text, success = false) {
@@ -383,6 +427,7 @@
         setSignedIn(user);
         await ensureMembersCollection();
         await loadMembers();
+        await loadApplications();
       } catch (error) {
         console.error(error);
         await signOut(auth);
@@ -392,20 +437,22 @@
     });
 
     function showDashboardHome(){
-      $("dashboard-home").hidden=false;$("members-section").hidden=true;
+      $("dashboard-home").hidden=false;$("members-section").hidden=true;$("applications-section").hidden=true;
       document.body.style.overflow="";
       window.scrollTo({top:0,behavior:"smooth"});
     }
     function openDashboardSection(name){
-      if(name!=="members")return;
+      if(name!=="members" && name!=="applications")return;
       $("dashboard-home").hidden=true;
-      $("members-section").hidden=false;
+      $("members-section").hidden=name!=="members";
+      $("applications-section").hidden=name!=="applications";
       document.body.style.overflow="hidden";
-      $("members-section").setAttribute("tabindex","-1");
-      requestAnimationFrame(()=>$("members-section").focus({preventScroll:true}));
+      const target=$(name+"-section");
+      target.setAttribute("tabindex","-1");
+      requestAnimationFrame(()=>target.focus({preventScroll:true}));
     }
     document.addEventListener("keydown",event=>{
-      if(event.key==="Escape"&&!$("members-section").hidden)showDashboardHome();
+      if(event.key==="Escape"&&(!$("members-section").hidden||!$("applications-section").hidden))showDashboardHome();
     });
     document.querySelectorAll("[data-open-section]").forEach(button=>button.addEventListener("click",()=>openDashboardSection(button.dataset.openSection)));
     document.querySelectorAll("[data-back-dashboard]").forEach(button=>button.addEventListener("click",showDashboardHome));
@@ -532,6 +579,86 @@
       }
     });
 
+
+
+    // Join RCMU applications are private: only the authorised admin can read them.
+    async function loadApplications() {
+      const body = $("application-rows");
+      body.innerHTML = '<tr><td class="application-empty" colspan="5">Loading applications…</td></tr>';
+      try {
+        const snap = await getDocs(collection(db, "applications"));
+        applications = snap.docs.map(item => ({ id: item.id, ...item.data() }));
+        applications.sort((a,b) => {
+          const at = a.createdAt?.toMillis?.() || 0;
+          const bt = b.createdAt?.toMillis?.() || 0;
+          return bt - at;
+        });
+        renderApplications();
+      } catch (error) {
+        console.error(error);
+        body.innerHTML = '<tr><td class="application-empty" colspan="5">Could not load applications. Check Firestore permissions and try again.</td></tr>';
+      }
+    }
+    function renderApplications() {
+      const term = $("application-search").value.trim().toLowerCase();
+      const status = $("application-filter").value;
+      const filtered = applications.filter(item => {
+        const matchesTerm = [item.fullName,item.grade,item.indexNo,item.email,item.contactNumber].filter(Boolean).join(" ").toLowerCase().includes(term);
+        return matchesTerm && (!status || (item.status || "Pending") === status);
+      });
+      $("application-total").textContent = applications.length + (applications.length === 1 ? " APPLICATION" : " APPLICATIONS");
+      const body = $("application-rows");
+      body.replaceChildren();
+      if (!filtered.length) {
+        const tr = document.createElement("tr"), td = document.createElement("td");
+        td.colSpan = 5; td.className = "application-empty";
+        td.textContent = applications.length ? "No applications match your search." : "No applications have been submitted yet.";
+        tr.append(td); body.append(tr); return;
+      }
+      filtered.forEach(item => {
+        const tr = document.createElement("tr");
+        const applicant = document.createElement("td");
+        const name = document.createElement("div"); name.className = "application-name"; name.textContent = item.fullName || "Unnamed applicant";
+        const email = document.createElement("div"); email.className = "application-sub"; email.textContent = item.email || "No email";
+        applicant.append(name,email);
+        const grade = document.createElement("td"); grade.textContent = "Grade " + (item.grade || "—") + " · " + (item.indexNo || "No index");
+        const submitted = document.createElement("td");
+        const date = item.createdAt?.toDate?.();
+        submitted.textContent = date ? date.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}) : "—";
+        const statusCell = document.createElement("td");
+        const select = document.createElement("select"); select.className = "application-status"; select.setAttribute("aria-label","Update status for "+(item.fullName||"applicant"));
+        ["Pending","Reviewed","Accepted","Declined"].forEach(value => { const option=document.createElement("option");option.value=value;option.textContent=value;select.append(option); });
+        select.value = ["Pending","Reviewed","Accepted","Declined"].includes(item.status) ? item.status : "Pending";
+        select.addEventListener("change",async()=>{
+          if(!auth.currentUser||!authorized)return;
+          select.disabled=true;
+          try{await updateDoc(doc(db,"applications",item.id),{status:select.value,updatedAt:serverTimestamp()});item.status=select.value;}
+          catch(error){console.error(error);alert(friendlyError(error));select.value=item.status||"Pending";}
+          finally{select.disabled=false;}
+        });
+        statusCell.append(select);
+        const actions = document.createElement("td");
+        const view = document.createElement("button"); view.type="button";view.className="application-view";view.textContent="View";
+        const remove = document.createElement("button");remove.type="button";remove.className="application-delete";remove.textContent="Delete";remove.style.marginLeft="7px";
+        actions.append(view,remove);
+        const detailRow=document.createElement("tr"),detailCell=document.createElement("td");
+        detailCell.colSpan=5;const detail=document.createElement("div");detail.className="application-details";detail.hidden=true;
+        const line=(label,value)=>{const p=document.createElement("div"),strong=document.createElement("strong");strong.textContent=label+": ";p.append(strong,document.createTextNode(value||"—"));return p;};
+        detail.append(line("Contact",item.contactNumber),line("Email",item.email),line("Interested areas",Array.isArray(item.interests)?item.interests.join(", "):""),line("Why they want to join",item.reason));
+        detailCell.append(detail);detailRow.append(detailCell);
+        view.addEventListener("click",()=>{detail.hidden=!detail.hidden;view.textContent=detail.hidden?"View":"Hide";});
+        remove.addEventListener("click",async()=>{
+          if(!auth.currentUser||!authorized)return;
+          if(!confirm("Delete the application from "+(item.fullName||"this applicant")+"? This cannot be undone."))return;
+          remove.disabled=true;remove.textContent="Deleting…";
+          try{await deleteDoc(doc(db,"applications",item.id));applications=applications.filter(entry=>entry.id!==item.id);renderApplications();}
+          catch(error){console.error(error);alert(friendlyError(error));remove.disabled=false;remove.textContent="Delete";}
+        });
+        tr.append(applicant,grade,submitted,statusCell,actions);body.append(tr,detailRow);
+      });
+    }
+    $("application-search").addEventListener("input",renderApplications);
+    $("application-filter").addEventListener("change",renderApplications);
 
     let pendingDeleteMember = null;
     const deleteModal = $("delete-confirm");
