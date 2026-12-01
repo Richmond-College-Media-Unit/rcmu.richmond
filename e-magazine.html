@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06142f">
+<meta name="description" content="Read the official RCMU e-magazine editions of රාජාලි සදෙස.">
+<title>E-Magazine | Richmond College Media Unit</title>
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/brand-refresh.css">
+<style>
+.magazine-page{min-height:100vh;padding:172px clamp(18px,6vw,86px) 100px;background:radial-gradient(ellipse at 50% 0%,rgba(34,93,177,.28),transparent 42%),linear-gradient(180deg,#071a38 0%,#030b1c 100%)}
+.magazine-wrap{width:min(1160px,100%);margin:auto}
+.magazine-heading{text-align:center;max-width:760px;margin:0 auto 48px}
+.magazine-eyebrow{display:inline-flex;align-items:center;gap:12px;color:#8bbcff;font-size:9px;font-weight:850;letter-spacing:.22em}
+.magazine-eyebrow:before,.magazine-eyebrow:after{content:"";width:28px;height:1px;background:rgba(139,188,255,.65)}
+.magazine-heading h1{margin:18px 0 13px;color:#f7faff;font:800 clamp(38px,6vw,66px)/1.02 Manrope,sans-serif;letter-spacing:-.055em}
+.magazine-heading p{margin:0;color:#aebfda;font-size:14px;line-height:1.85}
+.magazine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.magazine-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid rgba(139,183,245,.2);border-radius:18px;background:linear-gradient(145deg,rgba(14,39,79,.96),rgba(4,17,39,.98));box-shadow:0 22px 60px rgba(0,0,0,.25);transition:transform .28s,border-color .28s,box-shadow .28s}
+.magazine-card:hover{transform:translateY(-6px);border-color:rgba(112,174,255,.62);box-shadow:0 28px 68px rgba(0,0,0,.34)}
+.magazine-cover{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(135deg,#123c78,#07152f)}
+.magazine-cover img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .6s ease}
+.magazine-card:hover .magazine-cover img{transform:scale(1.035)}
+.magazine-cover:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,rgba(2,9,24,.45),transparent);pointer-events:none}
+.magazine-edition{position:absolute;top:17px;left:18px;z-index:1;padding:8px 11px;border:1px solid rgba(220,236,255,.32);border-radius:30px;background:rgba(3,15,36,.72);backdrop-filter:blur(12px);color:#eaf3ff;font-size:8px;font-weight:850;letter-spacing:.15em}
+.magazine-card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:25px 27px 28px}
+.magazine-card-kicker{color:#80b5ff;font-size:8px;font-weight:850;letter-spacing:.2em}
+.magazine-card h2{margin:10px 0 8px;color:#f5f8ff;font:750 clamp(21px,2.4vw,28px)/1.2 Manrope,sans-serif;letter-spacing:-.035em}
+.magazine-card p{margin:0;color:#aabbd4;font-size:12px;line-height:1.8}
+.magazine-view{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:23px;padding:0 20px;border:1px solid rgba(130,181,255,.35);border-radius:9px;background:linear-gradient(135deg,#2368d4,#12439c);color:#fff;font-size:9px;font-weight:850;letter-spacing:.13em;box-shadow:0 9px 24px rgba(16,78,181,.22);transition:transform .2s,box-shadow .2s}
+.magazine-view:hover{transform:translateY(-2px);box-shadow:0 13px 28px rgba(16,78,181,.36)}
+.magazine-note{margin:30px auto 0;max-width:760px;text-align:center;color:#8299b9;font-size:10px;line-height:1.8}
+@media(max-width:680px){.magazine-page{padding:135px 16px 70px}.magazine-heading{margin-bottom:32px}.magazine-heading p{font-size:13px}.magazine-grid{grid-template-columns:1fr;gap:17px}.magazine-card-body{padding:22px}.magazine-cover{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.magazine-card,.magazine-cover img,.magazine-view{transition:none}}
+</style>
+</head>
+<body>
+<header class="site-header"><div data-include="navbar"></div></header>
+<main class="magazine-page">
+<div class="magazine-wrap">
+<header class="magazine-heading">
+<span class="magazine-eyebrow">RICHMOND COLLEGE MEDIA UNIT</span>
+<h1>Our E-Magazine</h1>
+<p>Explore the stories, creativity and voices of Richmond College through <strong>‘රාජාලි සදෙස’</strong>.</p>
+</header>
+<section class="magazine-grid" aria-label="E-Magazine editions">
+<article class="magazine-card">
+<a class="magazine-cover" href="https://linktr.ee/rcmuofficial" target="_blank" rel="noopener noreferrer" aria-label="View the second edition on the official RCMU Linktree">
+<span class="magazine-edition">SECOND EDITION</span>
+<img src="https://ugc.production.linktr.ee/a0a1c698-b5bc-486d-af85-04efb6d33019_Screenshot-2025-04-06-at-20.14.16.png" alt="රාජාලි සදෙස second edition preview" loading="lazy">
+</a>
+<div class="magazine-card-body">
+<span class="magazine-card-kicker">‘රාජාලි සදෙස’</span>
+<h2>The Second Edition</h2>
+<p>Discover the latest edition of the Richmond College Media Unit e-magazine.</p>
+<a class="magazine-view" href="https://linktr.ee/rcmuofficial" target="_blank" rel="noopener noreferrer">VIEW EDITION</a>
+</div>
+</article>
+<article class="magazine-card">
+<a class="magazine-cover" href="https://linktr.ee/rcmuofficial" target="_blank" rel="noopener noreferrer" aria-label="View the first edition on the official RCMU Linktree">
+<span class="magazine-edition">FIRST EDITION</span>
+<img src="https://ugc.production.linktr.ee/394247a9-6a57-40cf-9d8c-b695256c247e_Screenshot-2025-03-22-at-18.36.38.png" alt="රාජාලි සදෙස first edition preview" loading="lazy">
+</a>
+<div class="magazine-card-body">
+<span class="magazine-card-kicker">‘රාජාලි සදෙස’</span>
+<h2>The First Edition</h2>
+<p>Read the inaugural edition and explore the beginning of the RCMU e-magazine.</p>
+<a class="magazine-view" href="https://linktr.ee/rcmuofficial" target="_blank" rel="noopener noreferrer">VIEW EDITION</a>
+</div>
+</article>
+</section>
+<p class="magazine-note">Edition links are provided through the official Richmond College Media Unit Linktree. Select the matching edition under “Read Our E-Magazine”.</p>
+</div>
+</main>
+<div data-include="footer"></div>
+<script src="assets/js/navigation.js"></script><script src="assets/js/main.js"></script>
+</body></html>
