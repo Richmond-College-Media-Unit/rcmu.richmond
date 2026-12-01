@@ -234,7 +234,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     import { getFirestore, collection, doc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+    import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAfPj_5BaQZSNUZjxqpwWGxntCHWJtJj-I",
@@ -488,18 +488,33 @@
     $("news-image-file").addEventListener("change",()=>{const file=$("news-image-file").files[0];if(!file)return;if(!file.type.startsWith("image/")||file.size>8*1024*1024){$("news-image-file").value="";message($("news-message"),"Choose an image under 8 MB.");return;}$("news-image-preview").src=URL.createObjectURL(file);$("news-image-preview-wrap").hidden=false;$("news-image-current").textContent="New image selected";});
     $("news-form").addEventListener("submit",async e=>{
       e.preventDefault();if(!auth.currentUser||!authorized)return;
-      const button=$("news-save");button.disabled=true;button.textContent="Saving…";hideMessage($("news-message"));
+      const button=$("news-save");button.disabled=true;hideMessage($("news-message"));
       const file=$("news-image-file").files[0],id=$("news-edit-id").value;
-      if(!file&&!currentNewsImageUrl){message($("news-message"),"Please choose a news image.");button.disabled=false;button.textContent="Publish news";return;}
-      if(file&&(!file.type.startsWith("image/")||file.size>8*1024*1024)){message($("news-message"),"Choose an image under 8 MB.");button.disabled=false;button.textContent="Publish news";return;}
+      const defaultButtonText=id?"Save changes":"Publish news";
+      if(!file&&!currentNewsImageUrl){message($("news-message"),"Please choose a news image.");button.disabled=false;button.textContent=defaultButtonText;return;}
+      if(file&&(!file.type.startsWith("image/")||file.size>8*1024*1024)){message($("news-message"),"Choose an image under 8 MB.");button.disabled=false;button.textContent=defaultButtonText;return;}
       const data={headline:$("news-headline").value.trim(),date:$("news-date").value,link:$("news-link").value.trim(),description:$("news-description").value.trim(),published:$("news-published").value==="true",updatedAt:serverTimestamp()};
       try{
-        if(file){const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"-"),imagePath="news/"+(id||("news-"+Date.now()))+"/"+Date.now()+"-"+safeName,imageRef=storageRef(storage,imagePath);await uploadBytes(imageRef,file,{contentType:file.type});data.imageUrl=await getDownloadURL(imageRef);data.imagePath=imagePath;}
-        else{data.imageUrl=currentNewsImageUrl;if(currentNewsImagePath)data.imagePath=currentNewsImagePath;}
+        if(file){
+          const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"-"),imagePath="news/"+(id||("news-"+Date.now()))+"/"+Date.now()+"-"+safeName,imageRef=storageRef(storage,imagePath);
+          const uploadTask=uploadBytesResumable(imageRef,file,{contentType:file.type});
+          await new Promise((resolve,reject)=>{
+            uploadTask.on("state_changed",snapshot=>{
+              const percent=Math.round((snapshot.bytesTransferred/snapshot.totalBytes)*100);
+              button.textContent="Uploading image "+percent+"%…";
+            },reject,async()=>{
+              try{data.imageUrl=await getDownloadURL(uploadTask.snapshot.ref);data.imagePath=imagePath;resolve();}
+              catch(error){reject(error);}
+            });
+          });
+        }else{data.imageUrl=currentNewsImageUrl;if(currentNewsImagePath)data.imagePath=currentNewsImagePath;}
+        button.textContent="Saving news…";
         if(id)await updateDoc(doc(db,"news",id),data);
         else{data.createdAt=serverTimestamp();data.createdBy=auth.currentUser.uid;await addDoc(newsCollection,data);}
-        resetNewsForm();await loadNews();message($("news-message"),id?"News updated successfully.":"News published successfully.",true);
-      }catch(err){console.error(err);message($("news-message"),friendlyError(err));}
+        button.textContent="Refreshing list…";
+        await loadNews();
+        resetNewsForm();message($("news-message"),id?"News updated successfully.":"News published successfully.",true);
+      }catch(err){console.error("News save failed:",err);message($("news-message"),friendlyError(err));}
       finally{button.disabled=false;button.textContent=$("news-edit-id").value?"Save changes":"Publish news";}
     });
     async function toggleNews(n){
