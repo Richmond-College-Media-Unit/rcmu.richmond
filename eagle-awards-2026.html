@@ -60,6 +60,20 @@
     .eagle-meta-pill:hover{transform:translateY(-3px);border-color:rgba(185,217,250,.72);background:linear-gradient(135deg,rgba(132,36,63,.58),rgba(8,30,59,.82));box-shadow:0 12px 28px rgba(0,0,0,.25)}
     @media(max-width:540px){.eagle-hero-meta{gap:9px;margin-top:23px}.eagle-hero-meta .eagle-meta-pill{min-height:41px;padding:9px 13px;font-size:9px;letter-spacing:.07em}}
     @media(prefers-reduced-motion:reduce){.eagle-meta-pill{transition:none!important}}
+
+    /* Event photography layout: preserve the full panoramic stage image */
+    .eagle-feature-wide{align-self:start;border-radius:16px}
+    .eagle-feature-wide img{width:100%;aspect-ratio:2.45/1;object-fit:contain;object-position:center;background:#06142b;padding:8px}
+    .eagle-feature-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 17px;letter-spacing:.1em}
+    .eagle-gallery-mosaic{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:repeat(2,minmax(130px,1fr));gap:12px;min-height:360px}
+    .eagle-gallery-photo{position:relative;display:block;min-width:0;min-height:0;overflow:hidden;border:1px solid rgba(169,211,255,.22);border-radius:13px;background:#081a34;box-shadow:0 16px 38px rgba(0,0,0,.22)}
+    .eagle-gallery-photo img{display:block;width:100%;height:100%;min-height:145px;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+    .eagle-gallery-photo:hover img{transform:scale(1.055);filter:brightness(.72)}
+    .eagle-gallery-photo-main{grid-row:1/3}
+    .eagle-gallery-photo-main img{min-height:100%;object-position:center}
+    .eagle-gallery-photo:not(.eagle-gallery-photo-main) img{aspect-ratio:16/9}
+    @media(max-width:800px){.eagle-feature-wide img{aspect-ratio:2/1}.eagle-gallery-mosaic{min-height:300px;gap:9px}}
+    @media(max-width:540px){.eagle-feature-wide img{aspect-ratio:16/9;padding:5px}.eagle-feature-caption{align-items:flex-start;flex-direction:column;gap:5px;font-size:8px}.eagle-gallery-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:220px 125px;min-height:0}.eagle-gallery-photo-main{grid-column:1/3;grid-row:auto}.eagle-gallery-photo img{min-height:110px}}
     /* EAGLE AWARDS motion system */
     .eagle-page{background-image:radial-gradient(ellipse at 8% 38%,rgba(21,66,115,.18),transparent 34%),radial-gradient(ellipse at 92% 72%,rgba(132,36,63,.13),transparent 32%)}
     .eagle-hero:before{content:"";position:absolute;inset:12% -18% auto auto;width:min(56vw,720px);aspect-ratio:1;border:1px solid rgba(185,217,250,.12);border-radius:50%;box-shadow:0 0 0 48px rgba(185,217,250,.025),0 0 0 96px rgba(185,217,250,.018);animation:eagle-orbit 28s linear infinite;pointer-events:none;z-index:-1}
@@ -131,9 +145,9 @@
           <p>EAGLE AWARDS 2026 stood as a magnificent tribute to the passion, perseverance and creative excellence of young media enthusiasts. Beyond recognizing individual and institutional achievements, the ceremony celebrated the spirit of healthy competition, collaboration and the shared passion for media among schools across the island.</p>
           <p>With the successful conclusion of EAGLE AWARDS 2026, the Richmond College Media Unit once again reaffirmed its commitment to fostering media excellence and providing a distinguished platform for the next generation of media professionals. The occasion will remain a memorable milestone in the history of the Unit, further strengthening its proud legacy of nurturing talent, celebrating achievement and advancing the spirit of school media.</p>
         </div>
-        <figure class="eagle-feature-image">
-          <img src="https://backend.richmondcollege.lk/storage/v1/object/public/uploads/news/1795334807248_compressed.webp" alt="EAGLE AWARDS 2026 grand awarding ceremony" loading="lazy">
-          <figcaption class="eagle-feature-caption">EAGLE AWARDS 2026 · Grand Awarding Ceremony</figcaption>
+        <figure class="eagle-feature-image eagle-feature-wide">
+          <img src="https://backend.richmondcollege.lk/storage/v1/object/public/uploads/news/1795334807248_compressed.webp" alt="The EAGLE AWARDS 2026 grand awarding ceremony stage" loading="lazy">
+          <figcaption class="eagle-feature-caption"><span>EAGLE AWARDS 2026</span><span>Grand Awarding Ceremony</span></figcaption>
         </figure>
       </div>
 
@@ -175,10 +189,21 @@
           <p>Relive the memorable moments of EAGLE AWARDS 2026 through the official event photograph collection, capturing the highlights, celebrations and unforgettable memories of this grand occasion.</p>
           <a class="eagle-gallery-link" href="https://web.facebook.com/media/set/?set=a.1518502100088375&vanity=rcgps" target="_blank" rel="noopener">Explore the Event Photo Gallery <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="eagle-gallery-visual" href="https://web.facebook.com/media/set/?set=a.1518502100088375&vanity=rcgps" target="_blank" rel="noopener" aria-label="Open the official EAGLE AWARDS 2026 photo gallery">
-          <img src="https://backend.richmondcollege.lk/storage/v1/object/public/uploads/news/1795334807248_compressed.webp" alt="Memorable moments from EAGLE AWARDS 2026" loading="lazy">
-          <span class="eagle-gallery-overlay"><span>VIEW PHOTO COLLECTION</span><b aria-hidden="true">↗</b></span>
-        </a>
+        <div class="eagle-gallery-mosaic" aria-label="EAGLE AWARDS 2026 event photographs">
+          <a class="eagle-gallery-photo eagle-gallery-photo-main" href="https://web.facebook.com/media/set/?set=a.1518502100088375&vanity=rcgps" target="_blank" rel="noopener" aria-label="Open official event photo collection">
+            <img src="https://backend.richmondcollege.lk/storage/v1/object/public/uploads/news/1795334807248_compressed.webp" alt="EAGLE AWARDS 2026 illuminated awarding ceremony stage" loading="lazy">
+            <span class="eagle-gallery-overlay"><span>GRAND AWARDING CEREMONY</span><b aria-hidden="true">↗</b></span>
+          </a>
+          <a class="eagle-gallery-photo" href="https://web.facebook.com/media/set/?set=a.1518502100088375&vanity=rcgps" target="_blank" rel="noopener" aria-label="View more EAGLE AWARDS 2026 photographs">
+            <img src="assets/images/slideshow/854414328_1518500983421820_129927098029399700_n.jpg.jpeg" alt="EAGLE AWARDS 2026 event photograph" loading="lazy">
+          </a>
+          <a class="eagle-gallery-photo" href="https://web.facebook.com/media/set/?set=a.1518502100088375&vanity=rcgps" target="_blank" rel="noopener" aria-label="View more EAGLE AWARDS 2026 photographs">
+            <img src="assets/images/slideshow/854568892_1518494946755757_6460635999623906560_n.jpg.jpeg" alt="EAGLE AWARDS 2026 event photograph" loading="lazy">
+          </a>
+          <a class="eagle-gallery-photo" href="https://web.facebook.com/media/set/?set=a.1518502100088375&vanity=rcgps" target="_blank" rel="noopener" aria-label="View more EAGLE AWARDS 2026 photographs">
+            <img src="assets/images/slideshow/855217650_1518496620088923_8766856689915415455_n.jpg.jpeg" alt="EAGLE AWARDS 2026 event photograph" loading="lazy">
+          </a>
+        </div>
       </section>
 
       <div class="eagle-source">
