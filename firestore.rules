@@ -20,8 +20,7 @@ service cloud.firestore {
 
     match /applications/{applicationId} {
       // Applicants may submit a new application, but cannot read or alter applications.
-      allow create: if request.auth == null
-        && request.resource.data.keys().hasAll([
+      allow create: if request.resource.data.keys().hasAll([
           "fullName", "grade", "indexNo", "contactNumber", "email",
           "interests", "reason", "status", "createdAt"
         ])
