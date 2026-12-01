@@ -6,10 +6,14 @@ service cloud.firestore {
         && request.auth.uid == "HKr8sK7HHZae0yMlZnJZOWdPZMB3";
     }
 
-    match /news/{newsId} {\n      allow read: if true;\n      allow create, update, delete: if isAdmin();\n    }\n\n    match /members/{memberId} {
+    match /news/{newsId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /members/{memberId} {
       // Public directory: anyone can view member profiles.
       allow read: if true;
-
       // Only the designated RCMU Nexus admin can create, edit or delete members.
       allow create, update, delete: if isAdmin();
     }
