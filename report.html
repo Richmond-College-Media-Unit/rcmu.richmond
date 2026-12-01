@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="si">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b3d">
+  <meta name="description" content="Richmond College Media Unit website and administration dashboard comprehensive technical audit report.">
+  <title>RCMU Website & Admin Dashboard — Full Audit Report</title>
+  <style>
+    :root{--navy:#101b3d;--navy2:#182957;--maroon:#8f2445;--blue:#dceeff;--sky:#eef6ff;--ink:#1b2540;--muted:#64708a;--line:#e3e9f2;--paper:#fff;--bg:#f3f6fb;--green:#16734c;--amber:#9a5b09;--red:#a52d3b;--shadow:0 18px 55px rgba(19,36,76,.09)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:#2459a6;text-decoration:none}a:hover{text-decoration:underline}.shell{max-width:1180px;margin:auto;padding:0 24px}
+    .top{background:radial-gradient(circle at 82% 12%,rgba(105,155,230,.24),transparent 30%),linear-gradient(125deg,#0c1736,#1a2b5b 68%,#4b203d);color:white;padding:54px 0 46px;position:relative;overflow:hidden}
+    .top:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff18;border-radius:50%;right:-120px;bottom:-300px;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff06}
+    .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#b9d7ff;font-weight:800}.top h1{font-size:clamp(30px,5vw,52px);line-height:1.12;max-width:850px;margin:14px 0}.top p{color:#d9e5fa;max-width:780px;margin:0;font-size:16px}.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.pill{border:1px solid #ffffff35;background:#ffffff12;border-radius:999px;padding:6px 12px;font-size:12px;color:#f4f7ff}
+    .bar{position:sticky;top:0;z-index:5;background:#fffE;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.barin{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px}.brand{font-weight:900;color:var(--navy);letter-spacing:.04em;font-size:13px}.bar nav{display:flex;gap:18px;overflow:auto;white-space:nowrap;font-size:12px;font-weight:700}.bar nav a{color:#4c5873}
+    main{padding:34px 0 70px}.intro{display:grid;grid-template-columns:1.4fr .8fr;gap:18px;margin-bottom:22px}.panel,.section,.metric{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.panel{padding:23px}.panel h2,.section h2{margin:0 0 12px;color:var(--navy);line-height:1.3}.panel p{margin:0;color:#53617b}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{padding:17px;box-shadow:none}.metric strong{display:block;color:var(--navy);font-size:27px;line-height:1.2}.metric span{font-size:12px;color:var(--muted);font-weight:700}
+    .section{padding:28px;margin:18px 0;scroll-margin-top:80px}.section h2{font-size:25px}.section h3{color:var(--navy2);font-size:17px;margin:22px 0 8px}.section h4{margin:14px 0 5px;color:#334366}.lead{color:var(--muted);margin-top:-4px}.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;margin:2px 4px 2px 0;background:#edf2fb;color:#405477}.tag.good{background:#e8f6ef;color:var(--green)}.tag.warn{background:#fff3df;color:var(--amber)}.tag.bad{background:#fdecef;color:var(--red)}
+    ul,ol{padding-left:22px}li{padding:2px 0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.subcard{border:1px solid var(--line);border-radius:14px;padding:17px;background:#fcfdff}.subcard h3{margin:0 0 8px;font-size:16px}.subcard p{margin:0;color:#596681}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}table{width:100%;border-collapse:collapse;min-width:620px;background:white}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f5fc;color:#25375f;font-size:12px;text-transform:uppercase;letter-spacing:.04em}td{font-size:13px}tr:last-child td{border-bottom:0}.callout{border-left:4px solid var(--maroon);background:#fff5f7;padding:14px 17px;border-radius:0 12px 12px 0;margin:14px 0}.note{border-left:4px solid #4e8acb;background:#f0f7ff;padding:14px 17px;border-radius:0 12px 12px 0;margin:14px 0}.foot{color:#7a8498;text-align:center;font-size:12px;padding:22px 0 40px}.small{font-size:12px;color:var(--muted)}code{background:#f0f3f8;border-radius:5px;padding:2px 5px;font-size:.9em;overflow-wrap:anywhere}
+    @media(max-width:760px){.shell{padding:0 15px}.top{padding:40px 0 34px}.intro{grid-template-columns:1fr}.section{padding:20px}.grid2{grid-template-columns:1fr}.barin{align-items:flex-start;flex-direction:column;padding:10px 0}.bar nav{width:100%;padding-bottom:4px}.metrics{grid-template-columns:repeat(2,1fr)}}
+    @media print{body{background:#fff;font-size:12px}.top{padding:25px 0;background:#101b3d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}.shell{max-width:none;padding:0 12px}.section,.panel,.metric{box-shadow:none;break-inside:avoid}.section{margin:12px 0;padding:18px}.top h1{font-size:32px}a{color:inherit;text-decoration:none}.foot{padding:12px}}
+  </style>
+</head>
+<body>
+<header class="top">
+  <div class="shell">
+    <div class="eyebrow">Richmond College Media Unit · Technical Review</div>
+    <h1>Website & Admin Dashboard<br>සම්පූර්ණ විගණන වාර්තාව</h1>
+    <p>RCMU වෙබ් අඩවියේ public pages, shared components, administration dashboard, Firebase backend, Cloudflare API සහ repository file structure පිළිබඳ source-code මට්ටමේ සවිස්තරාත්මක සමාලෝචනය.</p>
+    <div class="meta"><span class="pill">Repository: dasindusanujana/rcmu.richmond</span><span class="pill">Branch: main</span><span class="pill">Audit type: Source-code audit</span><span class="pill">Report: 01 December 2026</span></div>
+  </div>
+</header>
+<div class="bar"><div class="shell barin"><div class="brand">RCMU · AUDIT REPORT</div><nav aria-label="Report navigation"><a href="#overview">Overview</a><a href="#pages">Pages</a><a href="#admin">Admin</a><a href="#backend">Backend</a><a href="#files">Files</a><a href="#issues">Issues</a><a href="#roadmap">Roadmap</a></nav></div></div>
+<main class="shell">
+  <div class="intro" id="overview">
+    <section class="panel"><h2>වාර්තාවේ අරමුණ</h2><p>වෙබ් අඩවියේ දැනට ඇති සෑම ප්‍රධාන පිටුවකම කාර්යය, පරිශීලකයාට ලබාදෙන පහසුකම්, Admin Dashboard එකෙන් කළ හැකි දේ, backend සම්බන්ධතා සහ හඳුනාගත් අඩුපාඩු වෙන් වෙන්ව පැහැදිලි කිරීම. මෙම වාර්තාවේ අරමුණ ඉදිරි වැඩිදියුණු කිරීම් සැලසුම් කිරීමට නිවැරදි මූලික ලේඛනයක් ලබාදීමයි.</p></section>
+    <div class="metrics"><div class="metric"><strong>77</strong><span>Repository files inspected</span></div><div class="metric"><strong>12</strong><span>HTML files</span></div><div class="metric"><strong>4 + 4</strong><span>CSS files + JavaScript files</span></div><div class="metric"><strong>3</strong><span>Firestore collections identified</span></div></div>
+  </div>
+
+  <section class="section">
+    <h2>01 · Executive Summary</h2>
+    <p class="lead">දැනට පවතින පද්ධතියේ ප්‍රධාන හැකියාවන් සහ සමස්ත තත්ත්වය.</p>
+    <div class="grid2">
+      <div class="subcard"><h3>Public Website</h3><p>Home, About, Members, Executive Committee, E-Magazine, Eagle Awards 2026 සහ Join RCMU වැනි පිටු මඟින් Media Unit එකේ තොරතුරු සහ වැඩසටහන් පෙන්වයි. බොහෝ content තවමත් HTML තුළ static ලෙස පවතී.</p></div>
+      <div class="subcard"><h3>Admin Dashboard</h3><p>Firebase Authentication භාවිතයෙන් Admin sign-in, Members Management සහ Membership Applications review කිරීමේ හැකියාව ඇත. දැනට සම්පූර්ණ website content management system එකක් නොවේ.</p></div>
+      <div class="subcard"><h3>Backend</h3><p>Frontend එකේ Firebase Auth සහ Firestore භාවිතය පවතී. Cloudflare Pages Functions තුළ D1/R2 API implementation එකක් දක්නට ලැබුණත් frontend එක එයට සම්පූර්ණයෙන් මාරු වී නැත.</p></div>
+      <div class="subcard"><h3>ප්‍රධාන අවශ්‍යතාව</h3><p>දැනට ඇති Members සහ Applications පහසුකම් ආරක්ෂා කරගෙන Admin Dashboard එක CMS එකක් බවට ක්‍රමයෙන් පුළුල් කිරීම; ඒ සමඟ missing links සහ migration documentation නිවැරදි කිරීම.</p></div>
+    </div>
+    <div class="callout"><strong>ප්‍රධාන නිගමනය:</strong> RCMU සතුව ක්‍රියාකාරී public website structure එකක් සහ මූලික member/application administration පහසුකම් තිබේ. එහෙත් homepage, events, news, committee, magazine සහ අනෙකුත් static content Admin Dashboard එකෙන් සෘජුව කළමනාකරණය කළ නොහැක.</div>
+  </section>
+
+  <section class="section" id="pages">
+    <h2>02 · Public Website — පිටුවෙන් පිටුව</h2>
+    <p class="lead">දැනට repository එකේ හඳුනාගත් public-facing pages සහ ඒවායේ ක්‍රියාකාරීත්වය.</p>
+    <h3>2.1 Home — <code>index.html</code></h3>
+    <ul><li>RCMU ප්‍රධාන landing page එක සහ Media Unit එක හඳුන්වාදීම.</li><li>Hero area, slideshow සහ ප්‍රධාන visual content.</li><li>“What We Did” වැනි activity/showcase cards.</li><li>Join RCMU call-to-action සහ About Us preview.</li><li>Shared navbar/footer components භාවිතය.</li></ul>
+    <p><span class="tag warn">Admin editing: නැත</span> Homepage hero, slideshow images, cards සහ text සඳහා dedicated Admin CMS interface එකක් හඳුනාගත නොහැකි විය. ඒවා source files/assets හරහා වෙනස් කළ යුතුය.</p>
+    <h3>2.2 About Us — <code>about.html</code></h3>
+    <ul><li>Richmond College Media Unit පිළිබඳ හැඳින්වීම සහ විස්තර.</li><li>Unit එකේ අරමුණ සහ identity ඉදිරිපත් කිරීම.</li><li>Shared navigation සහ footer.</li></ul>
+    <p><span class="tag warn">Admin editing: නැත</span> About page content වෙනස් කිරීමට dashboard editor එකක් නොමැත.</p>
+    <h3>2.3 Members — <code>members.html</code></h3>
+    <ul><li>Firestore <code>members</code> collection එකෙන් සාමාජික දත්ත ලබාගැනීම.</li><li><code>onSnapshot</code> realtime listener එක නිසා database changes page එකේ update වීමට හැකියාව.</li><li>Member search සහ grade අනුව grouping/filtering.</li><li>සාමාජික නම ඇතුළු profile details පෙන්වීම.</li></ul>
+    <p><span class="tag good">Live Firestore data</span> <span class="tag good">Search</span> <span class="tag good">Grade grouping</span> සාමාජික දත්ත Admin Dashboard එකේ වෙනස් කළ හැකි වුවත්, public page එකෙන් member profile edit කිරීමේ පහසුකමක් නොවේ.</p>
+    <h3>2.4 Executive Committee — <code>executive-committee.html</code></h3>
+    <ul><li>Executive Committee සාමාජිකයන් සහ ඔවුන්ගේ තනතුරු හඳුන්වාදීම.</li><li>Committee layout එක සහ profile/content display.</li><li>Shared navbar/footer.</li></ul>
+    <p><span class="tag warn">Admin editing: නැත</span> Committee positions, names සහ photos dashboard එකෙන් update කළ නොහැක; page/source content update අවශ්‍ය වේ.</p>
+    <h3>2.5 E-Magazine — <code>e-magazine.html</code></h3>
+    <ul><li>Edition cards/links මඟින් online magazines වෙත යොමු කිරීම.</li><li>First Edition: <a href="https://online.fliphtml5.com/wmzlx/qpks/#p=1" target="_blank" rel="noopener">FlipHTML5 — First Edition</a>.</li><li>Second Edition: <a href="https://online.fliphtml5.com/wmzlx/nwht/#p=1" target="_blank" rel="noopener">FlipHTML5 — Second Edition</a>.</li></ul>
+    <p><span class="tag warn">Admin editing: නැත</span> Edition URLs, titles සහ cover images කළමනාකරණයට Admin UI එකක් හඳුනාගත නොහැකි විය.</p>
+    <h3>2.6 Eagle Awards 2026 — <code>eagle-awards-2026.html</code></h3>
+    <ul><li>2026 Eagle Awards event showcase සහ ප්‍රතිඵල/විස්තර.</li><li>Event media/gallery content.</li><li>Official college news සහ Facebook වැනි external destinations වෙත links.</li></ul>
+    <p><span class="tag warn">Admin editing: නැත</span> Awards content, results, event photos සහ external links dashboard එකෙන් manage කළ නොහැක.</p>
+    <h3>2.7 Join RCMU — <code>join-rcmu.html</code></h3>
+    <ul><li>නව සාමාජික අයදුම්පත් යැවීම.</li><li>Full Name, Grade, Index Number සහ Contact Number අවශ්‍ය fields ලෙස භාවිත වේ.</li><li>Email Address optional ලෙස සකස් කර ඇත.</li><li>Application data Firestore <code>applications</code> collection එකට යැවීම.</li></ul>
+    <p><span class="tag good">Application submission</span> <span class="tag good">Optional email</span> අයදුම්පත් Admin Dashboard එකේ review කළ හැක.</p>
+    <h3>2.8 Join Competition — <code>join-comp.html</code></h3>
+    <ul><li>Competition/registration පිළිබඳ තොරතුරු පෙන්වයි.</li><li>දැනට registration expired බව පැහැදිලි කරන static notice එකක් ඇත.</li><li>Competition information/rules PDF සහ contact information වෙත links.</li></ul>
+    <p><span class="tag warn">Static page</span> Registration status, dates, rules PDF සහ contact content සඳහා Admin CMS controls නොමැත.</p>
+    <h3>2.9 404 — <code>404.html</code></h3>
+    <ul><li>නොපවතින URL සඳහා error page එක.</li><li>Visitorට site එකේ වෙනත් පිටුවකට ආපසු යාමට මඟපෙන්වීම.</li></ul>
+    <p><span class="tag">Static system page</span> සාමාන්‍යයෙන් Admin content management අවශ්‍ය නොවේ.</p>
+    <h3>2.10 Admin — <code>admin.html</code></h3>
+    <p>Admin Dashboard පිළිබඳ සවිස්තරාත්මක විස්තර 03 වන කොටස බලන්න.</p>
+    <h3>2.11 Shared components</h3>
+    <ul><li><code>components/navbar.html</code> — shared navigation.</li><li>Shared footer component — footer content සහ links.</li><li>Shared components load කිරීම සඳහා JavaScript සහ CSS logic.</li></ul>
+    <div class="callout">Navbar එකේ <code>achievements.html</code> වෙත යොමු වන link එකක් තිබුණත් audit කළ <code>main</code> branch file tree එකේ එම HTML file එක හමු නොවීය. එම link එක click කළ විට 404 විය හැක.</div>
+  </section>
+
+  <section class="section" id="admin">
+    <h2>03 · Admin Dashboard — දැනට කළ හැකි දේ</h2>
+    <p class="lead"><code>admin.html</code> සහ සම්බන්ධ JavaScript/Firestore logic අනුව හඳුනාගත් management features.</p>
+    <h3>3.1 Authentication</h3>
+    <ul><li>Firebase Authentication භාවිතයෙන් Admin sign-in.</li><li>Dashboard access සහ admin operations සඳහා authentication/authorization logic.</li><li>Firestore rules මඟින් admin-only write operations සීමා කිරීම.</li></ul>
+    <h3>3.2 Members Management</h3>
+    <div class="grid2">
+      <div class="subcard"><h3>Members directory</h3><ul><li>දැනට ඇති members list එක බැලීම.</li><li>Member records search කිරීම.</li><li>Member details සහ grade තොරතුරු බැලීම.</li></ul></div>
+      <div class="subcard"><h3>Member operations</h3><ul><li>නව member record එකක් manually add කිරීම.</li><li>පවතින member details edit කිරීම.</li><li>Member record delete කිරීම.</li></ul></div>
+    </div>
+    <p>Manual Add Member form එකේ Index Number සඳහා 4-digit validation එකක් පවතී. Member records <code>members</code> Firestore collection එකේ ගබඩා වේ.</p>
+    <h3>3.3 Membership Applications</h3>
+    <ul><li>Join RCMU form එකෙන් ලැබෙන applications list කිරීම.</li><li>Applications search/filter කිරීම.</li><li>Applicant details බැලීම.</li><li>Status වෙනස් කිරීම: Pending, Reviewed, Accepted, Declined.</li><li>Application එකක් Member record එකක් බවට පත් කිරීමට “Add to Members” workflow එක.</li><li>Application delete කිරීම.</li></ul>
+    <div class="note"><strong>Add to Members workflow:</strong> Application එකෙන් member record එකක් සාදයි, application status එක Accepted බවට update කරයි, duplicate Index Number වැළැක්වීමට පරීක්ෂා කරයි. මෙම flow එකේ 4-digit index restriction එක manual Add Member form එකේ validation එකට සමාන නොවන ලෙස වෙනම සකස් කර ඇති බව පෙර code review එකේ සටහන් විය.</div>
+    <h3>3.4 Admin Dashboard එකෙන් දැනට කළ නොහැකි දේ</h3>
+    <div class="tablewrap"><table><thead><tr><th>Section / Feature</th><th>දැනට තත්ත්වය</th><th>අවශ්‍ය Admin පහසුකම</th></tr></thead><tbody>
+      <tr><td>Homepage hero & text</td><td><span class="tag bad">නැත</span></td><td>Hero title, description, CTA, background media edit</td></tr>
+      <tr><td>Homepage slideshow</td><td><span class="tag bad">නැත</span></td><td>Images upload, reorder, enable/disable</td></tr>
+      <tr><td>What We Did / activity cards</td><td><span class="tag bad">නැත</span></td><td>Cards create, edit, delete, reorder</td></tr>
+      <tr><td>About Us</td><td><span class="tag bad">නැත</span></td><td>Page sections and text editor</td></tr>
+      <tr><td>Executive Committee</td><td><span class="tag bad">නැත</span></td><td>Positions, members, photos and ordering</td></tr>
+      <tr><td>News / Announcements</td><td><span class="tag bad">Admin UI නැත</span></td><td>News publishing and scheduling interface</td></tr>
+      <tr><td>Eagle Awards / Events</td><td><span class="tag bad">නැත</span></td><td>Event details, winners, gallery and links</td></tr>
+      <tr><td>E-Magazine</td><td><span class="tag bad">නැත</span></td><td>Edition title, cover, URL and publish status</td></tr>
+      <tr><td>Join Competition</td><td><span class="tag bad">නැත</span></td><td>Registration status, dates, PDF and notices</td></tr>
+      <tr><td>Navbar / Footer</td><td><span class="tag bad">නැත</span></td><td>Navigation items, footer links and contact details</td></tr>
+      <tr><td>SEO settings</td><td><span class="tag bad">නැත</span></td><td>Page title, description, social preview, sitemap</td></tr>
+      <tr><td>Media Library</td><td><span class="tag bad">නැත</span></td><td>Central image/file upload and reuse</td></tr>
+      <tr><td>Admin user management</td><td><span class="tag bad">නැත</span></td><td>Roles, permissions and admin accounts UI</td></tr>
+      <tr><td>Activity logs / backups</td><td><span class="tag bad">නැත</span></td><td>Audit trail, restore and backup controls</td></tr>
+    </tbody></table></div>
+    <p><strong>සාරාංශය:</strong> Dashboard එක දැනට Members සහ Membership Applications සඳහා ප්‍රධාන වශයෙන් භාවිත කළ හැක. එය full website CMS එකක් නොවේ.</p>
+  </section>
+
+  <section class="section" id="backend">
+    <h2>04 · Backend, Database & Security Architecture</h2>
+    <h3>4.1 Firebase</h3>
+    <ul><li>Firebase project ID: <code>rcmu-nexus</code>.</li><li>Firebase Authentication — Admin sign-in.</li><li>Cloud Firestore — <code>members</code>, <code>applications</code>, <code>news</code> collections.</li><li>Firebase Storage — news/media image storage rules.</li></ul>
+    <h3>4.2 Firestore collections</h3>
+    <div class="tablewrap"><table><thead><tr><th>Collection</th><th>භාවිතය</th><th>Access model (rules review අනුව)</th></tr></thead><tbody>
+      <tr><td><code>members</code></td><td>Member profiles සහ directory data</td><td>Public read; admin write</td></tr>
+      <tr><td><code>applications</code></td><td>Join RCMU submissions</td><td>Public create; admin read/update/delete</td></tr>
+      <tr><td><code>news</code></td><td>News content data</td><td>Public read; admin write</td></tr>
+    </tbody></table></div>
+    <h3>4.3 Firebase Storage rules</h3>
+    <ul><li>News images සඳහා public read access.</li><li>Write operations admin-only ලෙස සීමා කර ඇත.</li><li>File size limit 8 MB.</li><li>Image content type validation.</li></ul>
+    <h3>4.4 Cloudflare Pages Functions API</h3>
+    <p><code>functions/api/[[path]].js</code> තුළ D1/R2 පදනම් කරගත් API routes හඳුනාගන්නා ලදී:</p>
+    <div class="tablewrap"><table><thead><tr><th>Route</th><th>Methods / කාර්යය</th></tr></thead><tbody>
+      <tr><td><code>/api/auth/login</code></td><td>POST — authentication login</td></tr>
+      <tr><td><code>/api/auth/logout</code></td><td>POST — logout</td></tr>
+      <tr><td><code>/api/auth/me</code></td><td>GET — current session/user</td></tr>
+      <tr><td><code>/api/admin/bootstrap</code></td><td>POST — admin bootstrap</td></tr>
+      <tr><td><code>/api/members</code></td><td>GET, POST, PUT, DELETE — member operations</td></tr>
+      <tr><td><code>/api/news</code></td><td>GET; <code>?admin=1</code>; POST, PUT, DELETE — news operations</td></tr>
+      <tr><td><code>/api/uploads</code></td><td>POST — media upload</td></tr>
+      <tr><td><code>/api/media/:key</code></td><td>GET — stored media retrieval</td></tr>
+      <tr><td><code>/api/admin/import</code></td><td>POST — admin import</td></tr>
+    </tbody></table></div>
+    <div class="callout"><strong>Migration තත්ත්වය:</strong> Cloudflare D1/R2 API implementation එක repository එකේ තිබුණත් දැනට frontend/admin එක Firebase Auth සහ Firestore භාවිත කරයි. ඒ නිසා Cloudflare API එක frontend එකේ සම්පූර්ණයෙන් සක්‍රීය/භාවිත වන බව මෙම audit එකෙන් තහවුරු කළ නොහැක. Migration documentation එකේ සඳහන් SQL migration file එක repository tree එකේ හමු නොවීය.</div>
+  </section>
+
+  <section class="section" id="files">
+    <h2>05 · Repository File Inventory</h2>
+    <p class="lead">Audit අවස්ථාවේ <code>main</code> branch recursive tree එකෙන් ලැබුණු file count සහ ප්‍රධාන වර්ග.</p>
+    <div class="tablewrap"><table><thead><tr><th>File type</th><th>Count</th><th>සටහන</th></tr></thead><tbody>
+      <tr><td>HTML</td><td>12</td><td>Public pages, Admin සහ shared page structure</td></tr>
+      <tr><td>CSS</td><td>4</td><td>Global, responsive සහ brand styling</td></tr>
+      <tr><td>JavaScript</td><td>4</td><td>Page behavior, components සහ backend interaction</td></tr>
+      <tr><td>Rules files</td><td>2</td><td>Firestore සහ Storage security rules</td></tr>
+      <tr><td>Fonts</td><td>9</td><td>Local font assets</td></tr>
+      <tr><td>JPEG/JPG</td><td>27</td><td>Photos සහ visual assets</td></tr>
+      <tr><td>PNG</td><td>3</td><td>Image assets</td></tr>
+      <tr><td>SVG</td><td>1</td><td>Vector asset</td></tr>
+      <tr><td>MP4</td><td>1</td><td>Video asset</td></tr>
+      <tr><td>PDF</td><td>1</td><td>Document / competition resource</td></tr>
+      <tr><td>Other</td><td>13</td><td>Configuration, documentation සහ අනෙකුත් files</td></tr>
+      <tr><th>Total</th><th>77</th><th>Repository tree count at audit time</th></tr>
+    </tbody></table></div>
+    <p class="small">File-type counts ඉහත audit අවස්ථාවේ inventory එකෙන් සකස් කර ඇත. Repository එකේ පසුව සිදුවන commits අනුව මෙම ගණන් වෙනස් විය හැක.</p>
+  </section>
+
+  <section class="section" id="issues">
+    <h2>06 · හඳුනාගත් Issues & Risks</h2>
+    <div class="tablewrap"><table><thead><tr><th>Priority</th><th>Issue</th><th>Impact / අවශ්‍ය ක්‍රියාව</th></tr></thead><tbody>
+      <tr><td><span class="tag bad">High</span></td><td>Missing <code>achievements.html</code></td><td>Navbar link එක dead/broken විය හැක. Page එක නිර්මාණය කිරීම හෝ link එක නිවැරදි කිරීම.</td></tr>
+      <tr><td><span class="tag bad">High</span></td><td>Missing SQL migration file</td><td><code>CLOUDFLARE_MIGRATION.md</code> හි සඳහන් <code>migrations/0001_initial_schema.sql</code> file එක tree එකේ නැත. Migration setup එක reproducible නොවේ.</td></tr>
+      <tr><td><span class="tag warn">Medium</span></td><td>Firebase / Cloudflare split architecture</td><td>Cloudflare API සහ Firebase frontend එකට සම්බන්ධද යන්න පැහැදිලි migration/cutover plan එකක් අවශ්‍යය.</td></tr>
+      <tr><td><span class="tag warn">Medium</span></td><td>No complete CMS</td><td>Static page updates සඳහා code changes අවශ්‍ය වීම; routine content publishing සඳහා Admin UI එකක් අවශ්‍යය.</td></tr>
+      <tr><td><span class="tag warn">Medium</span></td><td>News API but no News Admin UI</td><td>Backend route තිබුණත් dashboard තුළ News management screen එකක් නැත.</td></tr>
+      <tr><td><span class="tag warn">Medium</span></td><td>Empty <code>robots.txt</code> and <code>sitemap.xml</code></td><td>Search engine crawling/indexing සඳහා නිවැරදි directives සහ sitemap entries එකතු කළ යුතුය.</td></tr>
+      <tr><td><span class="tag">Low</span></td><td>Minimal README</td><td>Setup, deployment, environment bindings සහ admin workflow documentation වැඩිදියුණු කළ යුතුය.</td></tr>
+    </tbody></table></div>
+    <div class="note"><strong>Security review සීමාව:</strong> Source code සහ rules files පරීක්ෂා කළ නමුත් live Firebase rules publish වී ඇතිද, production Cloudflare bindings නිවැරදිද, authentication/authorization සියලු අවස්ථාවල ක්‍රියාකරනවාද යන්න runtime test කර නැත. ඒ නිසා මෙය penetration test එකක් හෝ security certification එකක් නොවේ.</div>
+  </section>
+
+  <section class="section" id="roadmap">
+    <h2>07 · නිර්දේශිත වැඩ සැලැස්ම</h2>
+    <h3>Phase 1 — Reliability & correctness</h3>
+    <ol><li>Navbar හි Achievements link එක නිවැරදි කිරීම හෝ අදාළ page එක නිර්මාණය කිරීම.</li><li>Cloudflare migration සඳහා අතුරුදහන් SQL schema/migration file එක සකස් කර documentation සමඟ ගැළපීම.</li><li><code>robots.txt</code>, <code>sitemap.xml</code> සහ README සම්පූර්ණ කිරීම.</li><li>Firebase rules, Storage rules සහ production deployment settings වෙනම පරීක්ෂා කිරීම.</li></ol>
+    <h3>Phase 2 — Admin Dashboard CMS</h3>
+    <ol><li>දැනට ඇති Members Management සහ Applications Management කිසිවක් ඉවත් නොකර ආරක්ෂා කිරීම.</li><li>Dashboard එකට Overview, Members, Applications, News, Pages, Events, E-Magazine සහ Media Library modules එකතු කිරීම.</li><li>Home page hero, slideshow සහ activity cards සඳහා CRUD/reorder controls.</li><li>About සහ Executive Committee content edit කිරීමේ පහසුකම්.</li><li>Eagle Awards, competition status සහ E-Magazine editions කළමනාකරණය.</li></ol>
+    <h3>Phase 3 — Governance & publishing</h3>
+    <ol><li>Role-based permissions සහ Admin Accounts management.</li><li>Publish/unpublish, draft status සහ preview workflow.</li><li>Admin activity logs සහ safe delete/restore process.</li><li>Image/file validation, media library organization සහ backups.</li><li>SEO metadata, social preview සහ sitemap update automation.</li></ol>
+    <h3>යෝජිත Admin navigation structure</h3>
+    <div class="grid2">
+      <div class="subcard"><h3>Content</h3><p>Dashboard Overview · Home Page · About Us · Executive Committee · News & Announcements · Events & Eagle Awards · E-Magazine · Competition</p></div>
+      <div class="subcard"><h3>Community & System</h3><p>Members · Applications · Media Library · Navigation & Footer · SEO Settings · Admin Users · Activity Logs · Settings</p></div>
+    </div>
+    <div class="callout"><strong>Implementation principle:</strong> පවතින Firebase project/configuration හෝ member/application workflows එකවර වෙනස් නොකර, එක් එක් module එක පරීක්ෂා කරමින් අදියරෙන් අදියර CMS එක පුළුල් කිරීම සුදුසුය. Backend migration එකක් තීරණය කරන්නේ නම් data migration, access rules සහ rollback plan එක මුලින්ම සකස් කළ යුතුය.</div>
+  </section>
+
+  <section class="section">
+    <h2>08 · Audit Scope & Limitations</h2>
+    <ul><li>GitHub repository <code>dasindusanujana/rcmu.richmond</code> හි <code>main</code> branch file tree සහ අදාළ source files පරීක්ෂා කරන ලදී.</li><li>HTML pages, shared components, CSS/JS, Admin Dashboard logic, Firebase rules, Cloudflare Pages Functions සහ migration documentation සමාලෝචනය කරන ලදී.</li><li>Live Cloudflare Pages URLs audit අවස්ථාවේ browser inspection සඳහා ලබාගත නොහැකි වූ බැවින් full live acceptance test එකක් සිදු නොවීය.</li><li>Real Firebase sign-in, form submissions, Firestore writes, Storage uploads, production Cloudflare bindings සහ authenticated admin actions end-to-end පරීක්ෂා කර නැත.</li><li>Binary image/video assets සියල්ල වෙන වෙනම visually inspect කර නැත; inventory සහ source references මත පදනම්ව සමාලෝචනය කරන ලදී.</li><li>මෙය code-level functional review එකක් පමණි. Penetration testing, vulnerability scanning හෝ formal security audit එකක් නොවේ.</li></ul>
+    <p><strong>ඒ අනුව:</strong> “දැනට ක්‍රියාකරයි” යන සඳහන source code එකේ implementation හඳුනාගත් බව අදහස් කරයි; production environment එකේ සජීවීව තහවුරු කළ බවක් නොවේ.</p>
+  </section>
+
+  <section class="section">
+    <h2>09 · අවසාන නිගමනය</h2>
+    <p>RCMU website එකට ප්‍රධාන public pages, shared navigation/footer, live member directory සහ application review workflow වැනි හොඳ මූලික පදනමක් ඇත. Admin Dashboard එකෙන් Members සහ Membership Applications කළමනාකරණය කළ හැකි වුවත්, website එකේ අනෙකුත් content update කිරීමට තවමත් source-level changes අවශ්‍ය වේ.</p>
+    <p>ඉදිරි ප්‍රධාන සංවර්ධන අරමුණ විය යුත්තේ දැනට ඇති workflows ආරක්ෂා කරමින් CMS capabilities එකතු කිරීමයි. ඒ සමඟ missing Achievements page/link, SQL migration file සහ documentation ගැටලු නිවැරදි කිරීමෙන් maintainability සහ operational reliability වැඩි කළ හැක.</p>
+    <div class="meta"><span class="tag">Prepared for RCMU</span><span class="tag">Repository review: main</span><span class="tag">HTML report · Responsive · Print-ready</span></div>
+  </section>
+  <div class="foot">Richmond College Media Unit · Website & Admin Dashboard Audit · This report reflects the repository state inspected at the time of review.</div>
+</main>
+</body>
+</html>
