@@ -31,27 +31,7 @@
 </div></main>
 <div data-include="footer"></div>
 <script src="assets/js/navigation.js"></script>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-const app=initializeApp({apiKey:"AIzaSyAfPj_5BaQZSNUZjxqpwWGxntCHWJtJj-I",authDomain:"rcmu-nexus.firebaseapp.com",projectId:"rcmu-nexus",storageBucket:"rcmu-nexus.firebasestorage.app",messagingSenderId:"292204659873",appId:"1:292204659873:web:8ceca8131ef526a0269ce0"});
-const grid=document.getElementById("all-news-grid");
-try{
- const snap=await getDocs(collection(getFirestore(app),"news"));
- const items=snap.docs.map(d=>({id:d.id,...d.data()})).filter(n=>n.published===true).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
- grid.replaceChildren();
- if(!items.length){grid.innerHTML='<div class="all-news-empty">There are no published news articles yet. Please check back soon.</div>';}
- items.forEach(n=>{
-  const card=document.createElement("article");card.className="all-news-card";
-  const headline=document.createElement("h2");headline.textContent=n.headline||"Untitled news";
-  const imageLink=document.createElement(n.link?"a":"div");imageLink.className="all-news-image";
-  if(n.link){imageLink.href=n.link;imageLink.target="_blank";imageLink.rel="noopener noreferrer";}
-  const img=document.createElement("img");img.src=n.imageUrl||"";img.alt=n.headline||"News image";img.loading="lazy";img.onerror=()=>{imageLink.style.display="none";};
-  imageLink.append(img);
-  const date=document.createElement("div");date.className="all-news-date";date.textContent=n.date||"RCMU News";
-  const description=document.createElement("p");description.className="all-news-description";description.textContent=n.description||"";
-  card.append(headline,imageLink,date,description);grid.append(card);
- });
-}catch(error){console.error("All News:",error);grid.innerHTML='<div class="all-news-empty">News is temporarily unavailable. Please try again later.</div>';}
+<script>
+(async()=>{const grid=document.getElementById("all-news-grid");try{const r=await fetch("/api/news",{cache:"no-store"});if(!r.ok)throw Error("News API unavailable");const data=await r.json(),items=(data.items||[]).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));grid.replaceChildren();if(!items.length){grid.innerHTML='<div class="all-news-empty">There are no published news articles yet. Please check back soon.</div>';return;}items.forEach(n=>{const c=document.createElement("article");c.className="all-news-card";const h=document.createElement("h2");h.textContent=n.headline||"Untitled news";const a=document.createElement(n.link?"a":"div");a.className="all-news-image";if(n.link){a.href=n.link;a.target="_blank";a.rel="noopener noreferrer";}const img=document.createElement("img");img.src=n.imageUrl||"";img.alt=n.headline||"News image";img.loading="lazy";img.onerror=()=>a.style.display="none";a.append(img);const date=document.createElement("div");date.className="all-news-date";date.textContent=n.date||"RCMU News";const p=document.createElement("p");p.className="all-news-description";p.textContent=n.description||"";c.append(h,a,date,p);grid.append(c);});}catch(e){console.error(e);grid.innerHTML='<div class="all-news-empty">News is temporarily unavailable. Please try again later.</div>';}})();
 </script>
 </body></html>
