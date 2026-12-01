@@ -47,7 +47,7 @@ try{
  items.forEach(n=>{
   const card=document.createElement("article");card.className="news-card";
   const title=document.createElement("h3");title.textContent=n.headline||"Untitled news";
-  const link=document.createElement("a");link.className="news-image-link";link.href=n.link||"#";link.setAttribute("aria-label",n.headline||"Read news");
+  const link=document.createElement("a");link.className="news-image-link";link.href="news.html";link.setAttribute("aria-label",n.headline||"Read news");
   const img=document.createElement("img");img.src=n.imageUrl||"";img.alt=n.headline||"News image";img.loading="lazy";img.onerror=()=>{img.style.display="none";};
   link.append(img);const meta=document.createElement("div");meta.className="news-meta";meta.textContent=n.date||"RCMU News";
   const desc=document.createElement("p");desc.textContent=n.description||"";
