@@ -109,7 +109,7 @@
         grade: document.getElementById("app-grade").value,
         indexNo: document.getElementById("app-index").value.trim(),
         contactNumber: document.getElementById("app-contact").value.trim(),
-        email: document.getElementById("app-email").value.trim(),
+        ...(document.getElementById("app-email").value.trim() ? { email: document.getElementById("app-email").value.trim() } : {}),
         status: "Pending",
         createdAt: serverTimestamp()
       };
