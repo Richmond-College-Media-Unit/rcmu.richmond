@@ -149,3 +149,17 @@ button,a,input,select,textarea{touch-action:manipulation}
   }
   .hero h1.hero-slogan{font-size:13px!important;letter-spacing:.14em!important}
 }
+
+
+/* Mobile hero title: match the two-line institutional heading in the reference */
+@media(max-width:760px){
+  .hero-kicker{
+    width:100%;
+    max-width:none;
+    font-size:clamp(25px,8.2vw,38px)!important;
+    line-height:1.08!important;
+    letter-spacing:-.04em!important;
+    text-align:center;
+  }
+  .hero-kicker span{display:block}
+}
