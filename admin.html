@@ -671,7 +671,6 @@
               grade: String(item.grade || ""),
               indexNo: applicantIndex,
               contactNumber: String(item.contactNumber || ""),
-              email: String(item.email || ""),
               createdAt: serverTimestamp(),
               sourceApplicationId: item.id
             });
@@ -699,7 +698,7 @@
         const detailRow=document.createElement("tr"),detailCell=document.createElement("td");
         detailCell.colSpan=5;const detail=document.createElement("div");detail.className="application-details";detail.hidden=true;
         const line=(label,value)=>{const p=document.createElement("div"),strong=document.createElement("strong");strong.textContent=label+": ";p.append(strong,document.createTextNode(value||"—"));return p;};
-        detail.append(line("Contact",item.contactNumber),line("Email",item.email),line("Why they want to join",item.reason));
+        detail.append(line("Contact",item.contactNumber),...(item.email ? [line("Email",item.email)] : []));
         detailCell.append(detail);detailRow.append(detailCell);
         view.addEventListener("click",()=>{detail.hidden=!detail.hidden;view.textContent=detail.hidden?"View":"Hide";});
         remove.addEventListener("click",async()=>{
