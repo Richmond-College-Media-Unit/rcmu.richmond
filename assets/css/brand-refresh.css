@@ -355,3 +355,91 @@ body.release-notice-open{overflow:hidden}
 @media(max-width:600px){
   .rcmu-work .rcmu-work-read{margin-top:18px}
 }
+
+
+/* Site-wide premium pill CTA system — consistent with homepage story buttons.
+   Preserve structural controls such as the mobile menu, slideshow dots and dashboard card. */
+:where(body) button:not(.hero button):not(.dashboard-main-card):not(.nav-toggle):not(.slide-dot),
+:where(body) input[type="submit"],
+:where(body) input[type="button"],
+:where(body) .btn,
+:where(body) a.button,
+:where(body) a[class*="btn"],
+:where(body) .nav-join,
+:where(body) .eagle-gallery-link,
+:where(body) .error-home,
+:where(body) .error-back{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:44px;
+  padding:11px 20px;
+  border:1px solid rgba(169,211,255,.34);
+  border-radius:999px;
+  color:#fff;
+  font:inherit;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.045em;
+  line-height:1.2;
+  text-decoration:none;
+  background:linear-gradient(110deg,#96304f 0%,#74213b 48%,#174b91 100%);
+  box-shadow:0 8px 22px rgba(4,12,30,.24),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,filter .22s ease;
+}
+:where(body) button:not(.hero button):not(.dashboard-main-card):not(.nav-toggle):not(.slide-dot):not(:disabled):hover,
+:where(body) input[type="submit"]:not(:disabled):hover,
+:where(body) input[type="button"]:not(:disabled):hover,
+:where(body) .btn:hover,
+:where(body) a.button:hover,
+:where(body) a[class*="btn"]:hover,
+:where(body) .nav-join:hover,
+:where(body) .eagle-gallery-link:hover,
+:where(body) .error-home:hover,
+:where(body) .error-back:hover{
+  color:#fff;
+  border-color:rgba(169,211,255,.7);
+  transform:translateY(-2px);
+  filter:brightness(1.1);
+  box-shadow:0 13px 29px rgba(4,12,30,.3),0 0 20px rgba(91,157,255,.14),inset 0 1px 0 rgba(255,255,255,.2);
+}
+:where(body) button:not(.hero button):not(.dashboard-main-card):not(.nav-toggle):not(.slide-dot):disabled,
+:where(body) input[type="submit"]:disabled,
+:where(body) input[type="button"]:disabled{
+  cursor:not-allowed;
+  opacity:.58;
+  filter:saturate(.65);
+  transform:none;
+}
+:where(body) button:not(.hero button):not(.dashboard-main-card):not(.nav-toggle):not(.slide-dot):focus-visible,
+:where(body) input[type="submit"]:focus-visible,
+:where(body) input[type="button"]:focus-visible,
+:where(body) .btn:focus-visible,
+:where(body) a.button:focus-visible,
+:where(body) a[class*="btn"]:focus-visible,
+:where(body) .nav-join:focus-visible,
+:where(body) .eagle-gallery-link:focus-visible{
+  outline:2px solid #a9d3ff;
+  outline-offset:4px;
+}
+@media(max-width:600px){
+  :where(body) button:not(.hero button):not(.dashboard-main-card):not(.nav-toggle):not(.slide-dot),
+  :where(body) input[type="submit"],
+  :where(body) input[type="button"],
+  :where(body) .btn,
+  :where(body) a.button,
+  :where(body) a[class*="btn"],
+  :where(body) .nav-join,
+  :where(body) .eagle-gallery-link,
+  :where(body) .error-home,
+  :where(body) .error-back{
+    min-height:44px;
+    padding:11px 17px;
+    font-size:10px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :where(body) button:not(.hero button):not(.dashboard-main-card):not(.nav-toggle):not(.slide-dot),
+  :where(body) .btn,:where(body) a.button,:where(body) a[class*="btn"]{transition:none}
+}
