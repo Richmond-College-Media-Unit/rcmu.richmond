@@ -6,7 +6,7 @@ service cloud.firestore {
         && request.auth.uid == "HKr8sK7HHZae0yMlZnJZOWdPZMB3";
     }
 
-    match /members/{memberId} {
+    match /news/{newsId} {\n      allow read: if true;\n      allow create, update, delete: if isAdmin();\n    }\n\n    match /members/{memberId} {
       // Public directory: anyone can view member profiles.
       allow read: if true;
 
