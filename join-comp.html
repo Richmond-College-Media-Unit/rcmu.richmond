@@ -15,6 +15,14 @@
     .join-comp-page{min-height:100vh;display:grid;place-items:center;padding:150px 20px 90px;background:radial-gradient(ellipse at 12% 22%,rgba(35,100,181,.22),transparent 38%),radial-gradient(ellipse at 88% 18%,rgba(168,50,80,.16),transparent 34%),linear-gradient(135deg,#040d20,#081b3b 58%,#07152e);color:#f7faff}
     .join-comp-panel{width:min(850px,100%);padding:clamp(28px,6vw,58px);text-align:center;border:1px solid transparent;border-radius:28px;background:linear-gradient(135deg,rgba(16,43,80,.94),rgba(5,17,39,.96)) padding-box,linear-gradient(115deg,rgba(117,180,255,.65),rgba(168,50,80,.58)) border-box;box-shadow:0 28px 80px rgba(0,0,0,.32)}
     .join-comp-label{display:inline-flex;padding:8px 13px;border:1px solid rgba(169,211,255,.22);border-radius:999px;background:rgba(68,123,194,.1);color:#b8d9ff;font-size:10px;font-weight:850;letter-spacing:.16em}
+    .registration-expired{position:relative;display:flex;align-items:center;gap:18px;width:min(850px,100%);margin:0 auto 22px;padding:22px 26px;border:1px solid rgba(255,126,145,.42);border-radius:22px;background:linear-gradient(110deg,rgba(111,28,55,.55),rgba(39,24,55,.82));box-shadow:0 18px 48px rgba(0,0,0,.24);text-align:left}
+    .registration-expired-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:1px solid rgba(255,170,183,.35);border-radius:15px;background:rgba(196,61,91,.2);color:#ffb2c0;font-size:23px;font-weight:900}
+    .registration-expired-copy{flex:1}
+    .registration-expired-label{display:block;margin-bottom:5px;color:#ffb5c2;font-size:9px;font-weight:900;letter-spacing:.17em}
+    .registration-expired h2{margin:0 0 5px;color:#fff;font-size:clamp(17px,2.5vw,22px);letter-spacing:-.025em}
+    .registration-expired p{margin:0;color:#e7cbd5;font-size:12px;line-height:1.65}
+    @media(max-width:560px){.registration-expired{align-items:flex-start;gap:13px;padding:18px}.registration-expired-icon{flex-basis:40px;width:40px;height:40px;border-radius:12px;font-size:19px}}
+
     .join-comp-panel h1{margin:20px 0 14px;color:#f7faff;font-size:clamp(28px,5vw,48px);line-height:1.12;letter-spacing:-.04em}
     .join-comp-panel p{max-width:600px;margin:0 auto;color:#c5d5ec;font-size:15px;line-height:1.8}
     .join-comp-status{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:13px 19px;border:1px solid rgba(255,190,120,.28);border-radius:999px;background:rgba(160,92,38,.12);color:#ffd7ae;font-size:11px;font-weight:850;letter-spacing:.14em}
@@ -58,6 +66,14 @@
 <body>
   <header class="site-header"><div data-include="navbar"></div></header>
   <main class="join-comp-page">
+    <section class="registration-expired" role="status" aria-label="Registration expired">
+      <div class="registration-expired-icon" aria-hidden="true">!</div>
+      <div class="registration-expired-copy">
+        <span class="registration-expired-label">REGISTRATION STATUS</span>
+        <h2>REGISTRATION PERIOD HAS EXPIRED</h2>
+        <p>Registration for the Thissa Jayawardhane Memorial All Island Competition is now closed. New registrations are no longer being accepted.</p>
+      </div>
+    </section>
     <section class="join-comp-panel" aria-labelledby="join-comp-title">
       <span class="join-comp-label">RICHMOND COLLEGE MEDIA UNIT</span>
       <h1 id="join-comp-title">Thissa Jayawardhane Memorial All Island Competition</h1>
