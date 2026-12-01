@@ -443,3 +443,82 @@ body.release-notice-open{overflow:hidden}
   :where(body) button:not(.hero button):not(.dashboard-main-card):not(.nav-toggle):not(.slide-dot),
   :where(body) .btn,:where(body) a.button,:where(body) a[class*="btn"]{transition:none}
 }
+
+
+/* Unified RCMU pill-button system — applied consistently across the site */
+:where(body) button:not(.hero button),
+:where(body) input[type="button"]:not(.hero input),
+:where(body) input[type="submit"]:not(.hero input),
+:where(body) input[type="reset"]:not(.hero input),
+:where(body) .btn:not(.hero .btn),
+:where(body) a.button:not(.hero a),
+:where(body) a[class*="btn"]:not(.hero a),
+:where(body) [role="button"]:not(.hero [role="button"]){
+  min-height:42px;
+  padding:10px 19px;
+  border:1px solid rgba(169,211,255,.34);
+  border-radius:999px;
+  color:#fff;
+  background:linear-gradient(110deg,#a83250 0%,#74213b 48%,#174b91 100%);
+  font:inherit;
+  font-weight:800;
+  letter-spacing:.035em;
+  text-decoration:none;
+  box-shadow:0 8px 22px rgba(4,12,30,.24),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,filter .22s ease;
+}
+:where(body) button:not(.hero button):hover,
+:where(body) input[type="button"]:not(.hero input):hover,
+:where(body) input[type="submit"]:not(.hero input):hover,
+:where(body) input[type="reset"]:not(.hero input):hover,
+:where(body) .btn:not(.hero .btn):hover,
+:where(body) a.button:not(.hero a):hover,
+:where(body) a[class*="btn"]:not(.hero a):hover,
+:where(body) [role="button"]:not(.hero [role="button"]):hover{
+  color:#fff;
+  border-color:rgba(169,211,255,.7);
+  transform:translateY(-2px);
+  filter:brightness(1.1);
+  box-shadow:0 13px 28px rgba(4,12,30,.32),0 0 20px rgba(91,157,255,.15),inset 0 1px 0 rgba(255,255,255,.2);
+}
+:where(body) button:not(.hero button):disabled,
+:where(body) input[type="button"]:disabled,
+:where(body) input[type="submit"]:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+  transform:none;
+  filter:none;
+  box-shadow:none;
+}
+:where(body) button:not(.hero button):focus-visible,
+:where(body) input[type="button"]:focus-visible,
+:where(body) input[type="submit"]:focus-visible,
+:where(body) a.button:not(.hero a):focus-visible,
+:where(body) a[class*="btn"]:not(.hero a):focus-visible,
+:where(body) [role="button"]:not(.hero [role="button"]):focus-visible{
+  outline:2px solid #a9d3ff;
+  outline-offset:4px;
+}
+@media(max-width:600px){
+  :where(body) button:not(.hero button),
+  :where(body) input[type="button"]:not(.hero input),
+  :where(body) input[type="submit"]:not(.hero input),
+  :where(body) input[type="reset"]:not(.hero input),
+  :where(body) .btn:not(.hero .btn),
+  :where(body) a.button:not(.hero a),
+  :where(body) a[class*="btn"]:not(.hero a),
+  :where(body) [role="button"]:not(.hero [role="button"]){
+    min-height:44px;
+    padding:10px 17px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  :where(body) button:not(.hero button),
+  :where(body) input[type="button"],
+  :where(body) input[type="submit"],
+  :where(body) input[type="reset"],
+  :where(body) .btn,
+  :where(body) a.button,
+  :where(body) a[class*="btn"],
+  :where(body) [role="button"]{transition:none}
+}
