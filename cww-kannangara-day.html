@@ -13,9 +13,8 @@
   <link rel="stylesheet" href="assets/css/brand-refresh.css">
   <style>
     .kannangara-page{--k-navy:#06142f;--k-blue:#a9d3ff;--k-maroon:#a83250;background:#030b1d;color:#f4f7ff;overflow:hidden}
-    .kannangara-hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;padding:150px 7% 74px;isolation:isolate;background:#06142f}
-    .kannangara-hero-video{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
-    .kannangara-hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(2,8,24,.92),rgba(2,8,24,.63) 55%,rgba(2,8,24,.25)),linear-gradient(0deg,#030b1d 0%,rgba(3,11,29,.1) 65%)}
+    .kannangara-hero{position:relative;min-height:78svh;display:flex;align-items:flex-end;padding:150px 7% 74px;isolation:isolate;background:radial-gradient(ellipse at 82% 22%,rgba(33,91,151,.34),transparent 42%),linear-gradient(125deg,#06142f 0%,#0b2448 58%,#160f27 100%)}
+    .kannangara-hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(2,8,24,.32),rgba(2,8,24,.05) 70%),linear-gradient(0deg,#030b1d 0%,transparent 65%)}
     .kannangara-hero-inner,.kannangara-wrap{width:min(1120px,100%);margin:0 auto}
     .kannangara-eyebrow{display:flex;align-items:center;gap:12px;color:var(--k-blue);font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
     .kannangara-eyebrow:before{content:"";width:32px;height:2px;background:var(--k-maroon)}
@@ -42,7 +41,7 @@
     .kannangara-milestone h3{margin:0 0 9px;font:700 16px 'HONOR Sans',sans-serif}
     .kannangara-milestone p{margin:0;color:#adbed8;font-size:12px;line-height:1.8}
     .kannangara-video-card{overflow:hidden;border:1px solid rgba(169,211,255,.2);border-radius:18px;background:#06142f}
-    .kannangara-video-card video{display:block;width:100%;max-height:600px;aspect-ratio:16/9;object-fit:cover;background:#020817}
+    .kannangara-video-card{width:min(900px,100%);margin:0 auto}.kannangara-video-card video{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;background:#020817}
     .kannangara-video-caption{display:flex;justify-content:space-between;gap:20px;padding:17px 21px;color:#b7c9e4;font-size:11px;line-height:1.7}
     .kannangara-video-caption strong{color:#eaf3ff}
     .kannangara-legacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -58,21 +57,33 @@
     .kannangara-footerline-inner span:last-child{color:var(--k-blue)}
     @media(max-width:800px){.kannangara-hero{min-height:78svh;padding:135px 6% 55px}.kannangara-section{padding:65px 6%}.kannangara-section-head{align-items:flex-start;flex-direction:column;gap:12px}.kannangara-story{grid-template-columns:1fr;gap:18px}.kannangara-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.kannangara-legacy{grid-template-columns:1fr}.kannangara-video-caption{flex-direction:column;gap:5px}.kannangara-footerline{padding:0 6% 50px}.kannangara-footerline-inner{flex-direction:column;gap:8px}}
     @media(max-width:480px){.kannangara-timeline{grid-template-columns:1fr}.kannangara-milestone{min-height:0}.kannangara-year{margin-bottom:14px}}
-    @media(prefers-reduced-motion:reduce){.kannangara-hero-video{display:none}.kannangara-hero{background:linear-gradient(135deg,#06142f,#102b50)}}
   </style>
 </head>
 <body>
   <header class="site-header"><div data-include="navbar"></div></header>
   <main class="kannangara-page">
     <section class="kannangara-hero" aria-labelledby="kannangara-title">
-      <video class="kannangara-hero-video" autoplay muted loop playsinline controls preload="metadata" aria-label="C.W.W. Kannangara Day commemorative video">
-        <source src="components/AQMZLd_rD6v3uXN-_nvmA9PuVQ0dd22kw2tFYM3lvCC12bxjfVBe5yptqoOuO1fCvuVMvA81x82Y3NbE_dAxRtMdHFvjjtp0pCzN_AkG6eTvTw.mp4" type="video/mp4">
-      </video>
       <div class="kannangara-hero-inner">
         <div class="kannangara-eyebrow">A Richmondite who changed a nation</div>
         <h1 class="kannangara-title" id="kannangara-title">C.W.W. <span>Kannangara Day</span></h1>
         <p class="kannangara-intro">Honouring Dr. Christopher William Wijekoon Kannangara — distinguished Richmond College old boy, education reformer and the Father of Free Education in Sri Lanka.</p>
         <div class="kannangara-hero-meta"><span><strong>13 October</strong> · Birth anniversary</span><span>Richmond College · Galle</span><span>Explore the Truth</span></div>
+      </div>
+    </section>
+
+    <section class="kannangara-section alt" aria-labelledby="kannangara-video-title">
+      <div class="kannangara-wrap">
+        <div class="kannangara-section-head">
+          <div><span class="kannangara-label">Watch the video</span><h2 class="kannangara-heading" id="kannangara-video-title">Remembering <em>Kannangara</em></h2></div>
+          <p class="kannangara-section-copy">Play the commemorative video whenever you're ready.</p>
+        </div>
+        <div class="kannangara-video-card">
+          <video controls playsinline preload="metadata" aria-label="C.W.W. Kannangara Day commemorative video">
+            <source src="components/AQMZLd_rD6v3uXN-_nvmA9PuVQ0dd22kw2tFYM3lvCC12bxjfVBe5yptqoOuO1fCvuVMvA81x82Y3NbE_dAxRtMdHFvjjtp0pCzN_AkG6eTvTw.mp4" type="video/mp4">
+            Your browser does not support the video element.
+          </video>
+          <div class="kannangara-video-caption"><strong>C.W.W. Kannangara Day</strong><span>Press play to watch</span></div>
+        </div>
       </div>
     </section>
 
