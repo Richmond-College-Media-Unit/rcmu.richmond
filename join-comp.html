@@ -21,9 +21,6 @@
     .comp-hero-inner{width:min(960px,100%);margin:auto}
     .comp-kicker{display:inline-flex;align-items:center;gap:11px;padding:9px 15px;border:1px solid rgba(169,211,255,.22);border-radius:99px;background:rgba(7,26,57,.56);color:var(--comp-blue);font-size:9px;font-weight:900;letter-spacing:.23em;text-transform:uppercase;backdrop-filter:blur(12px)}
     .comp-kicker:before,.comp-kicker:after{content:"";width:17px;height:1px;background:var(--comp-maroon)}
-    .comp-emblem{position:relative;display:grid;place-items:center;width:100px;height:100px;margin:27px auto 24px;border:1px solid rgba(169,211,255,.36);border-radius:30px;background:linear-gradient(145deg,rgba(169,211,255,.16),rgba(168,50,80,.15));box-shadow:0 18px 65px rgba(0,0,0,.28),inset 0 0 35px rgba(169,211,255,.07);transform:rotate(-6deg)}
-    .comp-emblem span{font-size:36px;font-weight:950;letter-spacing:-.1em;color:#fff;text-shadow:0 0 28px rgba(169,211,255,.5);transform:rotate(6deg)}
-    .comp-emblem:after{content:"";position:absolute;inset:-7px;border:1px solid rgba(169,211,255,.13);border-radius:35px}
     .comp-hero h1{max-width:920px;margin:0 auto;color:#fff;font:800 clamp(38px,7vw,82px)/.99 Manrope,"Segoe UI",sans-serif;letter-spacing:-.065em;text-wrap:balance;text-shadow:0 12px 50px rgba(0,0,0,.3)}
     .comp-hero h1 span{display:block;margin-top:10px;color:var(--comp-blue)}
     .comp-hero-subtitle{margin:22px auto 0;color:#c4d5eb;font-size:clamp(13px,1.6vw,16px);line-height:1.85;max-width:640px}
@@ -70,7 +67,7 @@
     .comp-pdf-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border:1px solid rgba(169,211,255,.35);border-radius:999px;background:linear-gradient(105deg,#a83250,#632846 48%,#17549a);color:#fff;text-decoration:none;font-size:9px;font-weight:900;letter-spacing:.1em;white-space:nowrap;transition:transform .2s ease,border-color .2s ease}
     .comp-pdf-button:hover{transform:translateY(-2px);border-color:rgba(169,211,255,.65);color:#fff}.comp-pdf-secondary{background:rgba(89,139,197,.12)}
     .comp-bottom-note{margin:30px auto 0;color:#819bbd;text-align:center;font-size:10px;letter-spacing:.08em}
-    @media(max-width:700px){.comp-hero{min-height:780px;min-height:90svh;padding:130px 18px 90px}.comp-hero:before{width:110vw}.comp-hero:after{width:78vw}.comp-emblem{width:82px;height:82px;border-radius:25px;margin:23px auto}.comp-emblem span{font-size:30px}.comp-content{width:calc(100% - 30px)}.registration-expired{align-items:flex-start;gap:13px;margin-bottom:58px;padding:18px}.registration-expired-icon{flex-basis:40px;width:40px;height:40px;border-radius:12px;font-size:19px}.comp-rules-grid{grid-template-columns:1fr}.comp-rule-card-wide,.comp-rule-contact{grid-column:auto}.comp-contact-list{grid-template-columns:1fr}.comp-pdf-panel{align-items:flex-start;flex-wrap:wrap;padding:21px}.comp-pdf-copy{flex-basis:calc(100% - 80px)}.comp-pdf-actions{width:100%}.comp-pdf-button{flex:1}.comp-section-head{margin-bottom:25px}}
+    @media(max-width:700px){.comp-hero{min-height:780px;min-height:90svh;padding:130px 18px 90px}.comp-hero:before{width:110vw}.comp-hero:after{width:78vw}.comp-content{width:calc(100% - 30px)}.registration-expired{align-items:flex-start;gap:13px;margin-bottom:58px;padding:18px}.registration-expired-icon{flex-basis:40px;width:40px;height:40px;border-radius:12px;font-size:19px}.comp-rules-grid{grid-template-columns:1fr}.comp-rule-card-wide,.comp-rule-contact{grid-column:auto}.comp-contact-list{grid-template-columns:1fr}.comp-pdf-panel{align-items:flex-start;flex-wrap:wrap;padding:21px}.comp-pdf-copy{flex-basis:calc(100% - 80px)}.comp-pdf-actions{width:100%}.comp-pdf-button{flex:1}.comp-section-head{margin-bottom:25px}}
     @media(max-width:420px){.comp-hero h1{font-size:36px}.comp-meta-chip{font-size:8px}.comp-rule-card{padding:22px}.comp-pdf-actions{flex-direction:column}.comp-pdf-button{width:100%}}
     @media(prefers-reduced-motion:reduce){.comp-action,.comp-rule-card,.comp-contact-row a,.comp-pdf-button{transition:none}.comp-rule-card:hover,.comp-action:hover,.comp-pdf-button:hover{transform:none}}
   </style>
@@ -81,7 +78,6 @@
     <section class="comp-hero" aria-labelledby="join-comp-title">
       <div class="comp-hero-inner">
         <span class="comp-kicker">Richmond College Media Unit Presents</span>
-        <div class="comp-emblem" aria-hidden="true"><span>RC</span></div>
         <h1 id="join-comp-title">THISSA JAYAWARDHANE<span>MEMORIAL MEDIA COMPETITION</span></h1>
         <p class="comp-hero-subtitle">A celebration of young voices, creative storytelling and the next generation of media talent. Discover the competition, explore its categories and revisit the official regulations.</p>
         <div class="comp-hero-meta">
