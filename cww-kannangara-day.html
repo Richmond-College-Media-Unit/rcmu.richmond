@@ -40,8 +40,10 @@
     .kannangara-year{display:block;margin-bottom:25px;color:var(--k-blue);font:800 26px 'HONOR Sans',sans-serif;letter-spacing:-.04em}
     .kannangara-milestone h3{margin:0 0 9px;font:700 16px 'HONOR Sans',sans-serif}
     .kannangara-milestone p{margin:0;color:#adbed8;font-size:12px;line-height:1.8}
-    .kannangara-video-card{overflow:hidden;border:1px solid rgba(169,211,255,.2);border-radius:18px;background:#06142f}
-    .kannangara-video-card{width:min(900px,100%);margin:0 auto}.kannangara-video-card video{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;background:#020817}
+    .kannangara-video-card{width:min(760px,100%);margin:0 auto;overflow:hidden;border:1px solid rgba(169,211,255,.2);border-radius:18px;background:#06142f;box-shadow:0 18px 48px rgba(0,0,0,.22)}
+    .kannangara-video-card video{display:block;width:100%;height:auto;max-height:min(52vw,420px);margin:0 auto;aspect-ratio:auto;object-fit:contain;background:#020817}
+    @media(max-width:800px){.kannangara-video-card{width:min(680px,100%)}.kannangara-video-card video{max-height: min(58vw,360px)}}
+    @media(max-width:480px){.kannangara-video-card{width:100%;border-radius:13px}.kannangara-video-card video{width:100%;max-height:260px}.kannangara-video-caption{padding:13px 15px;font-size:10px}}
     .kannangara-video-caption{display:flex;justify-content:space-between;gap:20px;padding:17px 21px;color:#b7c9e4;font-size:11px;line-height:1.7}
     .kannangara-video-caption strong{color:#eaf3ff}
     .kannangara-legacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -75,14 +77,14 @@
       <div class="kannangara-wrap">
         <div class="kannangara-section-head">
           <div><span class="kannangara-label">Watch the video</span><h2 class="kannangara-heading" id="kannangara-video-title">Remembering <em>Kannangara</em></h2></div>
-          <p class="kannangara-section-copy">Play the commemorative video whenever you're ready.</p>
+          <p class="kannangara-section-copy">A commemorative film celebrating his life, legacy and contribution to education.</p>
         </div>
         <div class="kannangara-video-card">
           <video controls autoplay muted playsinline preload="auto" aria-label="C.W.W. Kannangara Day commemorative video">
             <source src="components/AQMZLd_rD6v3uXN-_nvmA9PuVQ0dd22kw2tFYM3lvCC12bxjfVBe5yptqoOuO1fCvuVMvA81x82Y3NbE_dAxRtMdHFvjjtp0pCzN_AkG6eTvTw.mp4" type="video/mp4">
             Your browser does not support the video element.
           </video>
-          <div class="kannangara-video-caption"><strong>C.W.W. Kannangara Day</strong><span>Press play to watch</span></div>
+          <div class="kannangara-video-caption"><strong>C.W.W. Kannangara Day</strong><span>Commemorative film · Use the video controls</span></div>
         </div>
       </div>
     </section>
