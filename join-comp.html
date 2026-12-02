@@ -1,94 +1,29 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#05070c">
-<meta name="description" content="Thissa Jayawardhane Memorial All Island Media Competition 2025 — Richmond College Media Unit.">
-<title>Thissa Jayawardhane Memorial Competition | RCMU</title>
-<link rel="icon" href="assets/icons/favicon.svg"><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/responsive.css"><link rel="stylesheet" href="assets/css/animations.css"><link rel="stylesheet" href="assets/css/brand-refresh.css">
-<style>
-:root{--black:#05070c;--panel:#0b1120;--white:#f6f4f1;--muted:#a6adba;--navy:#102c59;--blue:#a9d8ff;--maroon:#9e304f;--line:rgba(226,235,248,.2)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--black);color:var(--white)}
-#event{overflow:hidden;background:var(--black);color:var(--white)}.wrap{width:min(1420px,calc(100% - 64px));margin:auto}
-.progress{position:fixed;z-index:9999;inset:0 0 auto;height:2px;pointer-events:none}.progress span{display:block;height:100%;width:100%;background:var(--maroon);transform:scaleX(0);transform-origin:left}
-.event-nav{position:relative;z-index:5;border-bottom:1px solid var(--line);background:#05070c}.event-nav-inner{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:22px}.event-nav a,.event-nav-date{color:#b8c0ce;text-decoration:none;font:600 9px Arial,sans-serif;letter-spacing:.15em}.event-nav a:hover{color:var(--blue)}.event-nav-brand{color:#f7f5f2;font:600 14px Arial,sans-serif;letter-spacing:.04em}.event-nav-brand i{color:var(--blue);font-style:normal;font-weight:400}.event-nav-date{color:var(--maroon)}.hero{min-height:calc(100svh - 123px);position:relative;display:flex;align-items:center;border-bottom:1px solid var(--line);isolation:isolate}
-.hero-top{position:absolute;top:28px;left:0;right:0;display:flex;justify-content:space-between;gap:20px;color:#c1c7d1;font:500 9px/1.6 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
-.hero-center{position:relative;width:100%;padding:130px 0 145px}
-.hero-meta{display:flex;align-items:center;gap:12px;margin:0 0 15px 16%;position:relative;z-index:3;color:var(--blue);font:600 10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-.hero-meta:before{content:"";width:35px;height:1px;background:var(--maroon)}
-.hero-title{position:relative;z-index:2;margin:0 -1.8vw;color:#f7f5f2;font-family:Georgia,"Times New Roman",serif;font-size:clamp(70px,13.7vw,205px);font-weight:400;line-height:.77;letter-spacing:-.075em;text-align:center;white-space:nowrap}
-.hero-title span{display:block;font-size:.77em;font-style:italic;color:var(--blue);letter-spacing:-.08em}.hero-subtitle{position:relative;z-index:3;margin:30px 0 0 17%;color:#d4dbe5;font:600 9px Arial,sans-serif;letter-spacing:.24em}
-.orb-stage{position:absolute;z-index:1;inset:0;pointer-events:none;overflow:hidden}
-.orb{position:absolute;width:clamp(145px,21vw,300px);aspect-ratio:1;border-radius:50%;filter:blur(.2px);will-change:transform}
-.orb.one{left:24%;top:25%;background:radial-gradient(circle at 32% 27%,#d9efff 0,#80bff2 9%,#28558d 36%,#102c59 68%,#071329 100%);box-shadow:0 0 38px rgba(78,144,219,.28)}
-.orb.two{right:23%;top:8%;width:clamp(125px,17vw,240px);background:radial-gradient(circle at 35% 25%,#f0f8ff 0,#a9d8ff 7%,#376da8 33%,#102c59 70%,#080d1c 100%);box-shadow:0 0 50px rgba(169,216,255,.2)}
-.orb.three{right:31%;bottom:8%;width:clamp(85px,12vw,170px);background:radial-gradient(circle at 35% 28%,#f3b9c8 0,#9e304f 23%,#511b32 68%,#160d19 100%);opacity:.9}
-.orb-ring{position:absolute;width:clamp(220px,30vw,430px);height:clamp(150px,24vw,330px);border:1px solid rgba(169,216,255,.8);border-radius:48%;left:29%;top:25%;transform:rotate(-13deg);box-shadow:0 0 10px rgba(169,216,255,.18),inset 0 0 12px rgba(169,216,255,.1)}
-.orb-ring.r2{left:auto;right:24%;top:28%;width:clamp(200px,26vw,370px);height:clamp(150px,21vw,300px);border-color:rgba(158,48,79,.65);transform:rotate(18deg)}
-.hero-dot{position:absolute;z-index:4;left:70%;top:37%;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.7)}
-.hero-bottom{position:absolute;bottom:27px;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-between;gap:25px}
-.hero-caption{color:#d2d6dd;font:500 9px/1.9 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.hero-caption span{display:block;color:var(--muted)}
-.hero-event{display:flex;align-items:center;gap:18px;color:#d2d6dd;font:500 9px/1.8 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.hero-event img{width:104px;height:72px;object-fit:cover;border-radius:3px}
-.hero-event strong{display:block;color:var(--blue);font-weight:600}
-.hero-scroll{position:absolute;right:0;top:50%;writing-mode:vertical-rl;color:#78879b;font:500 9px Arial,sans-serif;letter-spacing:.2em}
-.ticker{overflow:hidden;border-bottom:1px solid var(--line);background:var(--panel)}.ticker-track{display:flex;width:max-content;animation:marquee 34s linear infinite}.ticker-track span{padding:18px 22px;color:var(--blue);font:600 9px Arial,sans-serif;letter-spacing:.22em;white-space:nowrap}.ticker i{color:var(--maroon);font-style:normal;padding:0 18px}@keyframes marquee{to{transform:translateX(-50%)}}
-.section{padding:clamp(75px,10vw,140px) 0;border-bottom:1px solid var(--line)}.section-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:52px}.eyebrow{display:block;margin-bottom:16px;color:var(--blue);font:600 9px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}.heading{margin:0;color:var(--white);font:400 clamp(48px,8vw,112px)/.87 Georgia,"Times New Roman",serif;letter-spacing:-.065em}.heading em{color:var(--blue);font-weight:400}.section-note{max-width:330px;margin:0;color:var(--muted);font:12px/1.9 Arial,sans-serif}
-.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:start}.intro-statement{margin:0;font:400 clamp(43px,6vw,82px)/.95 Georgia,serif;letter-spacing:-.06em}.intro-statement em{color:var(--blue)}.intro-copy p{margin:0 0 17px;color:var(--muted);font:13px/2 Arial,sans-serif}.status{display:flex;gap:13px;align-items:flex-start;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}.status b{color:var(--maroon);font:700 10px Arial,sans-serif;letter-spacing:.15em}.status span{color:var(--muted);font:11px/1.8 Arial,sans-serif}
-.categories{border-top:1px solid var(--line)}.category{display:grid;grid-template-columns:65px 1fr auto;gap:20px;align-items:center;padding:27px 5px;border-bottom:1px solid var(--line);transition:padding .35s,border-color .35s}.category:hover{padding-left:22px;border-color:var(--blue)}.category small{color:var(--maroon);font:600 10px Arial,sans-serif;letter-spacing:.14em}.category h3{margin:0;color:var(--white);font:400 clamp(30px,5vw,62px)/1 Georgia,serif;letter-spacing:-.045em}.category p{margin:7px 0 0;color:var(--muted);font:10px Arial,sans-serif}.category a{color:var(--blue);font:24px Arial,sans-serif;text-decoration:none;transition:transform .3s}.category:hover a{transform:translate(5px,-5px)}
-.rules-layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:8vw;align-items:start}.rules-side{position:sticky;top:100px}.rules-side p{max-width:300px;margin:22px 0;color:var(--muted);font:12px/1.9 Arial,sans-serif}.text-link{display:inline-flex;margin-top:12px;padding:13px 0;border-bottom:1px solid var(--blue);color:var(--blue);font:600 9px Arial,sans-serif;letter-spacing:.15em;text-decoration:none}.rule-list{border-top:1px solid var(--line)}.rule{border-bottom:1px solid var(--line)}.rule summary{display:grid;grid-template-columns:38px 1fr 20px;gap:15px;align-items:center;padding:22px 0;cursor:pointer;list-style:none}.rule summary::-webkit-details-marker{display:none}.rule-no{color:var(--blue);font:600 10px Arial,sans-serif}.rule summary strong{color:var(--white);font:400 20px Georgia,serif}.rule-plus{color:var(--maroon);font:20px Arial,sans-serif;transition:transform .3s}.rule[open] .rule-plus{transform:rotate(45deg)}.rule-content{padding:0 25px 23px 53px;color:var(--muted);font:11px/2 Arial,sans-serif;animation:ruleIn .35s ease}.rule-content ul{margin:0;padding-left:16px}.rule-content li{margin-bottom:5px}.rule-content strong{color:var(--white)}@keyframes ruleIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.document{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.document h3{margin:0 0 8px;color:var(--white);font:400 30px Georgia,serif}.document p{margin:0;color:var(--muted);font:11px/1.8 Arial,sans-serif}.doc-actions{display:flex;gap:10px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:0 18px;border:1px solid var(--blue);background:var(--blue);color:var(--black);font:700 9px Arial,sans-serif;letter-spacing:.13em;text-decoration:none;transition:background .25s,color .25s,border-color .25s}.btn:hover{background:var(--maroon);border-color:var(--maroon);color:#fff}.btn.outline{background:transparent;color:var(--white);border-color:var(--line)}.btn.outline:hover{border-color:var(--blue);color:var(--blue)}
-.contacts{display:grid;grid-template-columns:1fr 1fr;gap:35px}.contact{padding:22px 0;border-top:1px solid var(--line)}.contact-role{color:var(--blue);font:600 9px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}.contact h3{margin:15px 0 6px;color:var(--white);font:400 clamp(27px,4vw,42px) Georgia,serif}.contact p{margin:0 0 17px;color:var(--muted);font:11px Arial,sans-serif}.contact a{color:var(--white);font:600 10px Arial,sans-serif;letter-spacing:.1em;text-decoration:none}.contact a:hover{color:var(--blue)}
-.reveal{opacity:0;transform:translateY(35px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:none}.hero .hero-meta,.hero .hero-title,.hero .hero-bottom{opacity:0;animation:heroIn 1s cubic-bezier(.16,1,.3,1) forwards}.hero .hero-meta{animation-delay:.1s}.hero .hero-title{animation-delay:.25s}.hero .hero-bottom{animation-delay:.5s}@keyframes heroIn{to{opacity:1}}
-@media(max-width:800px){.event-nav-inner{gap:13px}.event-nav-brand{display:none}.event-nav-date{font-size:8px}.hero-title{white-space:normal}.hero-title span{display:inline}.orb.one{left:13%}.orb.two{right:9%}.orb-ring{left:17%}.orb-ring.r2{right:10%}.section-top{align-items:flex-start;flex-direction:column}.intro-grid{gap:35px}.rules-layout{grid-template-columns:1fr;gap:32px}.rules-side{position:static}.rules-side p{max-width:600px}}
-@media(max-width:600px){.wrap{width:calc(100% - 38px)}.event-nav-inner{min-height:48px;gap:9px}.event-nav a{font-size:8px;letter-spacing:.08em}.event-nav-date{display:none}.hero-subtitle{margin:20px 0 0 2%;font-size:8px;letter-spacing:.14em}.hero{min-height:calc(90svh - 55px)}.hero-center{padding:100px 0 145px}.hero-top{top:17px;font-size:8px}.hero-meta{margin-left:2%;font-size:8px}.hero-title{font-size:clamp(61px,15vw,100px);line-height:.84;text-align:left;white-space:normal}.hero-title span{display:block}.orb.one{left:7%;top:25%;width:42vw}.orb.two{right:3%;top:16%;width:35vw}.orb.three{right:25%;bottom:19%;width:24vw}.orb-ring{left:5%;top:28%;width:70vw;height:48vw}.orb-ring.r2{right:0;top:31%;width:65vw;height:45vw}.hero-dot{left:78%;top:31%;width:10px;height:10px}.hero-bottom{bottom:18px;align-items:flex-start;flex-direction:column;gap:15px}.hero-event img{width:75px;height:55px}.hero-caption{font-size:8px}.hero-event{font-size:8px}.hero-scroll{display:none}.section{padding:70px 0}.intro-grid{grid-template-columns:1fr;gap:25px}.category{grid-template-columns:38px 1fr 18px;gap:10px;padding:21px 0}.category h3{font-size:30px}.category p{font-size:9px}.rule summary{grid-template-columns:28px 1fr 18px;gap:10px}.rule summary strong{font-size:17px}.rule-content{padding-left:38px;padding-right:0}.document{align-items:flex-start;flex-direction:column}.doc-actions{width:100%}.doc-actions .btn{flex:1}.contacts{grid-template-columns:1fr;gap:12px}.ticker-track span{padding:15px 16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track{animation:none}.reveal{opacity:1;transform:none;transition:none}.hero .hero-meta,.hero .hero-title,.hero .hero-bottom{opacity:1;animation:none}.category,.btn,.rule-plus{transition:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Competition | Richmond College Media Unit</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/brand-refresh.css">
+  <style>
+    body { margin: 0; min-height: 100vh; }
+    main { min-height: 42vh; }
+  </style>
 </head>
 <body>
-<header class="site-header"><div data-include="navbar"></div></header>
-<div class="progress" aria-hidden="true"><span></span></div>
-<div class="event-nav"><div class="wrap event-nav-inner"><a href="#about">ABOUT</a><a href="#categories">CATEGORIES</a><a href="#rules">REGULATIONS</a><span class="event-nav-brand">THISSA <i>JAYAWARDHANE</i></span><a href="#contact">CONTACT</a><span class="event-nav-date">2025 EDITION · REGISTRATION CLOSED</span></div></div>
-<main id="event">
-<section class="hero">
-<div class="wrap hero-top"><span>RICHMOND COLLEGE MEDIA UNIT</span><span>ALL ISLAND MEDIA COMPETITION · 2025</span></div>
-<div class="orb-stage" aria-hidden="true"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div><div class="orb-ring"></div><div class="orb-ring r2"></div><i class="hero-dot"></i></div>
-<div class="wrap hero-center">
-<p class="hero-meta">EVENT NO. 001 · RCMU PRESENTS</p>
-<h1 class="hero-title">Thissa <span>Jayawardhane</span></h1>
-<p class="hero-subtitle">MEMORIAL ALL ISLAND MEDIA COMPETITION</p>
-<div class="hero-bottom"><div class="hero-caption">CELEBRATING THE POWER OF STORYTELLING<span>CREATIVITY · VOICE · VISION</span></div><div class="hero-event"><div><strong>2025 EDITION</strong>REGISTRATION CLOSED<br>RICHMOND COLLEGE</div></div></div>
-</div><span class="hero-scroll">SCROLL TO EXPLORE ↓</span>
-</section>
-<div class="ticker"><div class="ticker-track"><span>VOICE <i>✳</i> VISION <i>✳</i> CREATIVITY <i>✳</i> STORYTELLING <i>✳</i> MEDIA <i>✳</i> VOICE <i>✳</i> VISION <i>✳</i> CREATIVITY <i>✳</i> STORYTELLING <i>✳</i> MEDIA <i>✳</i></span><span aria-hidden="true">VOICE <i>✳</i> VISION <i>✳</i> CREATIVITY <i>✳</i> STORYTELLING <i>✳</i> MEDIA <i>✳</i> VOICE <i>✳</i> VISION <i>✳</i> CREATIVITY <i>✳</i> STORYTELLING <i>✳</i> MEDIA <i>✳</i></span></div></div>
-<section class="section" id="about"><div class="wrap intro-grid reveal"><div><span class="eyebrow">THE COMPETITION · 2025</span><h2 class="intro-statement">Your voice.<br><em>Your vision.</em><br>Your moment.</h2></div><div class="intro-copy"><p>The Thissa Jayawardhane Memorial All Island Media Competition celebrates the talent and creativity of the next generation of media professionals. It brings together students to showcase their skills in announcing, editing, sports commentary and dubbing.</p><p>Explore each discipline and review the official competition guidelines below.</p><div class="status"><b>REGISTRATION CLOSED</b><span>The registration period for the 2025 competition has expired. New registrations are no longer being accepted.</span></div></div></div></section>
-<section class="section" id="categories"><div class="wrap"><div class="section-top reveal"><div><span class="eyebrow">01 / THE DISCIPLINES</span><h2 class="heading">Find your <em>voice.</em></h2></div><p class="section-note">Four creative disciplines. One platform to express your talent. Explore the official 2025 competition categories.</p></div><div class="categories">
-<article class="category reveal"><small>01 /</small><div><h3>Announcing</h3><p>News Reading · Documentary · Live Reporting</p></div><a href="#rules" aria-label="Announcing rules">↗</a></article>
-<article class="category reveal"><small>02 /</small><div><h3>Editing</h3><p>Shape ideas and stories through the art of editing.</p></div><a href="#rules" aria-label="Editing rules">↗</a></article>
-<article class="category reveal"><small>03 /</small><div><h3>Sports Commentary</h3><p>Bring the energy and excitement of sport to life.</p></div><a href="#rules" aria-label="Sports commentary rules">↗</a></article>
-<article class="category reveal"><small>04 /</small><div><h3>Dubbing</h3><p>Bring characters and stories to life through voice.</p></div><a href="#rules" aria-label="Dubbing rules">↗</a></article>
-</div></div></section>
-<section class="section" id="rules"><div class="wrap rules-layout"><aside class="rules-side reveal"><span class="eyebrow">02 / THE GUIDELINES</span><h2 class="heading">Know the <em>rules.</em></h2><p>Essential requirements from the official Thissa Jayawardhane Memorial Competition Regulations 2025.</p><a class="text-link" href="assets/40b88e3e-5079-4c40-a89a-af0bbcaebfed_Competition-Regulations-2025.pdf" target="_blank" rel="noopener">OPEN OFFICIAL REGULATIONS ↗</a></aside><div class="rule-list">
-<details class="rule reveal" open><summary><span class="rule-no">01</span><strong>General Competition Rules</strong><span class="rule-plus">+</span></summary><div class="rule-content"><ul>
-<li>All contestants must be born on or after <strong>31 January 2006</strong>.</li><li>The competition will be held in <strong>Sinhala and English</strong> medium only.</li><li>A letter certified by the respective school principal, confirming contestants' identities, is mandatory.</li><li>Only <strong>two contestants</strong> from one school may participate in one category. For Sinhala Announcing, up to <strong>four contestants</strong> may participate.</li><li>Each contestant may participate in <strong>one competition category only</strong>.</li><li>The top four selected schools will face the second round, held on the same day.</li><li>All contestants must wear their relevant school uniforms and be at the venue by <strong>8.00 a.m.</strong> on the competition day.</li><li>The judges' decision is final. The judging panel consists of experienced professionals in Media and Journalism.</li><li>Contestants must maintain discipline throughout the competition. Disciplinary matters are handled by the Judge Board and Organizing Committee.</li>
-</ul></div></details>
-<details class="rule reveal"><summary><span class="rule-no">02</span><strong>Announcing</strong><span class="rule-plus">+</span></summary><div class="rule-content"><ul><li>Open competition in Sinhala and English.</li><li>Sinhala: maximum <strong>4 students</strong> per school; English: maximum <strong>2 students</strong> per school.</li><li>Contestants take part in News Reading, Documentary and Live Reporting.</li></ul></div></details>
-<details class="rule reveal"><summary><span class="rule-no">03</span><strong>Editing</strong><span class="rule-plus">+</span></summary><div class="rule-content"><ul><li>Open competition in Sinhala and English.</li><li><strong>Two contestants</strong> may participate from each language medium.</li><li>Stationery and other necessary documents will be provided by the Organizing Committee.</li></ul></div></details>
-<details class="rule reveal"><summary><span class="rule-no">04</span><strong>Sports Commentary</strong><span class="rule-plus">+</span></summary><div class="rule-content"><ul><li>Open competition in Sinhala and English.</li><li><strong>Two contestants</strong> may participate from each language medium.</li><li>Each contestant may choose one sport: Football, Cricket, Swimming, Rugby, Netball, Volleyball or Athletics.</li></ul></div></details>
-<details class="rule reveal"><summary><span class="rule-no">05</span><strong>Dubbing</strong><span class="rule-plus">+</span></summary><div class="rule-content"><ul><li>Open competition in Sinhala and English.</li><li><strong>Two contestants</strong> may participate from each language medium.</li><li>Contestants must dub a randomly selected clip using the script provided.</li><li>A preparation time of <strong>5 minutes</strong> will be given before the performance.</li></ul></div></details>
-</div></div></section>
-<section class="section" id="documents"><div class="wrap"><div class="section-top reveal"><div><span class="eyebrow">03 / DOCUMENT ARCHIVE</span><h2 class="heading">Official <em>regulations.</em></h2></div><p class="section-note">The complete official competition guidelines in the original PDF document.</p></div><div class="document reveal"><div><h3>Competition Regulations · 2025</h3><p>Open the official regulations or download a copy for reference.</p></div><div class="doc-actions"><a class="btn outline" href="assets/40b88e3e-5079-4c40-a89a-af0bbcaebfed_Competition-Regulations-2025.pdf" target="_blank" rel="noopener">VIEW PDF</a><a class="btn" href="assets/40b88e3e-5079-4c40-a89a-af0bbcaebfed_Competition-Regulations-2025.pdf" download="Thissa-Jayawardhane-Memorial-Competition-Regulations-2025.pdf">DOWNLOAD ↓</a></div></div></div></section>
-<section class="section" id="contact"><div class="wrap"><div class="section-top reveal"><div><span class="eyebrow">04 / GET IN TOUCH</span><h2 class="heading">The people <em>behind it.</em></h2></div><p class="section-note">For further clarifications about the competition, contact the organizing committee.</p></div><div class="contacts">
-<article class="contact reveal"><span class="contact-role">President</span><h3>Pawan Udara</h3><p>Competition Organizing Committee</p><a href="tel:0705856470">070 585 6470 ↗</a></article>
-<article class="contact reveal"><span class="contact-role">Assistant Secretary</span><h3>Kaweesha Madugalla</h3><p>Competition Organizing Committee</p><a href="tel:0741769540">074 176 9540 ↗</a></article>
-</div></div></section>
-</main>
-<div data-include="footer"></div>
-<script src="assets/js/navigation.js"></script><script src="assets/js/main.js"></script>
-<script>
-(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const bar=document.querySelector('.progress span');if(bar&&!reduce){const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?scrollY/max:0)+')'};addEventListener('scroll',update,{passive:true});update()}
-const reveal=document.querySelectorAll('.reveal');if(reduce||!('IntersectionObserver'in window)){reveal.forEach(x=>x.classList.add('in'))}else{const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});reveal.forEach(x=>io.observe(x))}
-const hero=document.querySelector('.orb-stage');if(hero&&!reduce&&matchMedia('(pointer:fine)').matches){const orbs=hero.querySelectorAll('.orb');let raf=0;addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{const x=(e.clientX/innerWidth-.5)*18;const y=(e.clientY/innerHeight-.5)*18;orbs.forEach((o,i)=>o.style.transform='translate3d('+(x*(i+1)*.35)+'px,'+(y*(i+1)*.35)+'px,0)');raf=0})},{passive:true})}
-})();
-</script>
-</body></html>
+  <header class="site-header">
+    <div data-include="navbar"></div>
+  </header>
+
+  <main aria-label="Competition page"></main>
+
+  <div data-include="footer"></div>
+
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
