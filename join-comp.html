@@ -3,27 +3,235 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>Competition | Richmond College Media Unit</title>
+  <meta name="theme-color" content="#07152f">
+  <meta name="description" content="Thissa Jayawardhane Memorial All Island Media Competition — Richmond College Media Unit.">
+  <title>Media Competition | Richmond College Media Unit</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="stylesheet" href="assets/css/brand-refresh.css">
   <style>
-    body { margin: 0; min-height: 100vh; }
-    main { min-height: 42vh; }
+    :root{--mc-navy:#07152f;--mc-deep:#030b1c;--mc-panel:#0b2041;--mc-blue:#a9d3ff;--mc-maroon:#a83250;--mc-white:#f4f7fc;--mc-muted:#aabbd2;--mc-line:rgba(169,211,255,.19)}
+    html{scroll-behavior:smooth;scroll-padding-top:110px}
+    body{background:var(--mc-deep);color:var(--mc-white)}
+    .site-header{position:absolute}
+    .mc-page{overflow:hidden;background:var(--mc-deep)}
+    .mc-wrap{width:min(1240px,88%);margin-inline:auto}
+    .mc-hero{min-height:790px;min-height:100svh;padding:168px 0 66px;display:flex;align-items:center;position:relative;background:var(--mc-navy);border-bottom:1px solid var(--mc-line)}
+    .mc-hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.23;background-image:linear-gradient(to right,transparent calc(25% - .5px),rgba(169,211,255,.12) 25%,transparent calc(25% + .5px),transparent calc(50% - .5px),rgba(169,211,255,.12) 50%,transparent calc(50% + .5px),transparent calc(75% - .5px),rgba(169,211,255,.12) 75%,transparent calc(75% + .5px));mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 80%,transparent)}
+    .mc-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.55fr);align-items:end;gap:6vw}
+    .mc-kicker,.mc-label{font-size:10px;line-height:1.5;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--mc-blue)}
+    .mc-kicker{display:flex;align-items:center;gap:12px;margin-bottom:27px}
+    .mc-kicker:before{content:"";width:34px;height:2px;background:var(--mc-maroon)}
+    .mc-title{font-family:Manrope,'DM Sans',sans-serif;font-size:clamp(64px,10.4vw,148px);line-height:.82;letter-spacing:-.09em;font-weight:800;margin:0;max-width:900px}
+    .mc-title span{display:block;color:var(--mc-blue)}
+    .mc-title .mc-title-last{color:var(--mc-white);padding-left:clamp(20px,7vw,100px)}
+    .mc-hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-top:53px}
+    .mc-intro{max-width:520px;margin:0;color:#c4d1e2;font-size:15px;line-height:1.85}
+    .mc-edition{display:flex;align-items:center;gap:14px;color:var(--mc-muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+    .mc-edition strong{color:var(--mc-white);font-size:12px}
+    .mc-side-index{border-left:1px solid var(--mc-line);padding:14px 0 14px 27px;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;min-height:310px}
+    .mc-index-top{display:flex;justify-content:space-between;align-items:center;color:var(--mc-muted);font-size:10px;letter-spacing:.15em}
+    .mc-index-mark{font-size:clamp(70px,10vw,130px);font-weight:800;letter-spacing:-.1em;line-height:.85;color:var(--mc-blue)}
+    .mc-index-mark span{color:var(--mc-maroon)}
+    .mc-index-caption{max-width:185px;color:var(--mc-muted);font-size:11px;line-height:1.7}
+    .mc-hero-foot{position:absolute;z-index:2;bottom:24px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;color:#8298b5;font-size:9px;letter-spacing:.17em;text-transform:uppercase}
+    .mc-hero-foot a{color:var(--mc-blue);display:flex;gap:12px;align-items:center}
+    .mc-hero-foot a:after{content:"↓";font-size:16px;color:var(--mc-maroon)}
+    .mc-status{background:var(--mc-maroon);color:#fff}
+    .mc-status-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .mc-status-main{display:flex;align-items:center;gap:13px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .mc-status-dot{width:7px;height:7px;background:#fff;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+    .mc-status-note{font-size:11px;color:#f3dfe5}
+    .mc-section{padding:112px 0;background:var(--mc-deep)}
+    .mc-section-head{display:grid;grid-template-columns:.45fr 1fr;gap:35px;align-items:start;margin-bottom:54px}
+    .mc-section-no{font-size:11px;color:var(--mc-maroon);font-weight:800;letter-spacing:.18em}
+    .mc-section-title{font:750 clamp(34px,5vw,64px)/.98 Manrope,'DM Sans',sans-serif;letter-spacing:-.065em;margin:0;color:var(--mc-white)}
+    .mc-section-copy{max-width:570px;margin:18px 0 0;color:var(--mc-muted);font-size:14px;line-height:1.85}
+    .mc-category-list{border-top:1px solid var(--mc-line)}
+    .mc-category{display:grid;grid-template-columns:78px minmax(0,1fr) 34px;gap:20px;align-items:center;padding:27px 5px;border-bottom:1px solid var(--mc-line);transition:padding .25s ease,background .25s ease}
+    .mc-category:hover{padding-inline:17px;background:rgba(169,211,255,.045)}
+    .mc-category-no{font-size:11px;letter-spacing:.15em;color:var(--mc-maroon);font-weight:800}
+    .mc-category h3{font:650 clamp(19px,2.6vw,29px)/1.2 Manrope,'DM Sans',sans-serif;letter-spacing:-.04em;margin:0;color:var(--mc-white)}
+    .mc-category p{margin:7px 0 0;color:#91a5c0;font-size:12px;line-height:1.7}
+    .mc-category-arrow{width:30px;height:30px;border:1px solid var(--mc-line);display:grid;place-items:center;color:var(--mc-blue);font-size:16px;transition:background .2s,border-color .2s,color .2s}
+    .mc-category:hover .mc-category-arrow{background:var(--mc-maroon);border-color:var(--mc-maroon);color:#fff}
+    .mc-rules{padding:0 0 112px;background:var(--mc-deep)}
+    .mc-rules-panel{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--mc-line);background:var(--mc-navy)}
+    .mc-rules-copy{padding:clamp(28px,5vw,62px)}
+    .mc-rules-copy h2{font:750 clamp(32px,4.3vw,54px)/1 Manrope,sans-serif;letter-spacing:-.06em;margin:15px 0 17px}
+    .mc-rules-copy p{max-width:470px;color:var(--mc-muted);font-size:13px;line-height:1.85;margin:0}
+    .mc-rules-file{padding:clamp(28px,5vw,62px);border-left:1px solid var(--mc-line);display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+    .mc-file-top{display:flex;justify-content:space-between;gap:16px;color:var(--mc-muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+    .mc-file-icon{width:46px;height:56px;border:1px solid var(--mc-blue);display:grid;place-items:center;color:var(--mc-blue);font-size:11px;font-weight:800}
+    .mc-file-name{font-size:18px;font-weight:700;letter-spacing:-.03em}
+    .mc-file-meta{font-size:11px;color:var(--mc-muted);margin-top:8px}
+    .mc-file-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .mc-btn{min-height:46px;padding:0 19px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--mc-line);transition:background .2s,border-color .2s,transform .2s}
+    .mc-btn-primary{background:var(--mc-maroon);border-color:var(--mc-maroon);color:#fff}
+    .mc-btn-primary:hover{background:#bd3d5d;border-color:#bd3d5d;transform:translateY(-2px)}
+    .mc-btn-secondary{color:var(--mc-blue)}
+    .mc-btn-secondary:hover{border-color:var(--mc-blue);background:rgba(169,211,255,.07)}
+    .mc-contact{padding:0 0 120px;background:var(--mc-deep)}
+    .mc-contact-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+    .mc-contact-head h2{font:750 clamp(34px,5vw,60px)/.98 Manrope,sans-serif;letter-spacing:-.06em;margin:13px 0 0}
+    .mc-contact-head p{max-width:300px;color:var(--mc-muted);font-size:12px;line-height:1.8;margin:0}
+    .mc-contact-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--mc-line);border-bottom:1px solid var(--mc-line)}
+    .mc-person{padding:30px 25px 30px 0;display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .mc-person+ .mc-person{border-left:1px solid var(--mc-line);padding-left:28px}
+    .mc-person-role{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--mc-blue);font-weight:800}
+    .mc-person-name{font-size:clamp(17px,2vw,23px);font-weight:700;letter-spacing:-.035em;margin-top:8px}
+    .mc-person-phone{font-size:12px;color:var(--mc-muted);margin-top:7px}
+    .mc-person-phone:hover{color:var(--mc-blue)}
+    .mc-person-mark{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--mc-line);color:var(--mc-maroon);font-size:17px;flex:0 0 auto}
+    .mc-endline{border-top:1px solid var(--mc-line);padding:22px 0 28px;display:flex;justify-content:space-between;gap:20px;color:#7086a4;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+    .mc-endline strong{color:var(--mc-blue);font-weight:700}
+    .mc-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+    .mc-reveal.is-visible{opacity:1;transform:translateY(0)}
+    .mc-progress{position:fixed;z-index:50;top:0;left:0;height:2px;width:0;background:var(--mc-maroon);pointer-events:none}
+    @media(max-width:800px){
+      .mc-wrap{width:calc(100% - 40px)}
+      .mc-hero{min-height:780px;min-height:100svh;padding:145px 0 90px}
+      .mc-hero-inner{grid-template-columns:1fr;gap:45px}
+      .mc-title{font-size:clamp(58px,13vw,108px)}
+      .mc-side-index{min-height:120px;padding:13px 0 0;border-left:0;border-top:1px solid var(--mc-line);display:grid;grid-template-columns:1fr auto;gap:12px}
+      .mc-index-top{grid-column:1/-1}
+      .mc-index-mark{font-size:64px}
+      .mc-index-caption{align-self:end}
+      .mc-hero-bottom{margin-top:34px;align-items:flex-start;flex-direction:column}
+      .mc-section{padding:78px 0}
+      .mc-section-head{grid-template-columns:1fr;gap:17px;margin-bottom:35px}
+      .mc-rules{padding-bottom:78px}
+      .mc-rules-panel{grid-template-columns:1fr}
+      .mc-rules-file{border-left:0;border-top:1px solid var(--mc-line)}
+      .mc-contact{padding-bottom:80px}
+    }
+    @media(max-width:560px){
+      .mc-wrap{width:calc(100% - 34px)}
+      .mc-hero{min-height:auto;padding:130px 0 90px}
+      .mc-title{font-size:clamp(51px,14.3vw,78px);line-height:.88}
+      .mc-title .mc-title-last{padding-left:22px}
+      .mc-intro{font-size:13px}
+      .mc-edition{white-space:normal;line-height:1.6}
+      .mc-hero-foot{font-size:8px;bottom:17px}
+      .mc-status-inner{min-height:78px;align-items:flex-start;justify-content:center;flex-direction:column;gap:6px;padding-block:14px}
+      .mc-status-note{font-size:10px}
+      .mc-category{grid-template-columns:38px minmax(0,1fr) 28px;gap:11px;padding:22px 0}
+      .mc-category:hover{padding-inline:5px}
+      .mc-category p{font-size:11px}
+      .mc-rules-copy,.mc-rules-file{padding:26px 22px}
+      .mc-contact-head{align-items:flex-start;flex-direction:column}
+      .mc-contact-grid{grid-template-columns:1fr}
+      .mc-person{padding:22px 0}
+      .mc-person+.mc-person{border-left:0;border-top:1px solid var(--mc-line);padding-left:0}
+      .mc-endline{flex-direction:column;gap:9px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .mc-reveal{opacity:1;transform:none;transition:none}
+      .mc-category,.mc-btn{transition:none}
+    }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div data-include="navbar"></div>
-  </header>
-
-  <main aria-label="Competition page"></main>
-
+  <div class="mc-progress" id="mcProgress" aria-hidden="true"></div>
+  <header class="site-header"><div data-include="navbar"></div></header>
+  <main class="mc-page">
+    <section class="mc-hero" aria-labelledby="mcTitle">
+      <div class="mc-wrap mc-hero-inner">
+        <div>
+          <div class="mc-kicker">Richmond College Media Unit <span> / </span> Competition</div>
+          <h1 class="mc-title" id="mcTitle">MEDIA<span>IN MOTION.</span><span class="mc-title-last">YOUR FRAME.</span></h1>
+          <div class="mc-hero-bottom">
+            <p class="mc-intro">Thissa Jayawardhane Memorial All Island Media Competition — a platform for the next generation of student media talent.</p>
+            <div class="mc-edition"><strong>2025 Edition</strong><span>·</span><span>Organised by RCMU</span></div>
+          </div>
+        </div>
+        <aside class="mc-side-index" aria-label="Competition identity">
+          <div class="mc-index-top"><span>COMPETITION INDEX</span><span>01 — 05</span></div>
+          <div class="mc-index-mark">M<span>/</span>C</div>
+          <div class="mc-index-caption">Ideas become stories. Stories become a point of view.</div>
+        </aside>
+      </div>
+      <div class="mc-wrap mc-hero-foot"><span>THISSA JAYAWARDHANE MEMORIAL</span><a href="#categories">Explore competition</a></div>
+    </section>
+    <section class="mc-status" aria-label="Registration status">
+      <div class="mc-wrap mc-status-inner">
+        <div class="mc-status-main"><span class="mc-status-dot"></span> Registration closed</div>
+        <div class="mc-status-note">The registration period for the 2025 edition has ended.</div>
+      </div>
+    </section>
+    <section class="mc-section" id="categories" aria-labelledby="mcCategoriesTitle">
+      <div class="mc-wrap">
+        <div class="mc-section-head mc-reveal">
+          <div class="mc-section-no">01 / DISCIPLINES</div>
+          <div><h2 class="mc-section-title" id="mcCategoriesTitle">The competition.</h2><p class="mc-section-copy">Explore the competition disciplines and their regulations. Each category brings a different way to communicate, create and tell a story.</p></div>
+        </div>
+        <div class="mc-category-list">
+          <article class="mc-category mc-reveal"><span class="mc-category-no">01</span><div><h3>Announcing</h3><p>Voice, clarity, confidence and the craft of presenting.</p></div><span class="mc-category-arrow" aria-hidden="true">↗</span></article>
+          <article class="mc-category mc-reveal"><span class="mc-category-no">02</span><div><h3>Video Editing</h3><p>Visual rhythm, storytelling and the art of bringing footage together.</p></div><span class="mc-category-arrow" aria-hidden="true">↗</span></article>
+          <article class="mc-category mc-reveal"><span class="mc-category-no">03</span><div><h3>Sports Commentary</h3><p>Live description, insight and the energy of the moment.</p></div><span class="mc-category-arrow" aria-hidden="true">↗</span></article>
+          <article class="mc-category mc-reveal"><span class="mc-category-no">04</span><div><h3>Dubbing</h3><p>Performance, timing and expression through voice.</p></div><span class="mc-category-arrow" aria-hidden="true">↗</span></article>
+        </div>
+      </div>
+    </section>
+    <section class="mc-rules" id="rules" aria-labelledby="mcRulesTitle">
+      <div class="mc-wrap mc-rules-panel mc-reveal">
+        <div class="mc-rules-copy">
+          <div class="mc-label">02 / OFFICIAL DOCUMENT</div>
+          <h2 id="mcRulesTitle">Know the rules.</h2>
+          <p>Read the official competition regulations before taking part. The document contains the general rules and category-specific guidelines for the 2025 edition.</p>
+        </div>
+        <div class="mc-rules-file">
+          <div class="mc-file-top"><span>RCMU · REGULATIONS</span><span>PDF / 2025</span></div>
+          <div><div class="mc-file-icon">PDF</div><div class="mc-file-name" style="margin-top:20px">Competition Regulations</div><div class="mc-file-meta">Official rules and participation guidelines</div></div>
+          <div class="mc-file-actions">
+            <a class="mc-btn mc-btn-primary" href="assets/40b88e3e-5079-4c40-a89a-af0bbcaebfed_Competition-Regulations-2025.pdf" target="_blank" rel="noopener">View regulations <span aria-hidden="true">↗</span></a>
+            <a class="mc-btn mc-btn-secondary" href="assets/40b88e3e-5079-4c40-a89a-af0bbcaebfed_Competition-Regulations-2025.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="mc-contact" id="contact" aria-labelledby="mcContactTitle">
+      <div class="mc-wrap">
+        <div class="mc-contact-head mc-reveal">
+          <div><div class="mc-label">03 / ENQUIRIES</div><h2 id="mcContactTitle">Get in touch.</h2></div>
+          <p>For competition-related enquiries, contact the RCMU representatives below.</p>
+        </div>
+        <div class="mc-contact-grid mc-reveal">
+          <article class="mc-person"><div><div class="mc-person-role">President</div><div class="mc-person-name">Pawan Udara</div><a class="mc-person-phone" href="tel:+94705856470">070 585 6470</a></div><span class="mc-person-mark" aria-hidden="true">↗</span></article>
+          <article class="mc-person"><div><div class="mc-person-role">Assistant Secretary</div><div class="mc-person-name">Kaweesha Madugalla</div><a class="mc-person-phone" href="tel:+94741769540">074 176 9540</a></div><span class="mc-person-mark" aria-hidden="true">↗</span></article>
+        </div>
+      </div>
+    </section>
+    <div class="mc-wrap mc-endline"><span>RICHMOND COLLEGE MEDIA UNIT</span><strong>EXPLORE THE TRUTH</strong><span>END / 2025 EDITION</span></div>
+  </main>
   <div data-include="footer"></div>
-
   <script src="assets/js/navigation.js"></script>
   <script src="assets/js/main.js"></script>
+  <script>
+    (() => {
+      const progress = document.getElementById('mcProgress');
+      const updateProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
+      };
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      const items = document.querySelectorAll('.mc-reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        items.forEach(item => observer.observe(item));
+      } else {
+        items.forEach(item => item.classList.add('is-visible'));
+      }
+    })();
+  </script>
 </body>
 </html>
