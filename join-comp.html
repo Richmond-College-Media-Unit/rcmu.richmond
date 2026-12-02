@@ -3,26 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>Competition | Richmond College Media Unit</title>
+  <meta name="theme-color" content="#02091b">
+  <meta name="description" content="Thissa Jayawardhane Memorial All Island Media Competition — Richmond College Media Unit.">
+  <title>Media Competition | Richmond College Media Unit</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="stylesheet" href="assets/css/brand-refresh.css">
   <style>
-    body { margin: 0; min-height: 100vh; }
-    main { min-height: 42vh; }
+    .competition-page{background:#010615;color:#f7faff;overflow:hidden}
+    .competition-hero{position:relative;min-height:76svh;display:flex;align-items:flex-end;padding:170px 7% 76px;background:linear-gradient(112deg,#02091b 0%,#071a3b 68%,#07142b 100%);isolation:isolate}
+    .competition-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(2,9,27,.12),transparent 70%),linear-gradient(0deg,rgba(1,6,21,.7),transparent 65%)}
+    .competition-hero:after{content:"";position:absolute;z-index:-1;right:8%;top:25%;width:clamp(180px,27vw,360px);aspect-ratio:1;border:1px solid rgba(169,211,255,.17);border-radius:50%;box-shadow:0 0 0 24px rgba(169,211,255,.025),0 0 0 58px rgba(169,211,255,.018)}
+    .competition-hero-inner{width:min(1120px,100%);margin:0 auto}
+    .competition-eyebrow{display:flex;align-items:center;gap:12px;color:#a9d3ff;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+    .competition-eyebrow:before{content:"";width:34px;height:2px;background:#a83250}
+    .competition-title{max-width:950px;margin:22px 0 18px;font:800 clamp(42px,7.1vw,88px)/.98 'HONOR Sans',sans-serif;letter-spacing:-.055em;text-transform:uppercase}
+    .competition-title span{display:block;color:#a9d3ff}
+    .competition-intro{max-width:590px;margin:0;color:#b7c9e5;font-size:clamp(14px,1.4vw,17px);line-height:1.85}
+    .competition-hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:42px;padding-top:20px;border-top:1px solid rgba(169,211,255,.2);color:#a9bad5;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+    .competition-edition{color:#f3f7ff}.competition-edition strong{color:#a9d3ff}
+    .competition-section{padding:clamp(66px,8vw,108px) 7%;background:linear-gradient(180deg,#030d24,#02091b)}
+    .competition-wrap{width:min(1120px,100%);margin:0 auto}
+    .competition-section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:34px}
+    .competition-label{color:#a9d3ff;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+    .competition-heading{margin:12px 0 0;font:800 clamp(30px,4.2vw,48px)/1.08 'HONOR Sans',sans-serif;letter-spacing:-.04em}
+    .competition-heading em{color:#a83250;font-style:normal}
+    .competition-section-copy{max-width:390px;margin:0;color:#aebfda;font-size:13px;line-height:1.8}
+    .competition-status{display:flex;align-items:center;gap:14px;padding:19px 22px;border:1px solid rgba(168,50,80,.38);border-left:3px solid #a83250;border-radius:13px;background:rgba(132,36,63,.1)}
+    .competition-status-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:rgba(168,50,80,.18);color:#f0a9bd;font-size:17px}
+    .competition-status strong{display:block;font-size:13px;letter-spacing:.04em}
+    .competition-status p{margin:4px 0 0;color:#b9c7dc;font-size:12px;line-height:1.6}
+    .competition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+    .competition-card{position:relative;min-height:172px;padding:25px 27px;border:1px solid rgba(169,211,255,.16);border-radius:16px;background:linear-gradient(145deg,rgba(12,33,66,.86),rgba(4,15,36,.96));transition:transform .25s ease,border-color .25s ease,background .25s ease}
+    .competition-card:hover{transform:translateY(-4px);border-color:rgba(169,211,255,.45);background:linear-gradient(145deg,rgba(14,42,83,.96),rgba(4,15,36,.98))}
+    .competition-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+    .competition-number{color:#a9d3ff;font-size:11px;font-weight:800;letter-spacing:.16em}
+    .competition-card-line{width:34px;height:2px;background:#a83250}
+    .competition-card h3{margin:0 0 9px;font:700 20px 'HONOR Sans',sans-serif;letter-spacing:-.02em}
+    .competition-card p{max-width:440px;margin:0;color:#aebfda;font-size:13px;line-height:1.75}
+    .competition-document{display:grid;grid-template-columns:1fr auto;align-items:center;gap:26px;padding:clamp(25px,4vw,42px);border:1px solid rgba(169,211,255,.2);border-radius:18px;background:linear-gradient(115deg,#0b2144,#07152f 70%,#251326)}
+    .competition-document h3{margin:10px 0 8px;font:700 clamp(22px,3vw,30px) 'HONOR Sans',sans-serif}
+    .competition-document p{margin:0;color:#b3c4dd;font-size:13px;line-height:1.7}
+    .competition-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .competition-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;background:linear-gradient(135deg,#a83250,#76223e);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;transition:transform .2s,box-shadow .2s}
+    .competition-button:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(132,36,63,.3)}
+    .competition-button.secondary{border:1px solid rgba(169,211,255,.28);background:rgba(8,28,60,.7);color:#dceaff}
+    .competition-contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+    .competition-contact{padding:25px;border:1px solid rgba(169,211,255,.16);border-radius:15px;background:rgba(7,24,53,.78)}
+    .competition-contact-role{color:#a9d3ff;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .competition-contact h3{margin:12px 0 5px;font:700 20px 'HONOR Sans',sans-serif}
+    .competition-contact p{margin:0 0 16px;color:#aebfda;font-size:13px}
+    .competition-contact a{color:#e9f3ff;font-size:13px;font-weight:700}
+    .competition-contact a:hover{color:#a9d3ff}
+    .competition-end{padding:0 7% 76px;background:#02091b}
+    .competition-end-inner{width:min(1120px,100%);margin:0 auto;padding-top:25px;border-top:1px solid rgba(169,211,255,.15);display:flex;justify-content:space-between;gap:18px;color:#8fa5c5;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    .competition-end-inner span:last-child{color:#a9d3ff}
+    @media(max-width:760px){
+      .competition-hero{min-height:70svh;padding:145px 6% 54px}
+      .competition-hero:after{right:-90px;top:25%;width:230px}
+      .competition-title{font-size:clamp(38px,11vw,62px)}
+      .competition-hero-bottom{align-items:flex-start;flex-direction:column;gap:10px;margin-top:30px}
+      .competition-section{padding:65px 6%}
+      .competition-section-head{align-items:flex-start;flex-direction:column;gap:12px}
+      .competition-grid,.competition-contacts{grid-template-columns:1fr}
+      .competition-card{min-height:0}
+      .competition-document{grid-template-columns:1fr}
+      .competition-actions{width:100%}
+      .competition-button{flex:1}
+      .competition-end{padding:0 6% 54px}
+      .competition-end-inner{flex-direction:column;gap:8px}
+    }
+    @media(prefers-reduced-motion:reduce){.competition-card,.competition-button{transition:none}}
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div data-include="navbar"></div>
-  </header>
+  <header class="site-header"><div data-include="navbar"></div></header>
+  <main class="competition-page">
+    <section class="competition-hero" aria-labelledby="competition-title">
+      <div class="competition-hero-inner">
+        <div class="competition-eyebrow">Richmond College Media Unit</div>
+        <h1 class="competition-title" id="competition-title">Thissa Jayawardhane <span>Memorial</span> All Island Media Competition</h1>
+        <p class="competition-intro">A platform for young voices, creative thinking and the next generation of media talent.</p>
+        <div class="competition-hero-bottom">
+          <span class="competition-edition">2025 <strong>Competition Edition</strong></span>
+          <span>Explore the truth · Create with purpose</span>
+        </div>
+      </div>
+    </section>
 
-  <main aria-label="Competition page"></main>
+    <section class="competition-section" aria-labelledby="competition-categories-title">
+      <div class="competition-wrap">
+        <div class="competition-section-head">
+          <div><span class="competition-label">The competition</span><h2 class="competition-heading" id="competition-categories-title">Competition <em>Categories</em></h2></div>
+          <p class="competition-section-copy">Explore the disciplines featured in the Thissa Jayawardhane Memorial All Island Media Competition.</p>
+        </div>
+        <div class="competition-status" role="status">
+          <div class="competition-status-mark" aria-hidden="true">!</div>
+          <div><strong>REGISTRATION CLOSED</strong><p>Registration for the 2025 competition has ended. Thank you to everyone who took part.</p></div>
+        </div>
+        <div class="competition-grid">
+          <article class="competition-card"><div class="competition-card-top"><span class="competition-number">01 / CATEGORY</span><span class="competition-card-line"></span></div><h3>Announcing</h3><p>Present with confidence, clarity and an engaging voice.</p></article>
+          <article class="competition-card"><div class="competition-card-top"><span class="competition-number">02 / CATEGORY</span><span class="competition-card-line"></span></div><h3>Editing</h3><p>Shape footage and sound into a clear, compelling story.</p></article>
+          <article class="competition-card"><div class="competition-card-top"><span class="competition-number">03 / CATEGORY</span><span class="competition-card-line"></span></div><h3>Sports Commentary</h3><p>Bring the energy, detail and excitement of sport to life.</p></article>
+          <article class="competition-card"><div class="competition-card-top"><span class="competition-number">04 / CATEGORY</span><span class="competition-card-line"></span></div><h3>Dubbing</h3><p>Use voice, timing and expression to give a performance its character.</p></article>
+        </div>
+      </div>
+    </section>
 
+    <section class="competition-section" aria-labelledby="competition-rules-title">
+      <div class="competition-wrap">
+        <div class="competition-section-head">
+          <div><span class="competition-label">Official document</span><h2 class="competition-heading" id="competition-rules-title">Rules &amp; <em>Regulations</em></h2></div>
+          <p class="competition-section-copy">Refer to the official competition regulations for the complete rules and participation requirements.</p>
+        </div>
+        <div class="competition-document">
+          <div><span class="competition-label">Thissa Jayawardhane Memorial · 2025</span><h3>Competition Regulations</h3><p>Official rules and guidelines for all competition categories.</p></div>
+          <div class="competition-actions">
+            <a class="competition-button" href="assets/40b88e3e-5079-4c40-a89a-af0bbcaebfed_Competition-Regulations-2025.pdf" target="_blank" rel="noopener">VIEW RULES ↗</a>
+            <a class="competition-button secondary" href="assets/40b88e3e-5079-4c40-a89a-af0bbcaebfed_Competition-Regulations-2025.pdf" download>DOWNLOAD PDF ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="competition-section" aria-labelledby="competition-contact-title">
+      <div class="competition-wrap">
+        <div class="competition-section-head">
+          <div><span class="competition-label">Get in touch</span><h2 class="competition-heading" id="competition-contact-title">Competition <em>Contacts</em></h2></div>
+          <p class="competition-section-copy">For competition-related enquiries, contact the RCMU representatives below.</p>
+        </div>
+        <div class="competition-contacts">
+          <article class="competition-contact"><span class="competition-contact-role">President</span><h3>Pawan Udara</h3><p>Richmond College Media Unit</p><a href="tel:+94705856470">070 585 6470</a></article>
+          <article class="competition-contact"><span class="competition-contact-role">Assistant Secretary</span><h3>Kaweesha Madugalla</h3><p>Richmond College Media Unit</p><a href="tel:+94741769540">074 176 9540</a></article>
+        </div>
+      </div>
+    </section>
+    <div class="competition-end"><div class="competition-end-inner"><span>Richmond College Media Unit</span><span>Explore the Truth</span></div></div>
+  </main>
   <div data-include="footer"></div>
-
   <script src="assets/js/navigation.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
