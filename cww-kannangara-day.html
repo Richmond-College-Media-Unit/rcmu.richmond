@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06142f">
+  <meta name="description" content="Remembering Dr. C. W. W. Kannangara, Richmond College's distinguished old boy and the Father of Free Education in Sri Lanka.">
+  <title>C.W.W. Kannangara Day | Richmond College Media Unit</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/brand-refresh.css">
+  <style>
+    .kannangara-page{--k-navy:#06142f;--k-blue:#a9d3ff;--k-maroon:#a83250;background:#030b1d;color:#f4f7ff;overflow:hidden}
+    .kannangara-hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;padding:150px 7% 74px;isolation:isolate;background:#06142f}
+    .kannangara-hero-video{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+    .kannangara-hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(2,8,24,.92),rgba(2,8,24,.63) 55%,rgba(2,8,24,.25)),linear-gradient(0deg,#030b1d 0%,rgba(3,11,29,.1) 65%)}
+    .kannangara-hero-inner,.kannangara-wrap{width:min(1120px,100%);margin:0 auto}
+    .kannangara-eyebrow{display:flex;align-items:center;gap:12px;color:var(--k-blue);font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+    .kannangara-eyebrow:before{content:"";width:32px;height:2px;background:var(--k-maroon)}
+    .kannangara-title{max-width:900px;margin:24px 0 18px;font:800 clamp(44px,8vw,100px)/.94 'HONOR Sans',sans-serif;letter-spacing:-.065em;text-transform:uppercase}
+    .kannangara-title span{display:block;color:var(--k-blue)}
+    .kannangara-intro{max-width:620px;margin:0;color:#d1def1;font-size:clamp(14px,1.5vw,17px);line-height:1.9}
+    .kannangara-hero-meta{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:34px;padding-top:20px;border-top:1px solid rgba(200,224,255,.25);color:#d2e1f6;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .kannangara-hero-meta strong{color:var(--k-blue)}
+    .kannangara-section{padding:clamp(65px,8vw,105px) 7%;background:#030b1d}
+    .kannangara-section.alt{background:linear-gradient(145deg,#071832,#061128 70%,#180d20)}
+    .kannangara-section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:34px}
+    .kannangara-label{color:var(--k-blue);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+    .kannangara-heading{margin:12px 0 0;font:800 clamp(30px,4.5vw,52px)/1.05 'HONOR Sans',sans-serif;letter-spacing:-.045em}
+    .kannangara-heading em{color:var(--k-maroon);font-style:normal}
+    .kannangara-section-copy{max-width:410px;margin:0;color:#afc1dc;font-size:13px;line-height:1.85}
+    .kannangara-story{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:start}
+    .kannangara-story p{margin:0 0 17px;color:#c1cee2;font-size:14px;line-height:1.95}
+    .kannangara-quote{padding:30px;border-left:3px solid var(--k-maroon);border-radius:0 15px 15px 0;background:rgba(169,211,255,.07)}
+    .kannangara-quote blockquote{margin:0;color:#f2f6ff;font:600 clamp(19px,2.3vw,27px)/1.5 'HONOR Sans',sans-serif;letter-spacing:-.025em}
+    .kannangara-quote p{margin:17px 0 0;color:var(--k-blue);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .kannangara-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+    .kannangara-milestone{min-height:190px;padding:23px;border:1px solid rgba(169,211,255,.17);border-radius:14px;background:rgba(7,24,53,.7)}
+    .kannangara-year{display:block;margin-bottom:25px;color:var(--k-blue);font:800 26px 'HONOR Sans',sans-serif;letter-spacing:-.04em}
+    .kannangara-milestone h3{margin:0 0 9px;font:700 16px 'HONOR Sans',sans-serif}
+    .kannangara-milestone p{margin:0;color:#adbed8;font-size:12px;line-height:1.8}
+    .kannangara-video-card{overflow:hidden;border:1px solid rgba(169,211,255,.2);border-radius:18px;background:#06142f}
+    .kannangara-video-card video{display:block;width:100%;max-height:600px;aspect-ratio:16/9;object-fit:cover;background:#020817}
+    .kannangara-video-caption{display:flex;justify-content:space-between;gap:20px;padding:17px 21px;color:#b7c9e4;font-size:11px;line-height:1.7}
+    .kannangara-video-caption strong{color:#eaf3ff}
+    .kannangara-legacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .kannangara-legacy article{padding:25px;border:1px solid rgba(169,211,255,.17);border-radius:15px;background:linear-gradient(145deg,rgba(12,35,70,.82),rgba(4,15,36,.92))}
+    .kannangara-legacy span{display:block;width:32px;height:2px;margin-bottom:22px;background:var(--k-maroon)}
+    .kannangara-legacy h3{margin:0 0 9px;font:700 18px 'HONOR Sans',sans-serif}
+    .kannangara-legacy p{margin:0;color:#b2c3dd;font-size:12px;line-height:1.85}
+    .kannangara-sources{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+    .kannangara-source{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid rgba(169,211,255,.25);border-radius:8px;color:#d9e9ff;font-size:10px;font-weight:800;letter-spacing:.06em}
+    .kannangara-source:hover{border-color:var(--k-blue);color:var(--k-blue)}
+    .kannangara-footerline{padding:0 7% 65px;background:#030b1d}
+    .kannangara-footerline-inner{width:min(1120px,100%);margin:auto;padding-top:22px;border-top:1px solid rgba(169,211,255,.16);display:flex;justify-content:space-between;gap:16px;color:#91a8ca;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+    .kannangara-footerline-inner span:last-child{color:var(--k-blue)}
+    @media(max-width:800px){.kannangara-hero{min-height:78svh;padding:135px 6% 55px}.kannangara-section{padding:65px 6%}.kannangara-section-head{align-items:flex-start;flex-direction:column;gap:12px}.kannangara-story{grid-template-columns:1fr;gap:18px}.kannangara-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.kannangara-legacy{grid-template-columns:1fr}.kannangara-video-caption{flex-direction:column;gap:5px}.kannangara-footerline{padding:0 6% 50px}.kannangara-footerline-inner{flex-direction:column;gap:8px}}
+    @media(max-width:480px){.kannangara-timeline{grid-template-columns:1fr}.kannangara-milestone{min-height:0}.kannangara-year{margin-bottom:14px}}
+    @media(prefers-reduced-motion:reduce){.kannangara-hero-video{display:none}.kannangara-hero{background:linear-gradient(135deg,#06142f,#102b50)}}
+  </style>
+</head>
+<body>
+  <header class="site-header"><div data-include="navbar"></div></header>
+  <main class="kannangara-page">
+    <section class="kannangara-hero" aria-labelledby="kannangara-title">
+      <video class="kannangara-hero-video" autoplay muted loop playsinline preload="metadata" aria-label="C.W.W. Kannangara Day commemorative video">
+        <source src="components/AQMZLd_rD6v3uXN-_nvmA9PuVQ0dd22kw2tFYM3lvCC12bxjfVBe5yptqoOuO1fCvuVMvA81x82Y3NbE_dAxRtMdHFvjjtp0pCzN_AkG6eTvTw.mp4" type="video/mp4">
+      </video>
+      <div class="kannangara-hero-inner">
+        <div class="kannangara-eyebrow">A Richmondite who changed a nation</div>
+        <h1 class="kannangara-title" id="kannangara-title">C.W.W. <span>Kannangara Day</span></h1>
+        <p class="kannangara-intro">Honouring Dr. Christopher William Wijekoon Kannangara — distinguished Richmond College old boy, education reformer and the Father of Free Education in Sri Lanka.</p>
+        <div class="kannangara-hero-meta"><span><strong>13 October</strong> · Birth anniversary</span><span>Richmond College · Galle</span><span>Explore the Truth</span></div>
+      </div>
+    </section>
+
+    <section class="kannangara-section" aria-labelledby="kannangara-story-title">
+      <div class="kannangara-wrap">
+        <div class="kannangara-section-head">
+          <div><span class="kannangara-label">His story</span><h2 class="kannangara-heading" id="kannangara-story-title">A vision that opened <em>doors</em></h2></div>
+          <p class="kannangara-section-copy">His journey from a student in the Southern Province to a national education reformer remains part of Sri Lanka's story.</p>
+        </div>
+        <div class="kannangara-story">
+          <div>
+            <p>Dr. Christopher William Wijekoon Kannangara was born on 13 October 1884 in Randombe, in the Balapitiya area. His education brought him to Richmond College, Galle, where his academic ability earned him a scholarship and the opportunity to continue his studies.</p>
+            <p>As Minister of Education, he championed reforms that challenged the barriers separating children by wealth and access. His work helped shape a system in which education could become an opportunity for children across the country, not a privilege reserved for a few.</p>
+            <p>The free education scheme came into operation on 1 October 1945. His wider reforms also included the development of Central Schools, extending access to quality secondary education beyond the major towns.</p>
+          </div>
+          <aside class="kannangara-quote">
+            <blockquote>“Education should be a path open to every child, whatever their circumstances.”</blockquote>
+            <p>A tribute to his enduring vision</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="kannangara-section alt" aria-labelledby="kannangara-video-title">
+      <div class="kannangara-wrap">
+        <div class="kannangara-section-head">
+          <div><span class="kannangara-label">Commemorative feature</span><h2 class="kannangara-heading" id="kannangara-video-title">Remembering <em>Kannangara</em></h2></div>
+          <p class="kannangara-section-copy">A visual tribute to the life, vision and lasting contribution of the Father of Free Education.</p>
+        </div>
+        <div class="kannangara-video-card">
+          <video controls playsinline preload="metadata" poster="">
+            <source src="components/AQMZLd_rD6v3uXN-_nvmA9PuVQ0dd22kw2tFYM3lvCC12bxjfVBe5yptqoOuO1fCvuVMvA81x82Y3NbE_dAxRtMdHFvjjtp0pCzN_AkG6eTvTw.mp4" type="video/mp4">
+            Your browser does not support HTML video. Please use a modern browser to view this commemorative feature.
+          </video>
+          <div class="kannangara-video-caption"><strong>C.W.W. Kannangara Day · Richmond College Media Unit</strong><span>Use the video controls to play or pause the feature.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kannangara-section" aria-labelledby="kannangara-timeline-title">
+      <div class="kannangara-wrap">
+        <div class="kannangara-section-head">
+          <div><span class="kannangara-label">A life of service</span><h2 class="kannangara-heading" id="kannangara-timeline-title">Key moments in <em>history</em></h2></div>
+          <p class="kannangara-section-copy">A short timeline of milestones associated with Dr. Kannangara and the education reforms he led.</p>
+        </div>
+        <div class="kannangara-timeline">
+          <article class="kannangara-milestone"><span class="kannangara-year">1884</span><h3>A beginning in Randombe</h3><p>Born on 13 October in the Balapitiya area of Sri Lanka's Southern Province.</p></article>
+          <article class="kannangara-milestone"><span class="kannangara-year">Richmond</span><h3>A Richmondite</h3><p>Won a scholarship and continued his education at Richmond College, Galle.</p></article>
+          <article class="kannangara-milestone"><span class="kannangara-year">1943–45</span><h3>Education reform</h3><p>Education reforms were advanced, with the free education scheme coming into operation on 1 October 1945.</p></article>
+          <article class="kannangara-milestone"><span class="kannangara-year">1969</span><h3>A lasting legacy</h3><p>Passed away on 23 September, leaving a profound mark on education in Sri Lanka.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="kannangara-section alt" aria-labelledby="kannangara-legacy-title">
+      <div class="kannangara-wrap">
+        <div class="kannangara-section-head">
+          <div><span class="kannangara-label">The legacy</span><h2 class="kannangara-heading" id="kannangara-legacy-title">More than a <em>reform</em></h2></div>
+          <p class="kannangara-section-copy">His contribution reached beyond a single policy and helped shape the educational opportunities available to generations.</p>
+        </div>
+        <div class="kannangara-legacy">
+          <article><span></span><h3>Free Education</h3><p>Helped make education free from the school level through university, widening access for children throughout the country.</p></article>
+          <article><span></span><h3>Central Schools</h3><p>Promoted Central Schools to bring stronger secondary education opportunities to students outside major urban centres.</p></article>
+          <article><span></span><h3>Equal Opportunity</h3><p>Championed the principle that a child's future should not be limited by family income or social background.</p></article>
+        </div>
+        <div class="kannangara-sources" aria-label="Further reading">
+          <a class="kannangara-source" href="https://www.parliament.lk/en/members-of-parliament/mp-profile/2382" target="_blank" rel="noopener">PARLIAMENT PROFILE ↗</a>
+          <a class="kannangara-source" href="https://nie.lk/pdffiles/art/eOM%20KannangaraLec29.pdf" target="_blank" rel="noopener">NATIONAL INSTITUTE OF EDUCATION ↗</a>
+          <a class="kannangara-source" href="https://www.richmondcollege.lk/school-history" target="_blank" rel="noopener">RICHMOND COLLEGE HISTORY ↗</a>
+        </div>
+      </div>
+    </section>
+    <div class="kannangara-footerline"><div class="kannangara-footerline-inner"><span>Richmond College Media Unit</span><span>Honouring a legacy · Inspiring the future</span></div></div>
+  </main>
+  <div data-include="footer"></div>
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
