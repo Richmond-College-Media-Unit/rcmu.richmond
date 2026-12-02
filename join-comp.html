@@ -77,11 +77,44 @@
     @media(max-width:850px){.c-hero-bottom{grid-template-columns:1fr}.c-overview{gap:35px}.c-section-head{grid-template-columns:1fr}.c-category{grid-template-columns:55px 1fr}.c-category p{grid-column:2}.c-rules-layout{grid-template-columns:1fr;gap:30px}.c-rules-aside{position:static}.c-rules-aside p{max-width:600px}}
     @media(max-width:600px){.c-wrap{width:calc(100% - 38px)}.c-hero{padding:65px 0 42px}.c-hero h1{font-size:clamp(43px,12vw,68px)}.c-hero-bottom{gap:22px}.c-actions{width:100%}.c-actions .c-btn{flex:1}.c-overview{grid-template-columns:1fr;gap:20px;padding:37px 0}.c-section{padding:62px 0}.c-category{grid-template-columns:39px 1fr;gap:12px;padding:18px 0}.c-category:hover{padding-left:6px}.c-category p{grid-column:2}.c-document{grid-template-columns:1fr}.c-document-actions{width:100%}.c-document-actions .c-btn{flex:1}.c-contacts{grid-template-columns:1fr}.c-contact{padding:22px 0}.c-contact+.c-contact{padding-left:0;border-left:0;border-top:1px solid var(--c-line)}.c-bottomline{flex-direction:column}}
     @media(max-width:360px){.c-hero h1{font-size:40px}.c-category h3{font-size:19px}.c-actions{flex-direction:column}.c-actions .c-btn{width:100%}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.c-category,.c-btn{transition:none}}
+
+    /* Motion system: purposeful, lightweight and respectful of reduced motion */
+    .competition{overflow:clip}
+    .c-progress{position:fixed;z-index:9999;top:0;left:0;width:100%;height:3px;background:transparent;pointer-events:none}
+    .c-progress span{display:block;width:100%;height:100%;background:var(--c-maroon);transform:scaleX(0);transform-origin:left center}
+    .c-hero{position:relative}
+    .c-hero .c-eyebrow,.c-hero .c-hero-meta,.c-hero h1,.c-hero .c-lead,.c-hero .c-actions{opacity:0;transform:translateY(24px);animation:c-enter .8s cubic-bezier(.2,.75,.25,1) forwards}
+    .c-hero .c-eyebrow{animation-delay:.08s}.c-hero .c-hero-meta{animation-delay:.18s}.c-hero h1{animation-delay:.28s}.c-hero .c-lead{animation-delay:.48s}.c-hero .c-actions{animation-delay:.58s}
+    @keyframes c-enter{to{opacity:1;transform:translateY(0)}}
+    .c-reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.2,.75,.25,1),transform .75s cubic-bezier(.2,.75,.25,1)}
+    .c-reveal.is-visible{opacity:1;transform:translateY(0)}
+    .c-category{position:relative;overflow:hidden}
+    .c-category:after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:var(--c-maroon);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.75,.25,1)}
+    .c-category:hover:after,.c-category:focus-within:after{transform:scaleX(1)}
+    .c-category-num{display:inline-block;transition:transform .3s,color .3s}
+    .c-category:hover .c-category-num{transform:translateX(5px);color:var(--c-navy)}
+    .c-btn{position:relative;overflow:hidden;transition:background .22s,border-color .22s,color .22s,transform .22s}
+    .c-btn:hover{transform:translateY(-2px)}
+    .c-btn:active{transform:translateY(0)}
+    .c-rule{transition:padding-left .25s ease}
+    .c-rule:hover{padding-left:8px}
+    .c-rule-num{transition:color .25s}
+    .c-rule:hover .c-rule-num{color:var(--c-blue)}
+    .c-contact{transition:background .25s,padding .25s}
+    .c-phone{transition:color .2s,border-color .2s}
+    .c-phone:hover{color:var(--c-maroon);border-color:var(--c-maroon)}
+    .c-section-head .c-index{overflow:hidden}
+    @media(prefers-reduced-motion:reduce){
+      .c-hero .c-eyebrow,.c-hero .c-hero-meta,.c-hero h1,.c-hero .c-lead,.c-hero .c-actions{opacity:1;transform:none;animation:none}
+      .c-reveal{opacity:1;transform:none;transition:none}
+      .c-category,.c-category:after,.c-category-num,.c-btn,.c-rule,.c-rule-num,.c-contact,.c-phone{transition:none}
+    }
+
   </style>
 </head>
 <body>
   <header class="site-header"><div data-include="navbar"></div></header>
+  <div class="c-progress" aria-hidden="true"><span></span></div>
   <main class="competition">
     <section class="c-hero">
       <div class="c-wrap">
@@ -162,5 +195,39 @@
   <div data-include="footer"></div>
   <script src="assets/js/navigation.js"></script>
   <script src="assets/js/main.js"></script>
+
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const progress = document.querySelector('.c-progress span');
+      if (progress && !reduceMotion) {
+        const updateProgress = () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          progress.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+        };
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+      }
+      const revealItems = document.querySelectorAll('.c-overview, .c-section-head, .c-category, .c-rules-aside, .c-rule, .c-document, .c-contact, .c-bottomline');
+      revealItems.forEach((item, index) => {
+        item.classList.add('c-reveal');
+        if (item.classList.contains('c-category')) item.style.transitionDelay = (index % 4) * 70 + 'ms';
+      });
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach(item => item.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        revealItems.forEach(item => observer.observe(item));
+      }
+    })();
+  </script>
+
 </body>
 </html>
