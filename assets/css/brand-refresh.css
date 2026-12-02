@@ -636,7 +636,7 @@ body.release-notice-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.rcmu-memorial-orbit{animation:none}.rcmu-memorial-photo img{transition:none}}
 
 /* Thissa Jayawardhane Memorial competition card */
-.thissa-join{position:relative;isolation:isolate;padding:34px 6%;overflow:hidden;background:linear-gradient(105deg,rgba(3,10,27,.94) 0%,rgba(5,18,43,.82) 52%,rgba(5,15,35,.72) 100%),url('../360_F_824959385_mtUKHj3rfUgTWHXmAYgzEb31JvSXkT1e%20(1).jpg') center/cover no-repeat}
+.home-feature-background{position:relative;isolation:isolate;background:linear-gradient(105deg,rgba(3,10,27,.88) 0%,rgba(5,18,43,.76) 52%,rgba(5,15,35,.72) 100%),url('../360_F_824959385_mtUKHj3rfUgTWHXmAYgzEb31JvSXkT1e%20(1).jpg') center center/cover no-repeat}.thissa-join{position:relative;isolation:isolate;padding:34px 6%;overflow:hidden;background:transparent}
 .thissa-join-inner{width:min(1080px,100%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(24px,4vw,38px);border:1px solid transparent;border-radius:26px;background:linear-gradient(125deg,rgba(16,43,80,.94),rgba(5,17,39,.96)) padding-box,linear-gradient(115deg,rgba(117,180,255,.65),rgba(168,50,80,.58)) border-box;box-shadow:0 22px 60px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.07)}
 .thissa-join-copy{min-width:0}
 .thissa-join-kicker{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid rgba(169,211,255,.2);border-radius:999px;background:rgba(68,123,194,.1);color:#b8d9ff;font-size:9px;font-weight:850;letter-spacing:.17em}
