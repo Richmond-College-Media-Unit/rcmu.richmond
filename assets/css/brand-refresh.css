@@ -719,3 +719,23 @@ body.release-notice-open{overflow:hidden}
 .home-publications-link:focus-visible{outline:2px solid #b9d9fa;outline-offset:4px}
 @media(max-width:600px){.home-publications{padding:38px 18px}.home-publications-inner{flex-direction:column;align-items:stretch;gap:20px;padding:23px;border-radius:21px;text-align:center}.home-publications-link{width:100%;box-sizing:border-box;min-height:46px}}
 @media(prefers-reduced-motion:reduce){.home-publications-link{transition:none}}
+
+
+/* Distinct heritage-inspired background for C.W.W. Kannangara Day */
+#kannangara-day-home .thissa-join-inner{
+  background:
+    radial-gradient(ellipse at 88% 18%,rgba(192,151,82,.18),transparent 34%),
+    radial-gradient(ellipse at 8% 100%,rgba(168,50,80,.2),transparent 42%),
+    linear-gradient(118deg,#102b50 0%,#081a35 58%,#101d35 100%) padding-box,
+    linear-gradient(110deg,rgba(220,190,130,.78),rgba(117,180,255,.42) 52%,rgba(168,50,80,.7)) border-box;
+  box-shadow:0 24px 64px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1);
+}
+#kannangara-day-home .thissa-join-kicker{
+  border-color:rgba(220,190,130,.34);
+  background:rgba(190,151,82,.11);
+  color:#ead7ad;
+}
+#kannangara-day-home .thissa-join-link{
+  border-color:rgba(220,190,130,.48);
+  background:linear-gradient(105deg,#9d304c 0%,#71334a 48%,#174c83 100%);
+}
