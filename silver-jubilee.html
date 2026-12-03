@@ -404,6 +404,64 @@
  .sj-story-panel{opacity:0;transform:translateX(18px);transition:opacity .8s ease .2s,transform .8s cubic-bezier(.2,.7,.2,1) .2s}
  .sj-story-section.is-visible .sj-story-panel{opacity:1;transform:translateX(0)}
 }
+
+/* Step 4 — Silver Jubilee highlights & achievements */
+.sj-highlights-section{padding-top:112px;padding-bottom:118px}
+.sj-highlights-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:35px}
+.sj-highlights-heading>div:first-child{max-width:760px}
+.sj-highlights-heading .sj-heading{margin-bottom:16px}
+.sj-highlights-heading .sj-lead{margin:0}
+.sj-highlights-index{flex:0 0 auto;padding:0 0 7px 25px;border-left:1px solid var(--sj-maroon)}
+.sj-highlights-index strong{display:block;color:#e7edf5;font:500 54px/.9 Georgia,serif}
+.sj-highlights-index strong span{color:#8296b1;font-size:20px}
+.sj-highlights-index small{display:block;margin-top:12px;color:#91a4bd;font-size:8px;font-weight:800;letter-spacing:.16em}
+.sj-highlights-section .sj-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:52px;background:transparent;border:0;border-top:1px solid rgba(201,216,234,.2);border-bottom:1px solid rgba(201,216,234,.2)}
+.sj-highlights-section .sj-stat{position:relative;padding:28px 26px 27px 0;background:transparent}
+.sj-highlights-section .sj-stat+.sj-stat{padding-left:28px;border-left:1px solid rgba(201,216,234,.16)}
+.sj-highlights-section .sj-stat b{font:500 clamp(34px,4.2vw,52px)/1 Georgia,serif;letter-spacing:-.045em}
+.sj-highlights-section .sj-stat span{margin-top:9px}
+.sj-highlights-section .sj-stat small{display:block;margin-top:8px;color:#72859f;font-size:10px;letter-spacing:.04em}
+.sj-achievements-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:65px}
+.sj-achievements-heading>span:last-child{color:#8fa2ba;font-size:8px;font-weight:800;letter-spacing:.17em}
+.sj-achievements-heading i{display:inline-block;width:22px;height:1px;margin:0 8px 3px;background:var(--sj-maroon)}
+.sj-highlights-section .sj-achievements{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.sj-highlights-section .sj-achievement{
+ position:relative;min-height:220px;padding:32px 34px 38px;overflow:hidden;
+ border:1px solid rgba(190,207,228,.15);border-radius:2px;
+ background:linear-gradient(135deg,rgba(159,201,244,.075),rgba(255,255,255,.018) 58%,rgba(126,36,62,.045));
+ transition:border-color .35s ease,transform .35s ease,background .35s ease;
+}
+.sj-highlights-section .sj-achievement:before{content:"";position:absolute;left:0;top:0;width:3px;height:0;background:var(--sj-maroon);transition:height .45s cubic-bezier(.2,.7,.2,1)}
+.sj-highlights-section .sj-achievement:hover{transform:translateY(-4px);border-color:rgba(159,201,244,.42);background:linear-gradient(135deg,rgba(159,201,244,.12),rgba(255,255,255,.025) 65%,rgba(126,36,62,.07))}
+.sj-highlights-section .sj-achievement:hover:before{height:100%}
+.sj-highlights-section .sj-achievement small{position:relative;z-index:1;font-size:8px;letter-spacing:.19em}
+.sj-highlights-section .sj-achievement h3{position:relative;z-index:1;max-width:480px;margin:22px 0 12px;font-size:clamp(23px,2.6vw,32px);line-height:1.15}
+.sj-highlights-section .sj-achievement h3 em{color:#9fc9f4;font-style:normal}
+.sj-highlights-section .sj-achievement p{position:relative;z-index:1;max-width:520px;font-size:13px;line-height:1.85}
+.sj-achievement-index{position:absolute;right:18px;bottom:-28px;color:rgba(220,232,247,.055);font:700 112px/.9 Georgia,serif;pointer-events:none}
+.sj-highlights-section .sj-achievement-feature{grid-column:span 2;min-height:245px;padding-right:38%}
+.sj-highlights-section .sj-achievement-feature:after{content:"EAGLE";position:absolute;right:25px;bottom:-22px;color:rgba(159,201,244,.075);font:500 clamp(65px,12vw,150px)/1 Georgia,serif;letter-spacing:-.08em;pointer-events:none}
+@media(max-width:760px){
+ .sj-highlights-section{padding-top:78px;padding-bottom:82px}
+ .sj-highlights-heading{display:block}
+ .sj-highlights-index{display:inline-block;margin-top:26px;padding-left:17px}
+ .sj-highlights-index strong{font-size:43px}
+ .sj-highlights-section .sj-stats{margin-top:35px}
+ .sj-highlights-section .sj-stat{padding:22px 10px 22px 0}
+ .sj-highlights-section .sj-stat+.sj-stat{padding-left:12px}
+ .sj-highlights-section .sj-stat b{font-size:clamp(25px,7vw,36px)}
+ .sj-highlights-section .sj-stat span{font-size:8px;letter-spacing:.1em}
+ .sj-highlights-section .sj-stat small{font-size:8px}
+ .sj-achievements-heading{align-items:flex-start;flex-direction:column;margin-top:48px}
+ .sj-highlights-section .sj-achievements{grid-template-columns:1fr;gap:12px}
+ .sj-highlights-section .sj-achievement,.sj-highlights-section .sj-achievement-feature{grid-column:auto;min-height:190px;padding:27px 24px 34px}
+ .sj-highlights-section .sj-achievement-feature{padding-right:24px}
+ .sj-highlights-section .sj-achievement-feature:after{font-size:76px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sj-highlights-section .sj-achievement,.sj-highlights-section .sj-achievement:before{transition:none!important}
+ .sj-highlights-section .sj-achievement:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -471,20 +529,21 @@
  </ol>
  </div>
 </section>
-<section class="sj-section sj-reveal" id="highlights">
- <div class="sj-wrap"><span class="sj-kicker">A QUARTER-CENTURY OF CONTRIBUTION</span><h2 class="sj-heading">More than a microphone.</h2>
- <p class="sj-lead">Through unwavering dedication, innovation and artistic excellence, RCMU has grown into one of Sri Lanka’s distinguished and competitive school media organisations.</p>
- <div class="sj-stats">
-  <div class="sj-stat"><b>25</b><span>Years of legacy</span></div>
-  <div class="sj-stat"><b>2002</b><span>Year established</span></div>
-  <div class="sj-stat"><b>2027</b><span>Silver Jubilee year</span></div>
- </div>
- <div class="sj-achievements">
-  <article class="sj-achievement"><small>01 / SIGNATURE EVENT</small><h3>EAGLE AWARDS 2026</h3><p>Successfully organised on a grand scale, presenting an extraordinary award ceremony and a landmark moment for school media recognition.</p></article>
-  <article class="sj-achievement"><small>02 / COMPETITIVE EXCELLENCE</small><h3>Championship Achievements</h3><p>Secured championship titles in leading media competitions held throughout 2026, reflecting the talent and commitment of RCMU members.</p></article>
-  <article class="sj-achievement"><small>03 / MEDIA & STORYTELLING</small><h3>Creative Production</h3><p>News presenting, announcing, reality announcing, sports commentary, documentary production and dubbing.</p></article>
-  <article class="sj-achievement"><small>04 / DIGITAL CREATIVITY</small><h3>Design & Digital Platforms</h3><p>Graphic designing, creative media and digital platform management continue to expand the Unit’s creative voice.</p></article>
- </div>
+<section class="sj-section sj-highlights-section sj-reveal" id="highlights">
+ <div class="sj-wrap">
+  <div class="sj-highlights-heading"><div><span class="sj-kicker">A QUARTER-CENTURY OF CONTRIBUTION</span><h2 class="sj-heading">More than a microphone.</h2><p class="sj-lead">Through unwavering dedication, innovation and artistic excellence, RCMU has grown into one of Sri Lanka’s distinguished and competitive school media organisations.</p></div><div class="sj-highlights-index"><strong>25<span> / 25</span></strong><small>YEARS OF EXPLORING THE TRUTH</small></div></div>
+  <div class="sj-stats" aria-label="Silver Jubilee facts">
+   <div class="sj-stat"><b>25</b><span>Years of legacy</span><small>2002 — 2027</small></div>
+   <div class="sj-stat"><b>16 JAN</b><span>Founded on</span><small>16 January 2002</small></div>
+   <div class="sj-stat"><b>2027</b><span>Silver Jubilee year</span><small>A quarter-century milestone</small></div>
+  </div>
+  <div class="sj-achievements-heading"><span class="sj-kicker">MILESTONES & RECOGNITION</span><span>SELECTED HIGHLIGHTS <i></i> 01—04</span></div>
+  <div class="sj-achievements">
+   <article class="sj-achievement sj-achievement-feature"><small>01 / SIGNATURE EVENT</small><h3>EAGLE AWARDS <em>2026</em></h3><p>Successfully organised on a grand scale, presenting an extraordinary award ceremony and a landmark moment for school media recognition.</p><span class="sj-achievement-index">01</span></article>
+   <article class="sj-achievement"><small>02 / COMPETITIVE EXCELLENCE</small><h3>Championship Achievements</h3><p>Secured championship titles in leading media competitions held throughout 2026, reflecting the talent and commitment of RCMU members.</p><span class="sj-achievement-index">02</span></article>
+   <article class="sj-achievement"><small>03 / MEDIA & STORYTELLING</small><h3>Creative Production</h3><p>News presenting, announcing, reality announcing, sports commentary, documentary production and dubbing.</p><span class="sj-achievement-index">03</span></article>
+   <article class="sj-achievement"><small>04 / DIGITAL CREATIVITY</small><h3>Design & Digital Platforms</h3><p>Graphic designing, creative media and digital platform management continue to expand the Unit’s creative voice.</p><span class="sj-achievement-index">04</span></article>
+  </div>
  </div>
 </section>
 <section class="sj-section sj-section-light sj-reveal" id="countdown">
