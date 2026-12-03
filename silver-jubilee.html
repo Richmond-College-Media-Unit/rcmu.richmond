@@ -68,6 +68,49 @@
 .sj-final-mark{display:inline-block;margin-top:32px;padding:13px 22px;border:1px solid rgba(221,231,243,.35);color:#e7edf5;font-size:10px;letter-spacing:.22em;font-weight:800}
 @media(max-width:760px){.sj-hero{min-height:610px;padding:90px 0 70px}.sj-hero:after{right:-10vw;top:27%;font-size:75vw}.sj-intro-grid{grid-template-columns:1fr;gap:35px}.sj-section{padding:75px 0}.sj-timeline{grid-template-columns:1fr;gap:22px;margin-left:8px}.sj-timeline:before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto}.sj-milestone{padding:0 0 0 36px}.sj-milestone:before{top:6px;left:0}.sj-stats{grid-template-columns:1fr}.sj-stat{padding:25px}.sj-achievements{grid-template-columns:1fr}.sj-countdown{gap:7px}.sj-time{padding:17px 5px}.sj-time span{font-size:8px;letter-spacing:.12em}.sj-wrap{width:min(100% - 34px,1160px)}}
 @media(prefers-reduced-motion:no-preference){.sj-hero-content{animation:sj-rise .8s ease both}@keyframes sj-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Silver Jubilee editorial refinement */
+.sj-hero{min-height:760px;padding:105px 0 90px;background:radial-gradient(ellipse at 78% 44%,rgba(159,201,244,.19),transparent 31%),linear-gradient(115deg,#030b19 0%,#071a36 60%,#10294b 100%)}
+.sj-hero:before{background:linear-gradient(90deg,rgba(3,11,25,.98),rgba(3,11,25,.62) 62%,rgba(3,11,25,.16))}
+.sj-hero:after{right:1vw;top:52%;font-size:clamp(300px,43vw,610px);-webkit-text-stroke:1px rgba(220,229,240,.12)}
+.sj-hero>.sj-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}
+.sj-hero-content{position:relative;z-index:2;max-width:690px}
+.sj-hero h1{font-size:clamp(76px,9vw,132px);margin-top:8px}
+.sj-hero h1 span{font-size:.28em;letter-spacing:.32em;margin-top:25px}
+.sj-hero-line{font-size:clamp(13px,1.45vw,17px);letter-spacing:.17em;line-height:1.7;margin-top:31px}
+.sj-hero-visual{position:relative;min-height:480px;display:flex;align-items:center;justify-content:center}
+.sj-photo-frame{position:relative;width:min(100%,450px);height:470px;padding:12px;border:1px solid rgba(225,234,245,.4);background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.025));transform:rotate(2deg);box-shadow:0 35px 90px rgba(0,0,0,.38)}
+.sj-photo-frame:before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.18);z-index:1;pointer-events:none}
+.sj-photo-frame img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78) contrast(1.06)}
+.sj-photo-label{position:absolute;left:27px;bottom:26px;z-index:2;color:#fff;font-size:9px;letter-spacing:.22em;font-weight:800;text-shadow:0 2px 12px #000}
+.sj-medallion{position:absolute;right:-4px;bottom:3px;width:154px;height:154px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 25%,#f7f9fc,#aeb9c8 48%,#65758b 100%);color:#10213b;border:7px double rgba(255,255,255,.7);box-shadow:0 18px 42px rgba(0,0,0,.4);transform:rotate(-8deg)}
+.sj-medallion span{font-size:9px;letter-spacing:.25em;font-weight:900}
+.sj-medallion strong{font:500 53px/.95 Georgia,serif;letter-spacing:-.08em}
+.sj-medallion small{font-size:8px;letter-spacing:.12em;margin-top:7px;font-weight:800}
+.sj-section{position:relative}
+.sj-section:not(.sj-section-light):after{content:"";position:absolute;right:-100px;top:80px;width:260px;height:260px;border:1px solid rgba(191,211,235,.07);border-radius:50%;pointer-events:none}
+.sj-intro-grid{gap:90px}
+.sj-quote{position:relative;padding:54px 40px;border:1px solid rgba(196,211,229,.14);border-left:2px solid var(--sj-maroon);background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018))}
+.sj-quote:after{content:"“";position:absolute;right:20px;top:-28px;font:160px/.9 Georgia,serif;color:rgba(211,224,240,.09)}
+.sj-quote strong{font-size:clamp(28px,3.2vw,42px)}
+.sj-timeline{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.sj-milestone{padding:42px 20px 22px 0;border-top:1px solid #c6d0dc}
+.sj-milestone:before{top:-8px}
+.sj-year{font-size:clamp(28px,3vw,39px)}
+.sj-stat{position:relative;overflow:hidden}
+.sj-stat:after{content:"";position:absolute;right:-20px;bottom:-55px;width:130px;height:130px;border:1px solid rgba(220,232,247,.1);border-radius:50%}
+.sj-stat b{font-size:clamp(40px,5vw,58px)}
+.sj-achievement{position:relative;min-height:190px;transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.sj-achievement:hover{transform:translateY(-4px);border-color:rgba(159,201,244,.48);background:linear-gradient(145deg,rgba(159,201,244,.1),rgba(255,255,255,.02))}
+.sj-final{position:relative;overflow:hidden}
+.sj-final:before,.sj-final:after{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(225,235,246,.1);border-radius:50%;top:50%;transform:translateY(-50%)}
+.sj-final:before{left:-220px}.sj-final:after{right:-220px}
+.sj-final .sj-wrap{position:relative;z-index:1}
+.sj-final-mark{background:rgba(255,255,255,.04)}
+@media(max-width:900px){.sj-hero>.sj-wrap{grid-template-columns:1fr;gap:35px}.sj-hero-visual{min-height:380px}.sj-photo-frame{height:370px;width:min(78%,440px)}.sj-medallion{right:5%;bottom:-4px}.sj-timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}.sj-timeline:before{display:none}}
+@media(max-width:600px){.sj-hero{min-height:auto;padding:80px 0 75px}.sj-hero>.sj-wrap{gap:18px}.sj-hero h1{font-size:clamp(68px,18vw,96px)}.sj-hero h1 span{font-size:.26em}.sj-hero-visual{min-height:300px;margin-top:5px}.sj-photo-frame{height:295px;width:82%;padding:8px}.sj-medallion{width:116px;height:116px;right:0;bottom:-5px;border-width:5px}.sj-medallion strong{font-size:39px}.sj-medallion span{font-size:7px}.sj-medallion small{font-size:7px}.sj-timeline{grid-template-columns:1fr;gap:24px}.sj-milestone{padding:0 0 0 27px;border-top:0;border-left:1px solid #c6d0dc}.sj-milestone:before{top:4px;left:-8px}.sj-intro-grid{gap:34px}.sj-quote{padding:35px 26px}.sj-date{flex-wrap:wrap;font-size:10px}.sj-scroll{margin-top:35px}}
+@media(hover:none){.sj-achievement:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -75,12 +118,14 @@
 <main class="sj-page">
 <section class="sj-hero">
  <div class="sj-wrap"><div class="sj-hero-content">
-  <div class="sj-eyebrow">Richmond College Media Unit · Est. 2002</div>
   <h1>Silver<span>Jubilee</span></h1>
   <div class="sj-hero-line">25 YEARS OF EXPLORING THE TRUTH</div>
   <p class="sj-hero-copy">A quarter-century of stories, creativity, dedication and excellence. Celebrating the journey of the official voice of Richmond College.</p>
   <div class="sj-date"><strong>16 January 2002</strong><i></i>16 January 2027</div>
   <a class="sj-scroll" href="#our-story">DISCOVER OUR JOURNEY</a>
+ </div><div class="sj-hero-visual" aria-label="Richmond College Media Unit memories">
+   <div class="sj-photo-frame"><img src="assets/images/slideshow/552498930_1199220922016496_1734260649468582434_n.jpg.jpeg" alt="A moment from the Richmond College Media Unit journey"><span class="sj-photo-label">A LEGACY IN EVERY FRAME</span></div>
+   <div class="sj-medallion"><span>RCMU</span><strong>XXV</strong><small>2002 — 2027</small></div>
  </div></div>
 </section>
 <section class="sj-section" id="our-story">
