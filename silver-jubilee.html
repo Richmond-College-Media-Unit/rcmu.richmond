@@ -26,8 +26,7 @@
 .sj-number-draw{fill:rgba(220,229,240,.018);stroke:#d9e0e9;stroke-width:1.45;stroke-opacity:.56;stroke-linejoin:round;stroke-dasharray:3600;stroke-dashoffset:3600;animation:sj-draw-number 3.1s cubic-bezier(.65,0,.25,1) .25s forwards,sj-number-glow 2.2s ease-in-out 3.25s 1}
 @keyframes sj-draw-number{to{stroke-dashoffset:0;fill:rgba(220,229,240,.045)}}
 @keyframes sj-number-glow{0%,100%{stroke-opacity:.56}50%{stroke-opacity:.9;filter:drop-shadow(0 0 12px rgba(190,215,242,.25))}}
-.sj-number-art .sj-number-accent{fill:none;stroke:rgba(159,201,244,.22);stroke-width:1;stroke-dasharray:5 14;animation:sj-drift 28s linear infinite}
-@keyframes sj-drift{to{stroke-dashoffset:-380}}
+}
 .sj-reveal{opacity:0;transform:translateY(26px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
 .sj-reveal.is-visible{opacity:1;transform:translateY(0)}
 .sj-achievement:nth-child(2){transition-delay:.08s}.sj-achievement:nth-child(3){transition-delay:.16s}.sj-achievement:nth-child(4){transition-delay:.24s}
@@ -132,8 +131,7 @@
  <svg class="sj-number-art" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <text class="sj-number-base" x="690" y="390">25</text>
   <text class="sj-number-draw" x="690" y="390">25</text>
-  <circle class="sj-number-accent" cx="690" cy="390" r="310"/>
- </svg>
+  </svg>
 </section>
 <section class="sj-section sj-reveal" id="our-story">
  <div class="sj-wrap sj-intro-grid">
