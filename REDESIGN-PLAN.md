@@ -104,3 +104,19 @@ Changes were committed to `redesign/site-wide-redesign` only. The hero was left 
 
 ### Verification note
 Changes were committed to `redesign/site-wide-redesign` only. This was a CSS-only page-template styling pass. Browser-based visual regression, form submission, and external-link testing have not yet been performed.
+
+
+## Step 6 — Re-check audit findings and corrections
+- Compared `redesign/site-wide-redesign` against `main`: branch is 14 commits ahead, 0 behind; changed files are limited to the redesign plan, two stylesheets, navigation script, and shared navbar/footer.
+- Re-inspected all nine principal pages and the shared components.
+- Confirmed the homepage hero and slideshow source are unchanged: `index.html` is not modified in the branch diff.
+- Confirmed the reviewed interior pages include shared navbar/footer mounts and load the shared `brand-refresh.css`.
+- Found a broken shared navigation/footer destination: `achievements.html` does not exist in the branch. Removed that dead link from both shared components.
+- Corrected invalid CSS math syntax in `--ds-content-width` so the shared container utility resolves to a valid `min(calc(...), 82rem)` value.
+- Verified the competition rules PDF path and team image paths are referenced by their pages; binary assets cannot be content-decoded by the text-file inspection endpoint, so their visual rendering remains unverified.
+- Checked the CSS additions against the actual page class names; the pages use the existing class structures rather than the speculative class names noted in earlier planning.
+
+### Remaining verification limits
+- No live browser session or visual screenshot testing was available in this audit, so responsive appearance, console errors, and actual click behavior remain unverified.
+- The members directory and Join RCMU submission require their live backend to test end-to-end.
+- No changes were made to `main`.
