@@ -600,6 +600,33 @@
 @media(hover:none){.sj-stat:hover,.sj-achievement:hover,.sj-archive-item:hover,.sj-milestone:hover,.sj-archive-video:hover{transform:none;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.sj-reveal{filter:none;will-change:auto}.sj-hero:after{transform:none!important;transition:none!important;will-change:auto}.sj-hero h1{animation:none}.sj-stat,.sj-achievement,.sj-archive-item,.sj-milestone,.sj-archive-video,.sj-kicker,.sj-scroll{transition:none!important}.sj-stat:hover,.sj-achievement:hover,.sj-archive-item:hover,.sj-milestone:hover,.sj-archive-video:hover{transform:none;box-shadow:none}}
 </style>
+<style>
+/* Step 9 — Future Chapter */
+.sj-future{position:relative;overflow:hidden;padding:112px 0 96px;background:radial-gradient(ellipse at 85% 15%,rgba(126,36,62,.2),transparent 35%),linear-gradient(125deg,#030b19,#091b35 60%,#10233c);color:#f5f7fb}
+.sj-future:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background:linear-gradient(90deg,transparent 49.9%,rgba(159,201,244,.13) 50%,transparent 50.1%)}
+.sj-future-head{position:relative;display:grid;grid-template-columns:1fr .65fr;gap:70px;align-items:end}
+.sj-future-head h2{font:500 clamp(48px,7vw,82px)/.98 Georgia,serif;letter-spacing:-.055em;margin:20px 0 0}
+.sj-future-head h2 em{font-weight:400;color:var(--sj-blue)}
+.sj-future-head>p{max-width:440px;margin:0 0 7px;color:#b6c4d6;font-size:15px;line-height:1.95}
+.sj-future-line{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:58px 0 0}
+.sj-future-line span{height:2px;background:linear-gradient(90deg,var(--sj-maroon),rgba(159,201,244,.65));transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.sj-future.is-visible .sj-future-line span{transform:scaleX(1)}
+.sj-future-line span:nth-child(2){transition-delay:.16s}.sj-future-line span:nth-child(3){transition-delay:.32s}
+.sj-future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.sj-future-card{position:relative;min-height:270px;padding:28px 26px 25px;border:1px solid rgba(190,207,228,.17);background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.012));overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s ease,background .4s ease}
+.sj-future-card:after{content:"";position:absolute;right:-45px;bottom:-75px;width:180px;height:180px;border:1px solid rgba(159,201,244,.12);border-radius:50%;transition:transform .7s ease}
+.sj-future-card:hover{transform:translateY(-6px);border-color:rgba(159,201,244,.45);background:linear-gradient(145deg,rgba(159,201,244,.1),rgba(255,255,255,.02))}
+.sj-future-card:hover:after{transform:scale(1.2)}
+.sj-future-no{color:#9fc9f4;font-size:9px;font-weight:800;letter-spacing:.19em}
+.sj-future-card h3{position:relative;z-index:1;margin:28px 0 12px;font:500 clamp(27px,3vw,37px)/1.05 Georgia,serif;letter-spacing:-.025em}
+.sj-future-card p{position:relative;z-index:1;max-width:290px;margin:0;color:#aebdd0;font-size:13px;line-height:1.85}
+.sj-future-word{position:absolute;right:25px;bottom:23px;color:rgba(215,226,240,.42);font-size:9px;font-weight:800;letter-spacing:.2em}
+.sj-future-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:48px;padding-top:22px;border-top:1px solid rgba(190,207,228,.2)}
+.sj-future-foot span{color:#91a6c0;font-size:9px;font-weight:800;letter-spacing:.18em}
+.sj-future-foot strong{font:italic 25px Georgia,serif;color:#e6edf6}
+@media(max-width:760px){.sj-future{padding:82px 0 72px}.sj-future-head{grid-template-columns:1fr;gap:24px}.sj-future-head>p{font-size:14px}.sj-future-line{margin-top:38px;gap:9px}.sj-future-grid{grid-template-columns:1fr;gap:12px}.sj-future-card{min-height:220px;padding:24px}.sj-future-card h3{margin-top:22px}.sj-future-foot{align-items:flex-start;flex-direction:column;gap:12px;margin-top:34px}.sj-future-foot strong{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.sj-future-line span{transform:none!important;transition:none!important}.sj-future-card,.sj-future-card:after{transition:none!important}.sj-future-card:hover{transform:none}}
+</style>
 </head>
 <body>
 <header class="site-header"><div data-include="navbar"></div></header>
@@ -771,6 +798,23 @@
  <button class="sj-archive-dialog-close" type="button" aria-label="Close image viewer">×</button>
  <img id="sj-archive-dialog-image" alt="Selected RCMU archive photograph">
 </dialog>
+
+
+<section class="sj-future sj-reveal" id="future-chapter" aria-labelledby="sj-future-title">
+ <div class="sj-wrap">
+  <div class="sj-future-head">
+   <div><span class="sj-kicker">BEYOND THE FIRST 25 YEARS</span><h2 id="sj-future-title">The future is<br><em>ours to create.</em></h2></div>
+   <p>Every generation brings a new perspective. The next chapter of RCMU belongs to the curious minds, creative voices and storytellers who will carry its spirit forward.</p>
+  </div>
+  <div class="sj-future-line" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="sj-future-grid">
+   <article class="sj-future-card"><span class="sj-future-no">01 / PERSPECTIVE</span><h3>See beyond<br>the frame.</h3><p>Keep asking questions, discovering perspectives and finding the stories worth sharing.</p><span class="sj-future-word">DISCOVER</span></article>
+   <article class="sj-future-card"><span class="sj-future-no">02 / CREATIVITY</span><h3>Give ideas<br>a voice.</h3><p>Make room for imagination, thoughtful expression and the next generation of creative work.</p><span class="sj-future-word">CREATE</span></article>
+   <article class="sj-future-card"><span class="sj-future-no">03 / PURPOSE</span><h3>Let truth<br>lead the way.</h3><p>Carry forward the responsibility to communicate with honesty, care and purpose.</p><span class="sj-future-word">INSPIRE</span></article>
+  </div>
+  <div class="sj-future-foot"><span>THE NEXT CHAPTER</span><strong>Begins with us.</strong><span>RCMU · 2027 AND BEYOND</span></div>
+ </div>
+</section>
 
 <section class="sj-section sj-section-light sj-reveal" id="countdown">
  <div class="sj-wrap"><span class="sj-kicker">THE COUNTDOWN TO OUR MILESTONE</span><h2 class="sj-heading">The next chapter begins.</h2>
