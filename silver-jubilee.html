@@ -492,6 +492,62 @@
 .sj-eagle-guests{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:42px}.sj-eagle-guests>div{display:flex;flex-direction:column;gap:9px}.sj-eagle-guests>div>span{color:#8d2948;font-size:8px;font-weight:800;letter-spacing:.18em}.sj-eagle-guests strong{color:#e8eef6;font:500 20px/1.25 Georgia,serif}.sj-eagle-guests small{max-width:470px;color:#8fa2b9;font-size:10px;line-height:1.7}
 @media(max-width:760px){.sj-eagle-section{padding:76px 0}.sj-eagle-topline{align-items:flex-start;flex-direction:column;gap:10px}.sj-eagle-hero{grid-template-columns:1fr;gap:32px;padding:48px 0 38px}.sj-eagle-title-block h2{font-size:clamp(66px,17vw,100px)}.sj-eagle-emblem{min-height:245px}.sj-eagle-context{grid-template-columns:1fr;gap:17px}.sj-eagle-results{grid-template-columns:1fr;margin-top:25px}.sj-eagle-result,.sj-eagle-result:first-child{min-height:unset;padding:20px 0;border-left:0;border-bottom:1px solid rgba(205,220,239,.13)}.sj-eagle-special{grid-template-columns:1fr;gap:16px;padding:23px 20px}.sj-eagle-guests{grid-template-columns:1fr;gap:25px;margin-top:32px}}
 @media(prefers-reduced-motion:reduce){.sj-eagle-link{transition:none}}
+
+/* Step 6 — verified championship achievements */
+.sj-championship-section{padding:clamp(78px,9vw,120px) 0;background:#f2f5f9;color:#12233b}
+.sj-championship-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:46px}
+.sj-championship-heading>div:first-child{max-width:740px}
+.sj-championship-heading .sj-heading{margin-bottom:14px;color:#10213a}
+.sj-championship-heading .sj-lead{margin:0;color:#617187}
+.sj-championship-mark{flex:0 0 auto;padding:0 0 6px 22px;border-left:2px solid #8d2948}
+.sj-championship-mark strong{display:block;color:#142b49;font:500 27px/1 Georgia,serif;letter-spacing:.04em}
+.sj-championship-mark span{display:block;margin-top:9px;color:#7c8da2;font-size:8px;font-weight:800;letter-spacing:.14em}
+.sj-championship-feature{overflow:hidden;background:#0a1b31;color:#eef3f9}
+.sj-championship-feature-top{display:flex;justify-content:space-between;gap:18px;padding:17px 25px;border-bottom:1px solid rgba(220,232,247,.15);color:#9eb5d0;font-size:8px;font-weight:800;letter-spacing:.17em}
+.sj-championship-feature-body{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:30px;align-items:center;padding:clamp(30px,5vw,58px)}
+.sj-championship-label{color:#9fc9f4;font-size:8px;font-weight:800;letter-spacing:.18em}
+.sj-championship-feature h3{margin:17px 0;color:#f0f4f9;font:500 clamp(48px,7vw,86px)/.9 Georgia,serif;letter-spacing:-.06em}
+.sj-championship-feature h3 em{color:#9fc9f4;font-style:normal}
+.sj-championship-feature p{max-width:540px;color:#b5c4d6;font-size:13px;line-height:1.85}
+.sj-championship-feature a,.sj-isac-source{display:inline-flex;align-items:center;gap:16px;margin-top:20px;padding-bottom:9px;border-bottom:1px solid #9fc9f4;color:#eef3f9;text-decoration:none;font-size:8px;font-weight:800;letter-spacing:.16em}
+.sj-championship-feature a span,.sj-isac-source span{color:#9fc9f4;font-size:14px}
+.sj-championship-trophy{display:flex;min-height:240px;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(190,210,235,.22);background:linear-gradient(145deg,rgba(159,201,244,.09),rgba(255,255,255,.01))}
+.sj-championship-trophy span,.sj-championship-trophy small{color:#9db1c9;font-size:8px;font-weight:800;letter-spacing:.2em}
+.sj-championship-trophy strong{margin:10px 0;color:#eaf1f9;font:500 100px/.9 Georgia,serif;letter-spacing:-.08em}
+.sj-championship-trophy i{width:38px;height:2px;margin-bottom:12px;background:#8d2948}
+.sj-isac-block{margin-top:48px;padding:clamp(26px,4vw,42px);border:1px solid #d6dee8;background:#fff}
+.sj-isac-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:27px;border-bottom:1px solid #e4e9ef}
+.sj-isac-heading h3{margin:12px 0 5px;color:#132744;font:500 clamp(38px,5vw,58px)/1 Georgia,serif;letter-spacing:-.05em}
+.sj-isac-heading p{margin:0;color:#718198;font-size:11px}
+.sj-isac-position{display:flex;align-items:center;gap:12px;padding-left:20px;border-left:1px solid #8d2948}
+.sj-isac-position strong{color:#132744;font:500 44px/.9 Georgia,serif}
+.sj-isac-position sup,.sj-isac-result b sup{font-size:.4em;vertical-align:super}
+.sj-isac-position span{color:#718198;font-size:8px;font-weight:800;line-height:1.5;letter-spacing:.13em}
+.sj-isac-results{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.sj-isac-result{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0;padding:18px 0;border-bottom:1px solid #e8edf2}
+.sj-isac-result .sj-place{color:#9aa8b8;font-size:8px;font-weight:800}
+.sj-isac-result strong{display:block;color:#1a2d47;font-size:12px;font-weight:700}
+.sj-isac-result small{display:block;margin-top:5px;color:#75859a;font-size:9px;line-height:1.5}
+.sj-isac-result>b{color:#687b94;font:500 18px/1 Georgia,serif}
+.sj-isac-result.sj-isac-winner>b{color:#8d2948}
+.sj-isac-source{color:#18304f;margin-top:26px;border-color:#8d2948}
+.sj-isac-source span{color:#8d2948}
+.sj-championship-note{margin:23px 0 0;color:#748399;font:italic 15px/1.6 Georgia,serif;text-align:center}
+@media(max-width:700px){
+ .sj-championship-section{padding:76px 0}
+ .sj-championship-heading{display:block;margin-bottom:32px}
+ .sj-championship-mark{display:inline-block;margin-top:25px}
+ .sj-championship-feature-top{flex-direction:column;gap:8px;padding:15px 18px}
+ .sj-championship-feature-body{grid-template-columns:1fr;padding:28px 22px}
+ .sj-championship-trophy{min-height:190px}
+ .sj-isac-block{margin-top:25px;padding:23px 18px}
+ .sj-isac-heading{align-items:flex-start}
+ .sj-isac-position{gap:8px;padding-left:12px}
+ .sj-isac-position strong{font-size:35px}
+ .sj-isac-results{grid-template-columns:1fr}
+ .sj-isac-result{padding:15px 0}
+}
+@media(prefers-reduced-motion:reduce){.sj-championship-feature a{transition:none}}
 </style>
 </head>
 <body>
@@ -610,6 +666,34 @@
    <div><span>CHIEF GUEST</span><strong>Mr. Chandana Sooriyabandara</strong><small>Founder and Chairman, Young Memory Institute · Media Advisor to the President of Sri Lanka</small></div>
    <div><span>GUEST OF HONOUR</span><strong>Mr. Tharindu Dananjaya Weerasinghe</strong><small>Senior Lecturer, University of Kelaniya · Founding President, RCMU</small></div>
   </div>
+ </div>
+</section>
+<section class="sj-championship-section sj-reveal" id="championship-achievements">
+ <div class="sj-wrap">
+  <div class="sj-championship-heading">
+   <div><span class="sj-kicker">RECOGNITION THROUGH COMPETITION</span><h2 class="sj-heading">Earned through excellence.</h2><p class="sj-lead">Celebrating the achievements of Richmond College and the Richmond College Media Unit on the all-island stage.</p></div>
+   <div class="sj-championship-mark"><strong>VICTORY</strong><span>EFFORT · TALENT · TEAMWORK</span></div>
+  </div>
+  <article class="sj-championship-feature">
+   <div class="sj-championship-feature-top"><span>01 / ALL-ISLAND MEDIA COMPETITION</span><span>NINNADA ’26</span></div>
+   <div class="sj-championship-feature-body">
+    <div><span class="sj-championship-label">OVERALL CHAMPIONS</span><h3>Richmond<br><em>College.</em></h3><p>Richmond College emerged as the Overall Champion of Ninnada ’26, organised by the Media Circle of D. S. Senanayake College.</p><a href="https://dailynews.lk/2026/12/03/local/1054549/d-s-senanayake-colleges-ninnada-competition-held/" target="_blank" rel="noopener noreferrer">READ THE NEWS REPORT <span aria-hidden="true">↗</span></a></div>
+    <div class="sj-championship-trophy" aria-hidden="true"><span>ALL-ISLAND</span><strong>01</strong><i></i><small>CHAMPIONS</small></div>
+   </div>
+  </article>
+  <article class="sj-isac-block">
+   <div class="sj-isac-heading"><div><span class="sj-championship-label">02 / INTER-SCHOOL ANNOUNCING COMPETITION</span><h3>ISAC ’25</h3><p>Broadcasting Unit · Ananda College, Colombo</p></div><div class="sj-isac-position"><strong>2<sup>ND</sup></strong><span>RUNNERS-UP<br>OVERALL</span></div></div>
+   <div class="sj-isac-results">
+    <div class="sj-isac-result sj-isac-winner"><span class="sj-place">01</span><div><strong>Sanuka Gunawardhana</strong><small>Sinhala Sports Commentary · Open</small></div><b>1<sup>ST</sup></b></div>
+    <div class="sj-isac-result sj-isac-winner"><span class="sj-place">02</span><div><strong>Chandu Lasara</strong><small>English Dubbing · Open</small></div><b>1<sup>ST</sup></b></div>
+    <div class="sj-isac-result"><span class="sj-place">03</span><div><strong>Kaweesha Madugalla</strong><small>Sinhala Sports Commentary · Open</small></div><b>3<sup>RD</sup></b></div>
+    <div class="sj-isac-result"><span class="sj-place">04</span><div><strong>Kaweesha Shehan</strong><small>Sinhala Announcing · Senior</small></div><b>3<sup>RD</sup></b></div>
+    <div class="sj-isac-result"><span class="sj-place">05</span><div><strong>Hirun Jayasinghe</strong><small>English Announcing · Intermediate</small></div><b>4<sup>TH</sup></b></div>
+    <div class="sj-isac-result"><span class="sj-place">06</span><div><strong>Sethum Siriwardhane</strong><small>English Sports Commentary · Open</small></div><b>4<sup>TH</sup></b></div>
+   </div>
+   <a class="sj-isac-source" href="https://www.richmondcollege.lk/news" target="_blank" rel="noopener noreferrer">VIEW RICHMOND COLLEGE OFFICIAL NEWS <span aria-hidden="true">↗</span></a>
+  </article>
+  <p class="sj-championship-note">Every result represents the dedication, preparation and creative talent of young Richmondites.</p>
  </div>
 </section>
 <section class="sj-section sj-section-light sj-reveal" id="countdown">
