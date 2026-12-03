@@ -120,6 +120,94 @@
 @media(hover:none){.sj-achievement:hover{transform:none}}
 
 
+
+/* Step 1 — cinematic hero composition */
+.sj-hero{
+ min-height:min(860px,100svh);
+ padding:clamp(92px,12vh,138px) 0 112px;
+ overflow:hidden;
+}
+.sj-hero:after{
+ content:"";
+ position:absolute;
+ z-index:1;
+ inset:auto 0 0;
+ height:150px;
+ background:linear-gradient(0deg,var(--sj-deep),transparent);
+ pointer-events:none;
+}
+.sj-hero-content{max-width:700px}
+.sj-eyebrow{
+ opacity:0;
+ animation:sj-hero-label .8s ease .25s forwards;
+}
+.sj-hero h1{
+ position:relative;
+ clip-path:inset(0 0 100% 0);
+ animation:sj-hero-title 1.15s cubic-bezier(.16,1,.3,1) .48s forwards;
+}
+.sj-hero h1 span{
+ opacity:0;
+ transform:translateY(22px);
+ animation:sj-hero-subtitle .9s cubic-bezier(.16,1,.3,1) 1.05s forwards;
+}
+.sj-hero-line{
+ position:relative;
+ width:fit-content;
+ max-width:100%;
+ opacity:0;
+ transform:translateY(15px);
+ animation:sj-hero-copy .8s ease 1.45s forwards;
+}
+.sj-hero-line:before{
+ content:"";
+ display:inline-block;
+ width:25px;
+ height:1px;
+ margin:0 12px 5px 0;
+ background:var(--sj-maroon);
+}
+.sj-hero-copy{
+ opacity:0;
+ transform:translateY(14px);
+ animation:sj-hero-copy .85s ease 1.68s forwards;
+}
+.sj-date{
+ opacity:0;
+ transform:translateY(12px);
+ animation:sj-hero-copy .8s ease 1.9s forwards;
+}
+.sj-scroll{
+ position:relative;
+ z-index:3;
+ opacity:0;
+ animation:sj-hero-label .8s ease 2.25s forwards;
+}
+.sj-number-art{
+ opacity:.88;
+}
+.sj-number-base{
+ stroke:rgba(248,251,255,.82);
+}
+.sj-number-shine{
+ mix-blend-mode:screen;
+}
+@keyframes sj-hero-label{to{opacity:1}}
+@keyframes sj-hero-title{to{clip-path:inset(0 0 0 0)}}
+@keyframes sj-hero-subtitle{to{opacity:1;transform:translateY(0)}}
+@keyframes sj-hero-copy{to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ .sj-hero{min-height:740px;min-height:92svh;padding:90px 0 88px}
+ .sj-hero-content{max-width:100%}
+ .sj-hero-line{letter-spacing:.12em}
+ .sj-number-art{opacity:.55}
+ .sj-scroll{margin-top:34px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sj-eyebrow,.sj-hero h1,.sj-hero h1 span,.sj-hero-line,.sj-hero-copy,.sj-date,.sj-scroll{
+  animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important
+ }
+}
 </style>
 </head>
 <body>
@@ -132,6 +220,7 @@
   <div class="sj-hero-line">25 YEARS OF EXPLORING THE TRUTH</div>
   <p class="sj-hero-copy">A quarter-century of stories, creativity, dedication and excellence. </p>
   <div class="sj-date"><strong>16 January 2002</strong><i></i>16 January 2027</div>
+  <a class="sj-scroll" href="#our-story" aria-label="Scroll to explore the Silver Jubilee story">SCROLL TO EXPLORE</a>
  </div></div>
  <svg class="sj-number-art" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>
