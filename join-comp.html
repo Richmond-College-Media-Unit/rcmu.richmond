@@ -71,11 +71,12 @@
       .competition-grid,.competition-contacts{grid-template-columns:1fr}
       .competition-card{min-height:0}
       .competition-document{grid-template-columns:1fr}
-      .competition-actions{width:100%}
-      .competition-button{flex:1}
+      .competition-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:10px}
+      .competition-button{width:100%;min-width:0;padding:0 12px;flex:initial;text-align:center;white-space:nowrap}
       .competition-end{padding:0 6% 54px}
       .competition-end-inner{flex-direction:column;gap:8px}
     }
+    @media(max-width:420px){.competition-document{padding:22px 18px;gap:20px}.competition-actions{grid-template-columns:1fr;gap:9px}.competition-button{min-height:46px;font-size:10px}}
     @media(prefers-reduced-motion:reduce){.competition-card,.competition-button{transition:none}}
   </style>
 </head>
