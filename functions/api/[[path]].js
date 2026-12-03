@@ -66,10 +66,36 @@ async function saveNews(env, id, data) {
   await env.DB.prepare(`INSERT INTO news (id,headline,publish_date,link,description,published,image_key,legacy_image_url,data_json,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET headline=excluded.headline,publish_date=excluded.publish_date,link=excluded.link,description=excluded.description,published=excluded.published,image_key=excluded.image_key,legacy_image_url=excluded.legacy_image_url,data_json=excluded.data_json,updated_at=excluded.updated_at`).bind(id, String(data.headline || merged.headline || "").trim(), data.date || merged.date || null, data.link || "", data.description || "", data.published ? 1 : 0, imageKey, imageUrl, JSON.stringify(merged), existing?.created_at || stamp, stamp).run();
 }
 async function handle(request, env) {
-  if (!env.DB || !env.MEDIA) return fail("Cloudflare D1 or R2 binding is missing. Configure DB and MEDIA.", 503);
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method.toUpperCase();
+
+  // Verify reCAPTCHA v3 before the browser attempts Firebase sign-in.
+  if (path === "/api/recaptcha/verify" && method === "POST") {
+    if (!sameOrigin(request)) return fail("Invalid request origin.", 403);
+    if (!env.RECAPTCHA_SECRET_KEY) return fail("reCAPTCHA server secret is not configured.", 503);
+    const body = await readJson(request);
+    const token = String(body?.token || "");
+    const action = String(body?.action || "");
+    if (!token || token.length > 8192 || action !== "admin_login") return fail("Invalid security verification request.", 400);
+    const form = new URLSearchParams({ secret: env.RECAPTCHA_SECRET_KEY, response: token });
+    const remoteIp = request.headers.get("CF-Connecting-IP");
+    if (remoteIp) form.set("remoteip", remoteIp);
+    const googleResponse = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: form
+    });
+    if (!googleResponse.ok) return fail("Google security verification is temporarily unavailable.", 502);
+    const result = await googleResponse.json();
+    const hostname = new URL(request.url).hostname;
+    if (!result.success || result.action !== "admin_login" || result.hostname !== hostname || Number(result.score) < 0.5) {
+      return json({ success: false, error: "Security verification failed. Please try again." }, 403);
+    }
+    return json({ success: true });
+  }
+
+  if (!env.DB || !env.MEDIA) return fail("Cloudflare D1 or R2 binding is missing. Configure DB and MEDIA.", 503);
   if (!["GET", "HEAD", "OPTIONS"].includes(method) && !sameOrigin(request)) return fail("Invalid request origin.", 403);
 
   if (path === "/api/health" && method === "GET") {
