@@ -91,3 +91,16 @@ The shared components and navigation script were updated on `redesign/site-wide-
 
 ### Verification note
 Changes were committed to `redesign/site-wide-redesign` only. The hero was left untouched at source level. Browser-based visual regression testing has not yet been performed.
+
+
+## Step 5 — Interior pages editorial redesign
+- Applied a shared editorial styling pass to About Us, Contact Us, Competition, E-Magazine, Members, Executive Committee, Join RCMU, and Eagle Awards page templates using their existing class structures.
+- Refined heading hierarchy, section dividers, page widths, typography, cards, buttons, form controls, and mobile layouts.
+- Preserved page markup and existing content, links, form fields, submission scripts, registration status, rules PDF link, publication links, team data, and event media.
+- Contact Us retains its existing “Send Enquiry feature is available soon” notice; no nonfunctional enquiry form was added.
+- Competition registration state and existing rules/download controls were not changed.
+- Kept the established navy, light-blue, and maroon palette.
+- No homepage files or hero assets/scripts were changed in this step.
+
+### Verification note
+Changes were committed to `redesign/site-wide-redesign` only. This was a CSS-only page-template styling pass. Browser-based visual regression, form submission, and external-link testing have not yet been performed.
