@@ -46,3 +46,19 @@ Use a premium editorial / student-media publication identity:
 
 ## Audit status
 Step 1 complete. No existing page layout, content, or live `main` branch files were changed in this step.
+
+
+## Step 2 — Shared design system foundation
+- Added `assets/css/design-system.css`.
+- Established semantic colour, typography, spacing, layout, radius, border, and elevation tokens.
+- Kept the existing navy, light-blue, and maroon brand palette unchanged.
+- Added reusable editorial primitives for containers, display titles, panels, rules, and primary/secondary buttons.
+- Loaded the foundation from `assets/css/brand-refresh.css`, so pages already using the shared stylesheet receive the tokens.
+- Added readable text measure, balanced headings, consistent focus-visible treatment, responsive button sizing, and reduced-motion support.
+- Explicitly excluded the homepage `.hero` from the new styling foundation; the hero and slideshow remain unchanged.
+
+### Step 2 scope
+This is the shared foundation, not the full page redesign. Existing page layouts and features are retained. Subsequent steps will apply the system to shared navigation/footer, homepage sections, and individual interior pages.
+
+### Verification note
+The foundation and shared stylesheet were committed to `redesign/site-wide-redesign` only. No changes were made to `main`. Visual browser testing has not yet been performed.
