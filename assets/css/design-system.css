@@ -1,0 +1,149 @@
+/* RCMU DESIGN SYSTEM — Step 2 foundation
+   Brand palette preserved: navy / light blue / maroon.
+   This file establishes reusable tokens and editorial defaults only.
+   Page-by-page visual redesign follows in later steps. */
+
+:root{
+  color-scheme:dark;
+  /* Brand colours */
+  --rcmu-navy:#07152f;
+  --rcmu-navy-deep:#030b1c;
+  --rcmu-navy-panel:#0c2142;
+  --rcmu-light-blue:#a9d3ff;
+  --rcmu-ice:#e6f2ff;
+  --rcmu-maroon:#84243f;
+  --rcmu-maroon-bright:#a83250;
+
+  /* Semantic surfaces and text */
+  --ds-page:var(--rcmu-navy-deep);
+  --ds-surface:var(--rcmu-navy-panel);
+  --ds-surface-raised:#10294d;
+  --ds-text:#f7faff;
+  --ds-text-muted:#b1c4df;
+  --ds-border:rgba(169,211,255,.2);
+  --ds-border-strong:rgba(169,211,255,.38);
+
+  /* Editorial type scale */
+  --ds-font-ui:Inter, "DM Sans", Arial, sans-serif;
+  --ds-font-display:Manrope, Inter, Arial, sans-serif;
+  --ds-text-xs:.75rem;
+  --ds-text-sm:.875rem;
+  --ds-text-base:1rem;
+  --ds-text-lg:1.125rem;
+  --ds-title-sm:clamp(1.5rem,2vw,2rem);
+  --ds-title-md:clamp(2rem,3.4vw,3rem);
+  --ds-title-lg:clamp(2.6rem,5.5vw,5rem);
+  --ds-reading-width:68ch;
+
+  /* Layout rhythm */
+  --ds-space-1:.25rem;
+  --ds-space-2:.5rem;
+  --ds-space-3:.75rem;
+  --ds-space-4:1rem;
+  --ds-space-6:1.5rem;
+  --ds-space-8:2rem;
+  --ds-space-12:3rem;
+  --ds-space-16:4rem;
+  --ds-page-gutter:clamp(1.125rem,5vw,5rem);
+  --ds-content-width: min(100% - (var(--ds-page-gutter) * 2),  min(100% - (var(--ds-page-gutter) * 2), 82rem));
+
+  /* Restrained shape and elevation */
+  --ds-radius-sm:4px;
+  --ds-radius-md:8px;
+  --ds-radius-lg:12px;
+  --ds-shadow:0 16px 42px rgba(0,0,0,.22);
+}
+
+/* Consistent readable defaults; the homepage hero is intentionally excluded. */
+body{
+  font-family:var(--ds-font-ui);
+  color:var(--ds-text);
+  text-rendering:optimizeLegibility;
+}
+main p{
+  max-width:var(--ds-reading-width);
+  line-height:1.7;
+}
+:where(h1,h2,h3,h4){
+  text-wrap:balance;
+}
+:where(button,input,select,textarea){
+  font:inherit;
+}
+:where(a,button,input,select,textarea):focus-visible{
+  outline:2px solid var(--rcmu-light-blue);
+  outline-offset:3px;
+}
+:where(img,video,iframe){
+  height:auto;
+}
+::selection{
+  background:var(--rcmu-maroon);
+  color:#fff;
+}
+
+/* Shared reusable design primitives for subsequent page redesign steps. */
+.ds-container{
+  width:var(--ds-content-width);
+  margin-inline:auto;
+}
+.ds-eyebrow{
+  color:var(--rcmu-light-blue);
+  font-size:var(--ds-text-xs);
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.ds-display-title{
+  font-family:var(--ds-font-display);
+  font-size:var(--ds-title-lg);
+  line-height:1.04;
+  letter-spacing:-.045em;
+}
+.ds-panel{
+  border:1px solid var(--ds-border);
+  border-radius:var(--ds-radius-lg);
+  background:var(--ds-surface);
+  box-shadow:var(--ds-shadow);
+}
+.ds-rule{
+  border:0;
+  border-top:1px solid var(--ds-border);
+}
+.ds-button{
+  display:inline-flex;
+  min-height:46px;
+  align-items:center;
+  justify-content:center;
+  gap:.65rem;
+  padding:.8rem 1.2rem;
+  border:1px solid transparent;
+  border-radius:var(--ds-radius-sm);
+  font-size:var(--ds-text-sm);
+  font-weight:750;
+  text-decoration:none;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease;
+}
+.ds-button-primary{
+  background:var(--rcmu-maroon);
+  color:#fff;
+}
+.ds-button-primary:hover{
+  background:var(--rcmu-maroon-bright);
+}
+.ds-button-secondary{
+  border-color:var(--ds-border-strong);
+  background:transparent;
+  color:var(--ds-text);
+}
+.ds-button-secondary:hover{
+  border-color:var(--rcmu-light-blue);
+  background:rgba(169,211,255,.08);
+}
+@media(max-width:700px){
+  .ds-display-title{font-size:clamp(2.2rem,10vw,3.5rem)}
+  .ds-button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
