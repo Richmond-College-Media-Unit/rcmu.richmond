@@ -12,8 +12,9 @@ try{
  rootNode.innerHTML='<section class="sj-load-error"><div><span class="sj-kicker">SILVER JUBILEE 2027</span><h1>We are preparing the experience.</h1><p>Please refresh the page in a moment. If this continues, check your internet connection.</p><button onclick="location.reload()">RELOAD PAGE</button></div></section>';
  throw error;
 }
-const optionalModules=await Promise.allSettled([
- import("three"),import("gsap"),import("gsap/ScrollTrigger")
+const optionalModules=await Promise.race([
+ Promise.allSettled([import("three"),import("gsap"),import("gsap/ScrollTrigger")]),
+ new Promise(resolve=>setTimeout(()=>resolve([]),3500))
 ]);
 if(optionalModules[0].status==="fulfilled") THREE=optionalModules[0].value;
 if(optionalModules[1].status==="fulfilled") gsap=optionalModules[1].value.gsap||optionalModules[1].value.default?.gsap||optionalModules[1].value.default;
