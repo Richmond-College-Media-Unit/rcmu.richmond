@@ -780,3 +780,14 @@ body.release-notice-open{overflow:hidden}
 @media(max-width:850px){.footer-main{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.footer-identity{grid-column:1/-1;max-width:520px}}
 @media(max-width:560px){.rcmu-footer{padding:42px 20px calc(22px + env(safe-area-inset-bottom,0px))}.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px;padding-bottom:34px}.footer-identity{grid-column:1/-1}.footer-description{max-width:360px;margin:17px 0 14px}.footer-column{gap:12px}.footer-column h2{font-size:9px;margin-bottom:5px}.footer-column a{font-size:12px}.footer-wordmark{font-size:clamp(70px,22vw,116px);padding-bottom:15px}.footer-bottom{align-items:flex-start;flex-direction:column;gap:7px;padding-top:15px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.footer-column a{transition:none}}
+
+
+/* Discreet Admin Area link beneath the RCMU footer wordmark */
+.footer-admin-row{display:flex;justify-content:flex-end;padding:14px 0 0}
+.footer-admin-link{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:0 13px;border:1px solid rgba(169,211,255,.25);border-radius:999px;color:#a9d3ff;text-decoration:none;font-size:9px;font-weight:850;letter-spacing:.16em;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.footer-admin-link:hover{background:rgba(169,211,255,.09);border-color:#a9d3ff;color:#fff}
+.footer-admin-link:focus-visible{outline:2px solid #a9d3ff;outline-offset:3px}
+.footer-admin-indicator{width:6px;height:6px;border-radius:50%;background:#84243f;box-shadow:0 0 0 3px rgba(132,36,63,.18)}
+.footer-admin-arrow{font-size:13px;line-height:1}
+@media(max-width:560px){.footer-admin-row{justify-content:flex-start;padding-top:13px}.footer-admin-link{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.footer-admin-link{transition:none}}
