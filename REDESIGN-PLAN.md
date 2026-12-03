@@ -62,3 +62,18 @@ This is the shared foundation, not the full page redesign. Existing page layouts
 
 ### Verification note
 The foundation and shared stylesheet were committed to `redesign/site-wide-redesign` only. No changes were made to `main`. Visual browser testing has not yet been performed.
+
+
+## Step 3 — Shared navigation and footer redesign
+- Reworked `components/navbar.html` into a restrained editorial header using the existing RCMU logo and anniversary mark.
+- Preserved existing navigation destinations and made Join RCMU the primary maroon action.
+- Added active-page visual styling and `aria-current="page"`.
+- Improved the mobile navigation button with `aria-controls`, synchronized `aria-expanded`, accessible labels, Escape-to-close, outside-click dismissal, and close-on-navigation.
+- Rebuilt `components/footer.html` into a structured editorial footer with Explore and Media link groups.
+- Preserved the 2027 copyright line and existing developer credit destination.
+- Added shared responsive navbar/footer styling to `assets/css/design-system.css`.
+- Kept the established navy, light-blue, and maroon palette.
+- No page-specific content or homepage hero/slideshow was edited.
+
+### Verification note
+The shared components and navigation script were updated on `redesign/site-wide-redesign` only. Code inspection confirms the reviewed About and Contact pages include the shared navbar/footer mounts. Browser-based visual testing has not yet been performed.
