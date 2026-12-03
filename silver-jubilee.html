@@ -73,7 +73,7 @@
 .sj-hero{min-height:760px;padding:105px 0 90px;background:radial-gradient(ellipse at 78% 44%,rgba(159,201,244,.19),transparent 31%),linear-gradient(115deg,#030b19 0%,#071a36 60%,#10294b 100%)}
 .sj-hero:before{background:linear-gradient(90deg,rgba(3,11,25,.98),rgba(3,11,25,.62) 62%,rgba(3,11,25,.16))}
 .sj-hero:after{right:1vw;top:52%;font-size:clamp(300px,43vw,610px);-webkit-text-stroke:1px rgba(220,229,240,.12)}
-.sj-hero>.sj-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}
+.sj-hero>.sj-wrap{display:block}
 .sj-hero-content{position:relative;z-index:2;max-width:690px}
 .sj-hero h1{font-size:clamp(76px,9vw,132px);margin-top:8px}
 .sj-hero h1 span{font-size:.28em;letter-spacing:.32em;margin-top:25px}
@@ -99,7 +99,7 @@
 .sj-final:before{left:-220px}.sj-final:after{right:-220px}
 .sj-final .sj-wrap{position:relative;z-index:1}
 .sj-final-mark{background:rgba(255,255,255,.04)}
-@media(max-width:900px){.sj-hero>.sj-wrap{grid-template-columns:1fr;gap:35px}.sj-hero-visual{min-height:380px}.sj-timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}.sj-timeline:before{display:none}}
+@media(max-width:900px){.sj-hero>.sj-wrap{display:block}.sj-hero-visual{min-height:380px}.sj-timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}.sj-timeline:before{display:none}}
 @media(max-width:600px){.sj-hero{min-height:auto;padding:80px 0 75px}.sj-hero>.sj-wrap{gap:18px}.sj-hero h1{font-size:clamp(68px,18vw,96px)}.sj-hero h1 span{font-size:.26em}.sj-hero-visual{min-height:300px;margin-top:5px}.sj-timeline{grid-template-columns:1fr;gap:24px}.sj-milestone{padding:0 0 0 27px;border-top:0;border-left:1px solid #c6d0dc}.sj-milestone:before{top:4px;left:-8px}.sj-intro-grid{gap:34px}.sj-quote{padding:35px 26px}.sj-date{flex-wrap:wrap;font-size:10px}.sj-scroll{margin-top:35px}}
 @media(hover:none){.sj-achievement:hover{transform:none}}
 
@@ -133,11 +133,7 @@
   <p class="sj-hero-copy">A quarter-century of stories, creativity, dedication and excellence. Celebrating the journey of the official voice of Richmond College.</p>
   <div class="sj-date"><strong>16 January 2002</strong><i></i>16 January 2027</div>
   <a class="sj-scroll" href="#our-story">DISCOVER OUR JOURNEY</a>
- </div><div class="sj-hero-visual" aria-label="Silver Jubilee 25 year emblem">
-   <div class="sj-orbit sj-orbit-one"></div><div class="sj-orbit sj-orbit-two"></div>
-   <div class="sj-emblem"><span class="sj-emblem-top">RICHMOND COLLEGE</span><strong>25</strong><span class="sj-emblem-jubilee">SILVER JUBILEE</span><i></i><small>2002 — 2027</small></div>
-   <div class="sj-emblem-caption">A QUARTER-CENTURY OF<br>TRUTH · CREATIVITY · EXCELLENCE</div>
- </div></div>
+ </div></div></div>
 </section>
 <section class="sj-section" id="our-story">
  <div class="sj-wrap sj-intro-grid">
