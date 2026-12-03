@@ -111,6 +111,24 @@
 @media(max-width:600px){.sj-hero{min-height:auto;padding:80px 0 75px}.sj-hero>.sj-wrap{gap:18px}.sj-hero h1{font-size:clamp(68px,18vw,96px)}.sj-hero h1 span{font-size:.26em}.sj-hero-visual{min-height:300px;margin-top:5px}.sj-photo-frame{height:295px;width:82%;padding:8px}.sj-medallion{width:116px;height:116px;right:0;bottom:-5px;border-width:5px}.sj-medallion strong{font-size:39px}.sj-medallion span{font-size:7px}.sj-medallion small{font-size:7px}.sj-timeline{grid-template-columns:1fr;gap:24px}.sj-milestone{padding:0 0 0 27px;border-top:0;border-left:1px solid #c6d0dc}.sj-milestone:before{top:4px;left:-8px}.sj-intro-grid{gap:34px}.sj-quote{padding:35px 26px}.sj-date{flex-wrap:wrap;font-size:10px}.sj-scroll{margin-top:35px}}
 @media(hover:none){.sj-achievement:hover{transform:none}}
 
+
+/* Image-free Silver Jubilee hero: a typographic anniversary seal */
+.sj-hero-visual{position:relative;min-height:510px;display:flex;align-items:center;justify-content:center}
+.sj-orbit{position:absolute;border:1px solid rgba(213,225,240,.23);border-radius:50%;aspect-ratio:1}
+.sj-orbit-one{width:min(92%,470px);transform:rotate(-18deg);border-style:solid}
+.sj-orbit-two{width:min(76%,390px);border-color:rgba(159,201,244,.35);border-style:dashed;transform:rotate(28deg)}
+.sj-emblem{position:relative;width:min(66vw,330px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 25%,#f3f6fa 0,#cbd4df 28%,#8999ad 64%,#53647c 100%);color:#10213b;border:1px solid rgba(255,255,255,.85);outline:1px solid rgba(215,226,240,.55);outline-offset:10px;box-shadow:0 28px 90px rgba(0,0,0,.4),inset 0 0 0 8px rgba(255,255,255,.19);z-index:1}
+.sj-emblem:before,.sj-emblem:after{content:"";position:absolute;inset:17px;border:1px solid rgba(16,33,59,.28);border-radius:50%}
+.sj-emblem:after{inset:25px;border-color:rgba(255,255,255,.4)}
+.sj-emblem-top{font-size:9px;letter-spacing:.3em;font-weight:900}
+.sj-emblem strong{font:500 clamp(112px,17vw,170px)/.82 Georgia,serif;letter-spacing:-.12em;margin:14px 17px 8px 0}
+.sj-emblem-jubilee{font-size:10px;letter-spacing:.28em;font-weight:900}
+.sj-emblem i{width:40px;height:1px;background:#7e243e;margin:15px 0 10px}
+.sj-emblem small{font-size:10px;letter-spacing:.2em;font-weight:800}
+.sj-emblem-caption{position:absolute;bottom:5px;right:0;color:#aebed2;text-align:right;font-size:9px;line-height:1.9;letter-spacing:.2em;font-weight:800}
+@media(max-width:900px){.sj-hero-visual{min-height:390px}.sj-emblem{width:min(58vw,290px)}}
+@media(max-width:600px){.sj-hero-visual{min-height:320px;margin-top:10px}.sj-emblem{width:min(68vw,250px)}.sj-emblem-caption{right:0;bottom:-3px;font-size:7px}.sj-emblem strong{font-size:clamp(100px,27vw,140px)}}
+
 </style>
 </head>
 <body>
@@ -123,9 +141,10 @@
   <p class="sj-hero-copy">A quarter-century of stories, creativity, dedication and excellence. Celebrating the journey of the official voice of Richmond College.</p>
   <div class="sj-date"><strong>16 January 2002</strong><i></i>16 January 2027</div>
   <a class="sj-scroll" href="#our-story">DISCOVER OUR JOURNEY</a>
- </div><div class="sj-hero-visual" aria-label="Richmond College Media Unit memories">
-   <div class="sj-photo-frame"><img src="assets/images/slideshow/552498930_1199220922016496_1734260649468582434_n.jpg.jpeg" alt="A moment from the Richmond College Media Unit journey"><span class="sj-photo-label">A LEGACY IN EVERY FRAME</span></div>
-   <div class="sj-medallion"><span>RCMU</span><strong>XXV</strong><small>2002 — 2027</small></div>
+ </div><div class="sj-hero-visual" aria-label="Silver Jubilee 25 year emblem">
+   <div class="sj-orbit sj-orbit-one"></div><div class="sj-orbit sj-orbit-two"></div>
+   <div class="sj-emblem"><span class="sj-emblem-top">RICHMOND COLLEGE</span><strong>25</strong><span class="sj-emblem-jubilee">SILVER JUBILEE</span><i></i><small>2002 — 2027</small></div>
+   <div class="sj-emblem-caption">A QUARTER-CENTURY OF<br>TRUTH · CREATIVITY · EXCELLENCE</div>
  </div></div>
 </section>
 <section class="sj-section" id="our-story">
