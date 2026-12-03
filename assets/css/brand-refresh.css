@@ -921,3 +921,232 @@ body.release-notice-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .nav-links a,.nav-toggle span,.footer-links-group a{transition:none}
 }
+
+
+/* STEP 4 — Homepage editorial redesign.
+   Scope is strictly below the existing .hero. Do not edit hero markup, slides,
+   imagery, copy, dimensions, or slideshow behavior. */
+body:has(> header.site-header) main > .rcmu-work{
+  padding:clamp(76px,8vw,112px) var(--ds-page-gutter);
+  background:#030b1c;
+}
+.rcmu-work:before{display:none}
+.rcmu-work-inner{width:min(82rem,100%)}
+.rcmu-work-heading{
+  align-items:end;
+  margin-bottom:34px;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--ds-border-strong);
+}
+.rcmu-work-kicker,.thissa-join-kicker,.home-publications-kicker,.home-about-kicker{
+  color:var(--rcmu-light-blue);
+  letter-spacing:.2em;
+}
+.rcmu-work-heading h2{
+  font-family:var(--ds-font-display);
+  font-size:clamp(2.5rem,5vw,4.4rem);
+  font-weight:800;
+  letter-spacing:-.055em;
+}
+.rcmu-work-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.rcmu-work-card{
+  border:0;
+  border-radius:var(--ds-radius-sm);
+  background:transparent;
+  box-shadow:none;
+  transition:transform .25s ease;
+}
+.rcmu-work-card:hover{
+  transform:translateY(-3px);
+  border-color:transparent;
+  box-shadow:none;
+}
+.rcmu-work-photo{
+  aspect-ratio:5/4;
+  border-radius:var(--ds-radius-sm);
+  background:var(--rcmu-navy-panel);
+}
+.rcmu-work-photo:after{display:none}
+.rcmu-work-photo img{transition:transform .45s ease}
+.rcmu-work-body{padding:18px 0 4px}
+.rcmu-work-meta{font-size:9px;letter-spacing:.13em}
+.rcmu-work-meta span{
+  padding:5px 8px;
+  border-radius:2px;
+  background:var(--rcmu-maroon);
+  color:#fff;
+}
+.rcmu-work-body h3{
+  font-family:var(--ds-font-display);
+  font-size:clamp(1.15rem,1.7vw,1.5rem);
+  line-height:1.25;
+}
+.rcmu-work-body p{
+  max-width:42ch;
+  color:var(--ds-text-muted);
+  font-size:14px;
+  line-height:1.75;
+}
+.rcmu-work .rcmu-work-read{
+  min-height:40px;
+  margin-top:14px;
+  padding-inline:15px;
+  border-radius:3px;
+  border-color:var(--ds-border-strong);
+  background:var(--rcmu-maroon);
+  box-shadow:none;
+  font-size:9px;
+}
+.rcmu-work .rcmu-work-read:hover{
+  transform:translateY(-2px);
+  background:var(--rcmu-maroon-bright);
+  box-shadow:none;
+}
+
+/* Feature stories: alternate editorial bands instead of repeated floating cards. */
+.home-feature-background{
+  padding-block:clamp(38px,5vw,68px);
+  background:#07152f;
+}
+.thissa-join{padding:18px var(--ds-page-gutter)}
+.thissa-join-inner{
+  width:min(82rem,100%);
+  min-height:210px;
+  gap:clamp(24px,5vw,64px);
+  padding:clamp(28px,5vw,54px);
+  border:0;
+  border-left:4px solid var(--rcmu-maroon);
+  border-radius:0;
+  background:#0c2142;
+  box-shadow:none;
+}
+.thissa-join-copy{max-width:760px}
+.thissa-join-kicker{
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  font-size:10px;
+}
+.thissa-join-copy h2{
+  margin-top:15px;
+  font-family:var(--ds-font-display);
+  font-size:clamp(1.8rem,3.7vw,3.1rem);
+  line-height:1.12;
+  letter-spacing:-.045em;
+}
+.thissa-join-copy p{
+  max-width:58ch;
+  font-size:15px;
+  line-height:1.75;
+}
+.thissa-join-link{
+  min-width:164px;
+  min-height:48px;
+  border:0;
+  border-radius:3px;
+  background:var(--rcmu-maroon);
+  box-shadow:none;
+}
+.thissa-join-link:hover{background:var(--rcmu-maroon-bright);transform:translateY(-2px);box-shadow:none}
+#kannangara-day-home .thissa-join-inner{
+  background:#10294d;
+  border-left-color:#b9a16b;
+  box-shadow:none;
+}
+#kannangara-day-home .thissa-join-kicker{color:#e5d2a8}
+#kannangara-day-home .thissa-join-link{background:var(--rcmu-maroon);border:0}
+
+/* Publications and About become quiet editorial closing chapters. */
+.home-publications{
+  padding:clamp(64px,8vw,104px) var(--ds-page-gutter);
+  background:#030b1c;
+}
+.home-publications-inner{
+  width:min(82rem,100%);
+  min-height:190px;
+  padding:clamp(28px,5vw,54px);
+  border:1px solid var(--ds-border);
+  border-radius:var(--ds-radius-sm);
+  background:#0c2142;
+  box-shadow:none;
+}
+.home-publications-copy h2,.home-about-copy h2{
+  font-family:var(--ds-font-display);
+  font-size:clamp(2rem,4vw,3.4rem);
+  letter-spacing:-.05em;
+}
+.home-publications-link{
+  border:0;
+  border-radius:3px;
+  background:var(--rcmu-maroon);
+  box-shadow:none;
+}
+.home-publications-link:hover{background:var(--rcmu-maroon-bright);box-shadow:none}
+.home-about{
+  padding:clamp(64px,8vw,104px) var(--ds-page-gutter);
+  background:#07152f;
+}
+.home-about-inner{
+  width:min(82rem,100%);
+  grid-template-columns:minmax(150px,.55fr) minmax(0,1.45fr);
+  gap:clamp(28px,6vw,88px);
+  padding:0;
+}
+.home-about-mark{
+  width:min(100%,220px);
+  padding:20px;
+  border:1px solid var(--ds-border);
+  border-radius:var(--ds-radius-sm);
+  background:#0c2142;
+}
+.home-about-mark:after{display:none}
+.home-about-copy{max-width:720px}
+.home-about-copy p{max-width:58ch;font-size:15px;line-height:1.8}
+.home-about-link{
+  display:inline-flex;
+  min-height:46px;
+  align-items:center;
+  justify-content:center;
+  margin-top:14px;
+  padding:0 20px;
+  border-radius:3px;
+  background:var(--rcmu-maroon);
+  color:#fff;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.1em;
+  text-decoration:none;
+}
+.home-about-link:hover{background:var(--rcmu-maroon-bright);color:#fff}
+@media(max-width:900px){
+  .rcmu-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rcmu-work-card:last-child{grid-column:auto;display:flex}
+  .rcmu-work-card:last-child .rcmu-work-photo{height:auto;min-height:0;aspect-ratio:5/4}
+}
+@media(max-width:640px){
+  body:has(> header.site-header) main > .rcmu-work{padding:58px 18px}
+  .rcmu-work-heading{align-items:flex-start;margin-bottom:24px}
+  .rcmu-work-heading h2{font-size:2.55rem}
+  .rcmu-work-heading>a{margin-top:18px}
+  .rcmu-work-grid{grid-template-columns:1fr;gap:30px}
+  .rcmu-work-card:last-child{display:flex;grid-column:auto}
+  .rcmu-work-card:last-child .rcmu-work-photo{aspect-ratio:5/4}
+  .thissa-join{padding:13px 18px}
+  .thissa-join-inner{min-height:0;align-items:flex-start;gap:20px;padding:26px 22px;text-align:left}
+  .thissa-join-link{width:auto;min-width:150px}
+  .home-publications{padding:52px 18px}
+  .home-publications-inner{align-items:flex-start;text-align:left}
+  .home-publications-link{width:auto}
+  .home-about{padding:58px 18px}
+  .home-about-inner{grid-template-columns:1fr;gap:24px}
+  .home-about-mark{width:112px;margin:0}
+}
+@media(max-width:420px){
+  .thissa-join-inner{padding:23px 18px}
+  .thissa-join-link,.home-publications-link{width:100%}
+  .home-publications-inner{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+  .rcmu-work-card,.rcmu-work-photo img,.rcmu-work .rcmu-work-read,.thissa-join-link{transition:none}
+}
