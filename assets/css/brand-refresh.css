@@ -739,3 +739,18 @@ body.release-notice-open{overflow:hidden}
   border-color:rgba(220,190,130,.48);
   background:linear-gradient(105deg,#9d304c 0%,#71334a 48%,#174c83 100%);
 }
+
+
+/* Site-wide cleanup: remove decorative circular/orbit background artwork.
+   Keep the RCMU navy, light-blue and maroon surfaces, real photos and content intact. */
+.section::before,
+.page-hero::after,
+.contact-card::after,
+.hero::after,
+.home-about::before,
+.home-about-inner::before,
+.rcmu-memorial-photo::before,
+.rcmu-memorial-orbit{
+  content:none!important;
+  display:none!important;
+}
