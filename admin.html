@@ -340,6 +340,7 @@
   </div>
   <div data-include="footer"></div>
   <script src="assets/js/navigation.js"></script>
+  <script src="https://www.google.com/recaptcha/api.js?render=6LcQdz4uAAAAAJl71VEWTch0oRtXenjm6qIMvvM8" async defer></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -402,6 +403,19 @@
       button.disabled = true;
       button.textContent = "Signing in…";
       try {
+        if (!window.grecaptcha) throw new Error("Security verification is still loading. Please wait a moment and try again.");
+        await new Promise(resolve => window.grecaptcha.ready(resolve));
+        const captchaToken = await window.grecaptcha.execute("6LcQdz4uAAAAAJl71VEWTch0oRtXenjm6qIMvvM8", { action: "admin_login" });
+        const verification = await fetch("/api/recaptcha/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ token: captchaToken, action: "admin_login" })
+        });
+        const verificationResult = await verification.json().catch(() => ({}));
+        if (!verification.ok || !verificationResult.success) {
+          throw new Error(verificationResult.error || "Security verification failed. Please try again.");
+        }
         await signInWithEmailAndPassword(auth, $("login-email").value.trim(), $("login-password").value);
       } catch (error) {
         message(notice, friendlyError(error));
