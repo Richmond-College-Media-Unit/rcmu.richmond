@@ -45,7 +45,7 @@
   --ds-space-12:3rem;
   --ds-space-16:4rem;
   --ds-page-gutter:clamp(1.125rem,5vw,5rem);
-  --ds-content-width: min(100% - (var(--ds-page-gutter) * 2),  min(100% - (var(--ds-page-gutter) * 2), 82rem));
+  --ds-content-width: min(calc(100% - (var(--ds-page-gutter) * 2)), 82rem);
 
   /* Restrained shape and elevation */
   --ds-radius-sm:4px;
