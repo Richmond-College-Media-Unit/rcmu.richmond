@@ -1,10 +1,25 @@
-import React, {useEffect,useRef,useState} from "react";
-import {createRoot} from "react-dom/client";
-import htm from "htm";
-import * as THREE from "three";
-import {gsap} from "gsap";
-import {ScrollTrigger} from "gsap/ScrollTrigger";
-const html=htm.bind(React.createElement); gsap.registerPlugin(ScrollTrigger);
+const rootNode=document.getElementById("silver-jubilee-root");
+let React,createRoot,htm,THREE=null,gsap=null,ScrollTrigger=null;
+try{
+ const [reactModule,domModule,htmModule]=await Promise.all([
+  import("react"),import("react-dom/client"),import("htm")
+ ]);
+ React=reactModule.default||reactModule;
+ createRoot=domModule.createRoot;
+ htm=htmModule.default||htmModule;
+}catch(error){
+ console.error("Silver Jubilee React could not start:",error);
+ rootNode.innerHTML='<section class="sj-load-error"><div><span class="sj-kicker">SILVER JUBILEE 2027</span><h1>We are preparing the experience.</h1><p>Please refresh the page in a moment. If this continues, check your internet connection.</p><button onclick="location.reload()">RELOAD PAGE</button></div></section>';
+ throw error;
+}
+const optionalModules=await Promise.allSettled([
+ import("three"),import("gsap"),import("gsap/ScrollTrigger")
+]);
+if(optionalModules[0].status==="fulfilled") THREE=optionalModules[0].value;
+if(optionalModules[1].status==="fulfilled") gsap=optionalModules[1].value.gsap||optionalModules[1].value.default?.gsap||optionalModules[1].value.default;
+if(optionalModules[2].status==="fulfilled") ScrollTrigger=optionalModules[2].value.ScrollTrigger||optionalModules[2].value.default;
+if(gsap&&ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+const html=htm.bind(React.createElement);
 const years=[
 ["2002","A voice is established","The Richmond College Media Unit was established on 16 January 2002 under the guidance of Mr. Raja Weerasinghe."],
 ["2010s","A growing media identity","New generations carried the Unit forward through announcing, reporting, creative production and school events."],
@@ -19,7 +34,7 @@ const awards=[
 ];
 const photos=["552498930_1199220922016496_1734260649468582434_n.jpg.jpeg","553293691_1199225168682738_7548439034921271581_n.jpg.jpeg","554967856_1199217435350178_3916245436582905890_n.jpg.jpeg","775798899_1038402225647926_1113406660301424784_n.jpg.jpeg","776985215_1958137745142667_3664294787270264766_n.jpg.jpeg"];
 function useThree(ref){
- useEffect(()=>{const canvas=ref.current;if(!canvas||matchMedia("(prefers-reduced-motion: reduce)").matches)return;let renderer,frame,resize;let geometry,material,wire;
+ useEffect(()=>{const canvas=ref.current;if(!THREE||!canvas||matchMedia("(prefers-reduced-motion: reduce)").matches)return;let renderer,frame,resize;let geometry,material,wire;
  try{renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:"low-power"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.4));const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(48,1,.1,100);camera.position.z=13;
  const count=620,positions=new Float32Array(count*3);for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,r=3+Math.random()*9;positions[i*3]=Math.cos(a)*r*1.3;positions[i*3+1]=(Math.random()-.5)*9;positions[i*3+2]=(Math.random()-.5)*7;}
  geometry=new THREE.BufferGeometry();geometry.setAttribute("position",new THREE.BufferAttribute(positions,3));material=new THREE.PointsMaterial({color:0xb9d8f4,size:.025,transparent:true,opacity:.7});scene.add(new THREE.Points(geometry,material));
@@ -40,5 +55,5 @@ function Archive(){const [active,setActive]=useState(null);return html`<section 
 function Future(){const cards=[["01 / PERSPECTIVE","See beyond","the frame.","Keep asking questions, discovering perspectives and finding stories worth sharing."],["02 / CREATIVITY","Give ideas","a voice.","Make room for imagination, thoughtful expression and new creative work."],["03 / PURPOSE","Let truth","lead the way.","Communicate with honesty, care and purpose."]];return html`<section className="sj-future"><div className="sj-wrap"><div className="sj-future-head"><div><span className="sj-kicker">BEYOND THE FIRST 25 YEARS</span><h2>The future is<br/><em>ours to create.</em></h2></div><p>Every generation brings a new perspective. The next chapter of RCMU belongs to the curious minds, creative voices and storytellers who will carry its spirit forward.</p></div><div className="sj-future-grid">${cards.map(c=>html`<article className="sj-future-card" key=${c[0]}><small>${c[0]}</small><h3>${c[1]}<br/>${c[2]}</h3><p>${c[3]}</p></article>`)}</div></div></section>`;}
 function Countdown(){const [values,setValues]=useState([0,0,0,0]);useEffect(()=>{const target=new Date("2027-01-16T00:00:00+05:30").getTime();const tick=()=>{const d=Math.max(0,target-Date.now());setValues([Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60]);};tick();const id=setInterval(tick,1000);return()=>clearInterval(id);},[]);return html`<section className="sj-countdown-section"><div className="sj-wrap"><span className="sj-kicker">THE COUNTDOWN TO OUR MILESTONE</span><h2 className="sj-heading">The next chapter begins.</h2><p className="sj-lead">The Silver Jubilee milestone falls on 16 January 2027. A quarter-century of exploring the truth.</p><div className="sj-countdown" role="timer" aria-label="Countdown to 16 January 2027">${values.map((n,i)=>html`<div className="sj-time" key=${i}><b>${String(n).padStart(2,"0")}</b><span>${["Days","Hours","Minutes","Seconds"][i]}</span></div>`)}</div></div></section>`;}
 function Final(){return html`<section className="sj-final"><div className="sj-wrap"><span className="sj-kicker">16 JANUARY 2002 — 16 JANUARY 2027</span><h2>25 years of truth.<br/>And the journey continues.</h2><p>Honouring our heritage, celebrating our achievements and looking ahead to the stories still waiting to be told.</p><span className="sj-final-mark">RICHMOND COLLEGE MEDIA UNIT · SILVER JUBILEE 2027</span></div></section>`;}
-function App(){useEffect(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const ctx=gsap.context(()=>{gsap.from(".sj-hero-content > *",{y:22,opacity:0,duration:.9,stagger:.12,ease:"power3.out"});gsap.utils.toArray("#silver-jubilee-root section:not(.sj-hero) .sj-wrap").forEach(el=>gsap.from(el.children,{y:30,opacity:0,duration:.8,stagger:.09,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 84%",once:true}}));},document.getElementById("silver-jubilee-root"));return()=>ctx.revert();},[]);return html`<main><${Hero}/><${Intro}/><${Timeline}/><${Highlights}/><${Eagle}/><${Championships}/><${Archive}/><${Future}/><${Countdown}/><${Final}/></main>`;}
+function App(){useEffect(()=>{if(!gsap||!ScrollTrigger||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const ctx=gsap.context(()=>{gsap.from(".sj-hero-content > *",{y:22,opacity:0,duration:.9,stagger:.12,ease:"power3.out"});gsap.utils.toArray("#silver-jubilee-root section:not(.sj-hero) .sj-wrap").forEach(el=>gsap.from(el.children,{y:30,opacity:0,duration:.8,stagger:.09,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 84%",once:true}}));},document.getElementById("silver-jubilee-root"));return()=>ctx.revert();},[]);return html`<main><${Hero}/><${Intro}/><${Timeline}/><${Highlights}/><${Eagle}/><${Championships}/><${Archive}/><${Future}/><${Countdown}/><${Final}/></main>`;}
 createRoot(document.getElementById("silver-jubilee-root")).render(html`<${App}/>`);
