@@ -1150,3 +1150,179 @@ body:has(> header.site-header) main > .rcmu-work{
 @media(prefers-reduced-motion:reduce){
   .rcmu-work-card,.rcmu-work-photo img,.rcmu-work .rcmu-work-read,.thissa-join-link{transition:none}
 }
+
+
+/* STEP 5 — interior page editorial system.
+   Styling-only pass: retain each page's existing content, forms, media, links and scripts. */
+:where(.about-main,.contact-page,.competition-page,.magazine-page,.members-page,.committee-page,.join-rcmu-page,.eagle-page){
+  --page-gutter:var(--ds-page-gutter);
+}
+:where(.about-main,.contact-page,.competition-page,.magazine-page,.members-page,.committee-page,.join-rcmu-page) :where(h1,h2,h3){
+  font-family:var(--ds-font-display);
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+:where(.about-main,.contact-page,.competition-page,.magazine-page,.members-page,.committee-page,.join-rcmu-page){
+  background:#030b1c;
+}
+:where(.about-heading,.contact-heading,.magazine-heading,.members-heading,.committee-heading){
+  max-width:82rem;
+  margin-inline:auto;
+  padding-bottom:24px;
+  border-bottom:1px solid var(--ds-border-strong);
+}
+:where(.section-eyebrow,.contact-eyebrow,.magazine-eyebrow,.members-eyebrow,.committee-eyebrow,.join-rcmu-kicker){
+  color:var(--rcmu-light-blue);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.2em;
+}
+:where(.about-heading h1,.contact-heading h1,.magazine-heading h1,.members-heading h1,.committee-heading h1){
+  font-size:clamp(2.6rem,6vw,5rem);
+  line-height:1.04;
+}
+.about-intro{
+  max-width:82rem;
+  margin-inline:auto;
+  gap:clamp(28px,6vw,80px);
+}
+.about-logo-wrap{border-radius:4px;background:#0c2142;border:1px solid var(--ds-border)}
+.about-copy{max-width:68ch;color:var(--ds-text-muted);line-height:1.8}
+.about-divider{border-color:var(--ds-border)}
+
+/* Contact: enquiry notice remains informational; no fake working form is introduced. */
+.contact-wrap,.magazine-wrap,.members-wrap,.committee-wrap,.join-rcmu-wrap{
+  width:min(82rem,calc(100% - (var(--ds-page-gutter)*2)));
+}
+.contact-layout{gap:20px}
+.contact-card,.join-rcmu-card{
+  border:1px solid var(--ds-border);
+  border-radius:var(--ds-radius-sm);
+  background:#0c2142;
+  box-shadow:none;
+}
+.contact-card-label{color:var(--rcmu-light-blue);letter-spacing:.17em}
+.contact-soon{border-left:3px solid var(--rcmu-maroon);border-radius:0;background:#10294d}
+.contact-icon{border-radius:3px;background:var(--rcmu-maroon)}
+.contact-info-card a{color:var(--rcmu-light-blue)}
+
+/* Competition: preserve current registration state, rules PDF, dates and contact details. */
+.competition-hero{
+  border-bottom:1px solid var(--ds-border);
+}
+.competition-hero-inner{max-width:82rem}
+.competition-title{
+  font-family:var(--ds-font-display);
+  font-size:clamp(3rem,8vw,7rem);
+  letter-spacing:-.06em;
+}
+.competition-section{padding-block:clamp(52px,7vw,88px)}
+.competition-wrap{width:min(82rem,calc(100% - (var(--ds-page-gutter)*2)))}
+.competition-section-head{border-bottom:1px solid var(--ds-border);padding-bottom:20px}
+.competition-grid{gap:18px}
+.competition-card,.competition-document,.competition-contact{
+  border:1px solid var(--ds-border);
+  border-radius:var(--ds-radius-sm);
+  background:#0c2142;
+  box-shadow:none;
+}
+.competition-number{color:var(--rcmu-light-blue)}
+.competition-status{border-radius:3px;background:rgba(132,36,63,.2);color:#fff}
+.competition-button{border-radius:3px;background:var(--rcmu-maroon);box-shadow:none}
+.competition-button:hover{background:var(--rcmu-maroon-bright);box-shadow:none;transform:translateY(-1px)}
+.competition-button.secondary{border:1px solid var(--ds-border-strong);background:transparent;color:var(--ds-text)}
+.competition-button.secondary:hover{border-color:var(--rcmu-light-blue);background:rgba(169,211,255,.08)}
+
+/* E-magazine: publication-cover led issue cards. */
+.magazine-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.magazine-card{
+  overflow:hidden;
+  border:1px solid var(--ds-border);
+  border-radius:var(--ds-radius-sm);
+  background:#0c2142;
+  box-shadow:none;
+}
+.magazine-cover{background:#10294d}
+.magazine-card-body{padding:22px}
+.magazine-edition{color:var(--rcmu-light-blue);letter-spacing:.16em}
+.magazine-view{
+  min-height:44px;
+  border-radius:3px;
+  background:var(--rcmu-maroon);
+  box-shadow:none;
+}
+.magazine-view:hover{background:var(--rcmu-maroon-bright);box-shadow:none}
+
+/* Members and executive committee: portrait-first, restrained profile presentation. */
+.members-toolbar{gap:14px}
+.members-search{
+  min-height:46px;
+  border:1px solid var(--ds-border-strong);
+  border-radius:3px;
+  background:#0c2142;
+  color:var(--ds-text);
+}
+.members-grid{gap:18px}
+.member-card{
+  overflow:hidden;
+  border:1px solid var(--ds-border);
+  border-radius:var(--ds-radius-sm);
+  background:#0c2142;
+  box-shadow:none;
+}
+.member-photo{background:#10294d}
+.member-info{padding:16px}
+.member-role{color:var(--rcmu-light-blue)}
+.president-row{margin-bottom:30px}
+.officers-row,.organizers-grid{gap:18px}
+
+/* Join application: retain every field and existing submit behavior. */
+.join-rcmu-intro{max-width:82rem}
+.join-rcmu-card-head{border-bottom:1px solid var(--ds-border)}
+.join-rcmu-step{color:var(--rcmu-light-blue)}
+.join-rcmu-grid{gap:18px}
+.join-rcmu-field input,.join-rcmu-field select,.join-rcmu-field textarea{
+  min-height:46px;
+  border:1px solid var(--ds-border-strong);
+  border-radius:3px;
+  background:#07152f;
+  color:var(--ds-text);
+}
+.join-rcmu-submit{
+  min-height:48px;
+  border:0;
+  border-radius:3px;
+  background:var(--rcmu-maroon);
+  box-shadow:none;
+}
+.join-rcmu-submit:hover{background:var(--rcmu-maroon-bright)}
+
+/* Eagle Awards: keep the existing event hero media and all event content intact. */
+.eagle-page .eagle-content{max-width:82rem}
+.eagle-page :where(.eagle-award-card,.eagle-committee-row){
+  border:1px solid var(--ds-border);
+  border-radius:var(--ds-radius-sm);
+  background:#0c2142;
+  box-shadow:none;
+}
+.eagle-page .eagle-award-label{color:var(--rcmu-light-blue)}
+.eagle-page .eagle-divider{border-color:var(--ds-border)}
+
+@media(max-width:760px){
+  .about-intro{grid-template-columns:1fr;gap:24px}
+  .magazine-grid{grid-template-columns:1fr}
+  .competition-grid{grid-template-columns:1fr}
+  .contact-layout{grid-template-columns:1fr}
+  .members-toolbar{align-items:stretch;flex-direction:column}
+  .members-search{width:100%}
+  .join-rcmu-grid{grid-template-columns:1fr}
+  .competition-actions{display:grid;grid-template-columns:1fr;gap:10px}
+  .competition-actions .competition-button{width:100%;min-width:0}
+}
+@media(max-width:480px){
+  .contact-wrap,.magazine-wrap,.members-wrap,.committee-wrap,.join-rcmu-wrap,
+  .competition-wrap{width:calc(100% - 32px)}
+  .about-heading h1,.contact-heading h1,.magazine-heading h1,.members-heading h1,.committee-heading h1{font-size:2.5rem}
+  .competition-title{font-size:clamp(2.7rem,13vw,4rem)}
+  .contact-card,.join-rcmu-card{padding:20px}
+}
