@@ -295,6 +295,115 @@
  .sj-milestone.sj-reveal{opacity:1!important;transform:none!important;transition:none!important}
  .sj-milestone.is-visible:before{animation:none!important}
 }
+
+/* Step 3 — editorial history storytelling */
+.sj-story-section{padding-top:112px;padding-bottom:118px}
+.sj-story-heading{
+ display:flex;
+ align-items:flex-end;
+ justify-content:space-between;
+ gap:40px;
+ padding-bottom:38px;
+ border-bottom:1px solid rgba(190,207,228,.16);
+}
+.sj-story-heading .sj-heading{margin-bottom:0}
+.sj-story-date{
+ min-width:220px;
+ padding:0 0 5px 24px;
+ border-left:1px solid var(--sj-maroon);
+}
+.sj-story-date>span,.sj-story-date small{
+ display:block;
+ color:#91a4bd;
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:.18em;
+}
+.sj-story-date strong{
+ display:block;
+ margin:12px 0 8px;
+ color:#edf2f8;
+ font:500 clamp(27px,3vw,39px)/1 Georgia,serif;
+ white-space:nowrap;
+}
+.sj-story-date strong i{
+ color:#9fc9f4;
+ font-size:.55em;
+ font-style:normal;
+ letter-spacing:.14em;
+}
+.sj-story-date small{font-size:8px;color:#71839b}
+.sj-story-grid{
+ display:grid;
+ grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);
+ gap:clamp(38px,7vw,100px);
+ align-items:stretch;
+ padding-top:48px;
+}
+.sj-story-narrative{display:grid;gap:34px}
+.sj-story-chapter{position:relative;padding-left:25px;border-left:1px solid rgba(159,201,244,.28)}
+.sj-story-chapter:before{
+ content:"";
+ position:absolute;
+ left:-1px;top:0;
+ width:2px;height:38px;
+ background:var(--sj-maroon);
+}
+.sj-story-chapter-label{
+ display:flex;align-items:center;gap:12px;
+ margin-bottom:16px;
+ color:#9fc9f4;
+ font-size:9px;font-weight:800;letter-spacing:.18em;
+}
+.sj-story-chapter-label i{width:24px;height:1px;background:var(--sj-maroon)}
+.sj-story-chapter .sj-lead{margin:0;max-width:760px;font-size:15px;line-height:1.95}
+.sj-story-panel{
+ position:relative;
+ display:flex;flex-direction:column;justify-content:center;
+ min-height:300px;
+ padding:clamp(30px,4vw,48px);
+ overflow:hidden;
+ border:1px solid rgba(190,207,228,.16);
+ border-top:2px solid var(--sj-maroon);
+ background:linear-gradient(145deg,rgba(159,201,244,.095),rgba(255,255,255,.018) 62%);
+}
+.sj-story-panel:after{
+ content:"";
+ position:absolute;right:18px;bottom:8px;
+ color:rgba(220,232,247,.045);
+ font:700 190px/.8 Georgia,serif;
+ letter-spacing:-.1em;
+}
+.sj-story-panel-kicker,.sj-story-panel-foot{
+ position:relative;z-index:1;
+ color:#91a4bd;font-size:8px;font-weight:800;letter-spacing:.19em;
+}
+.sj-story-panel strong{
+ position:relative;z-index:1;
+ display:block;margin:30px 0;
+ color:#eef3f9;
+ font:500 clamp(36px,4.4vw,57px)/1.05 Georgia,serif;
+ letter-spacing:-.045em;
+}
+.sj-story-panel strong em{color:#9fc9f4;font-weight:400}
+.sj-story-panel-rule{position:relative;z-index:1;width:46px;height:2px;margin-bottom:18px;background:var(--sj-maroon)}
+.sj-story-panel-foot{color:#a9b8cb}
+@media(max-width:760px){
+ .sj-story-section{padding-top:76px;padding-bottom:80px}
+ .sj-story-heading{display:block}
+ .sj-story-date{margin-top:30px;padding:0 0 0 18px}
+ .sj-story-grid{grid-template-columns:1fr;gap:30px;padding-top:34px}
+ .sj-story-panel{min-height:240px}
+ .sj-story-panel strong{margin:22px 0}
+ .sj-story-chapter .sj-lead{font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sj-story-chapter{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+ .sj-story-section.is-visible .sj-story-chapter{opacity:1;transform:translateY(0)}
+ .sj-story-section.is-visible .sj-story-chapter:nth-child(2){transition-delay:.16s}
+ .sj-story-panel{opacity:0;transform:translateX(18px);transition:opacity .8s ease .2s,transform .8s cubic-bezier(.2,.7,.2,1) .2s}
+ .sj-story-section.is-visible .sj-story-panel{opacity:1;transform:translateX(0)}
+}
 </style>
 </head>
 <body>
@@ -325,12 +434,30 @@
   <g clip-path="url(#sj-number-clip)"><rect class="sj-number-shine" x="0" y="0" width="680" height="760"/></g>
  </svg>
 </section>
-<section class="sj-section sj-reveal" id="our-story">
- <div class="sj-wrap sj-intro-grid">
-  <div><span class="sj-kicker">A LEGACY OF TRUTH</span><h2 class="sj-heading">Twenty-five years.<br>One pioneering spirit.</h2>
-  <p class="sj-lead">Established on the 16th of January 2002, under the visionary guidance and benevolent leadership of Mr. Raja Weerasinghe, who graciously served as the Unit’s Pioneering Master-in-Charge, the Richmond College Media Unit (RCMU) has proudly stood as the official voice of Richmond College for 25 years.</p>
-  <p class="sj-lead">Guided by its enduring motto, “Explore The Truth,” RCMU has remained committed to upholding the institution’s pride and heritage through News Presenting, Announcing, Reality Announcing and Sports Commentary. Beyond broadcasting, the Unit has evolved into a creative powerhouse in Documentary Production, Dubbing, Graphic Designing, Creative Media and Digital Platform Management.</p></div>
-  <aside class="sj-quote"><strong>“Explore The Truth”</strong><span>THE ENDURING MOTTO OF RCMU</span></aside>
+<section class="sj-section sj-story-section sj-reveal" id="our-story">
+ <div class="sj-wrap">
+  <div class="sj-story-heading">
+   <div><span class="sj-kicker">A LEGACY OF TRUTH</span><h2 class="sj-heading">Twenty-five years.<br>One pioneering spirit.</h2></div>
+   <div class="sj-story-date"><span>THE STORY BEGINS</span><strong>16 <i>JAN</i> 2002</strong><small>RICHMOND COLLEGE · SRI LANKA</small></div>
+  </div>
+  <div class="sj-story-grid">
+   <div class="sj-story-narrative">
+    <article class="sj-story-chapter">
+     <span class="sj-story-chapter-label">CHAPTER 01 <i></i> THE FOUNDATION</span>
+     <p class="sj-lead">Established on the 16th of January 2002, under the visionary guidance and benevolent leadership of Mr. Raja Weerasinghe, who graciously served as the Unit’s Pioneering Master-in-Charge, the Richmond College Media Unit (RCMU) has proudly stood as the official voice of Richmond College for 25 years.</p>
+    </article>
+    <article class="sj-story-chapter">
+     <span class="sj-story-chapter-label">CHAPTER 02 <i></i> THE EVOLUTION</span>
+     <p class="sj-lead">Guided by its enduring motto, “Explore The Truth,” RCMU has remained committed to upholding the institution’s pride and heritage through News Presenting, Announcing, Reality Announcing and Sports Commentary. Beyond broadcasting, the Unit has evolved into a creative powerhouse in Documentary Production, Dubbing, Graphic Designing, Creative Media and Digital Platform Management.</p>
+    </article>
+   </div>
+   <aside class="sj-story-panel">
+    <span class="sj-story-panel-kicker">A PRINCIPLE THAT LEADS THE WAY</span>
+    <strong>“Explore<br><em>The Truth.</em>”</strong>
+    <span class="sj-story-panel-rule"></span>
+    <span class="sj-story-panel-foot">THE ENDURING MOTTO OF RCMU</span>
+   </aside>
+  </div>
  </div>
 </section>
 <section class="sj-section sj-section-light sj-reveal" id="journey">
