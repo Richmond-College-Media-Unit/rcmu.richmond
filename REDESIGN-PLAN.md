@@ -77,3 +77,17 @@ The foundation and shared stylesheet were committed to `redesign/site-wide-redes
 
 ### Verification note
 The shared components and navigation script were updated on `redesign/site-wide-redesign` only. Code inspection confirms the reviewed About and Contact pages include the shared navbar/footer mounts. Browser-based visual testing has not yet been performed.
+
+
+## Step 4 — Homepage sections redesign (hero preserved)
+- Updated homepage section styling in `assets/css/brand-refresh.css` only.
+- Reworked the What We Did section into an editorial three-column story layout with larger photography, clearer metadata, and calmer typography.
+- Reworked Kannangara Day, Media Competition, Join RCMU, and Executive Committee feature bands into structured editorial panels.
+- Reworked Publications and About Us closing sections with clearer hierarchy and responsive spacing.
+- Added tablet and mobile layout adjustments and reduced-motion handling.
+- Preserved all homepage section copy, image sources, destinations, IDs, and existing feature links.
+- Kept navy blue, light blue, and maroon red as the brand palette.
+- **Homepage hero protection:** `index.html` was not edited. The `.hero` markup, slideshow images, hero copy, logo elements, and slideshow script were not changed.
+
+### Verification note
+Changes were committed to `redesign/site-wide-redesign` only. The hero was left untouched at source level. Browser-based visual regression testing has not yet been performed.
