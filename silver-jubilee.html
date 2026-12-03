@@ -578,6 +578,28 @@
 @media(max-width:560px){.sj-archive-section{padding:78px 0}.sj-archive-head{display:block}.sj-archive-note{margin-top:18px}.sj-archive-grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px;gap:9px}.sj-archive-item:first-child{grid-row:span 2}.sj-archive-caption{left:11px;right:11px;bottom:11px}.sj-archive-caption b{font-size:14px}.sj-archive-caption span{font-size:7px}.sj-archive-video{grid-column:span 2;grid-template-columns:1fr;padding:20px}.sj-archive-video video{max-width:100%;max-height:220px}.sj-archive-play{display:none}}
 @media(prefers-reduced-motion:reduce){.sj-archive-item img{transition:none}}
 </style>
+<style>
+/* Step 8 — refined creative motion system */
+.sj-reveal{filter:blur(5px);transition:opacity .9s ease,transform .95s cubic-bezier(.18,.72,.2,1),filter .9s ease;will-change:opacity,transform}
+.sj-reveal.is-visible{filter:blur(0)}
+.sj-section,.sj-eagle-section,.sj-championship-section,.sj-archive-section{isolation:isolate}
+.sj-stat,.sj-achievement,.sj-archive-item,.sj-milestone{transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s ease,border-color .4s ease}
+.sj-stat:hover,.sj-achievement:hover{transform:translateY(-6px)}
+.sj-archive-item:hover{transform:translateY(-4px);box-shadow:0 22px 55px rgba(0,0,0,.3);border-color:rgba(204,222,244,.48)}
+.sj-milestone:hover{transform:translateY(-3px)}
+.sj-kicker{transition:letter-spacing .45s ease,color .45s ease}
+.sj-reveal.is-visible .sj-kicker{letter-spacing:.2em}
+.sj-hero:after{transform:translate3d(var(--sj-parallax-x,0px),var(--sj-parallax-y,0px),0);transition:transform .18s ease-out;will-change:transform}
+.sj-hero .sj-wrap{position:relative;z-index:1}
+.sj-hero h1{animation:sj-title-arrive 1.1s cubic-bezier(.16,1,.3,1) both}
+@keyframes sj-title-arrive{from{opacity:0;transform:translateY(24px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.sj-scroll{transition:gap .35s ease,color .35s ease}
+.sj-scroll:hover{gap:16px;color:#fff}
+.sj-archive-video{transition:transform .6s cubic-bezier(.2,.7,.2,1),border-color .4s ease}
+.sj-archive-video:hover{transform:translateY(-3px);border-color:rgba(204,222,244,.45)}
+@media(hover:none){.sj-stat:hover,.sj-achievement:hover,.sj-archive-item:hover,.sj-milestone:hover,.sj-archive-video:hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.sj-reveal{filter:none;will-change:auto}.sj-hero:after{transform:none!important;transition:none!important;will-change:auto}.sj-hero h1{animation:none}.sj-stat,.sj-achievement,.sj-archive-item,.sj-milestone,.sj-archive-video,.sj-kicker,.sj-scroll{transition:none!important}.sj-stat:hover,.sj-achievement:hover,.sj-archive-item:hover,.sj-milestone:hover,.sj-archive-video:hover{transform:none;box-shadow:none}}
+</style>
 </head>
 <body>
 <header class="site-header"><div data-include="navbar"></div></header>
@@ -773,6 +795,11 @@
 
 <script>
 (()=>{const dialog=document.getElementById('sj-archive-dialog');const image=document.getElementById('sj-archive-dialog-image');if(!dialog||!image)return;document.querySelectorAll('[data-archive-image]').forEach(button=>button.addEventListener('click',()=>{image.src=button.dataset.archiveImage;dialog.showModal();}));dialog.querySelector('.sj-archive-dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});dialog.addEventListener('close',()=>{image.removeAttribute('src');});})();
+</script>
+
+
+<script>
+(()=>{const hero=document.querySelector('.sj-hero');if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;let frame=0;hero.addEventListener('pointermove',event=>{if(frame)return;frame=requestAnimationFrame(()=>{const r=hero.getBoundingClientRect();const x=(event.clientX-r.left)/r.width-.5;const y=(event.clientY-r.top)/r.height-.5;hero.style.setProperty('--sj-parallax-x',(x*-10).toFixed(1)+'px');hero.style.setProperty('--sj-parallax-y',(y*-8).toFixed(1)+'px');frame=0;});},{passive:true});hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--sj-parallax-x','0px');hero.style.setProperty('--sj-parallax-y','0px');},{passive:true});})();
 </script>
 
 </body>
