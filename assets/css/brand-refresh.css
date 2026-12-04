@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap');
 /* RCMU unified visual identity — Navy / Maroon / Light Blue
    Applied site-wide. Homepage hero artwork, slideshow, layout and typography are intentionally untouched. */
 :root{
@@ -791,3 +792,7 @@ body.release-notice-open{overflow:hidden}
 .footer-admin-arrow{font-size:13px;line-height:1}
 @media(max-width:560px){.footer-admin-row{justify-content:flex-start;padding-top:13px}.footer-admin-link{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.footer-admin-link{transition:none}}
+
+
+/* Site-wide typography: Plus Jakarta Sans for Latin text; HONOR Sans remains a fallback for Sinhala glyphs. */
+html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!important}
