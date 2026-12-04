@@ -237,6 +237,66 @@
       #members-section .members-modal-shell{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}
     }
   </style>
+
+  <style>
+    /* Admin mobile-first refinements: keep all dashboard tools usable on phones. */
+    @media(max-width:760px){
+      .admin-page{padding:112px 14px calc(40px + env(safe-area-inset-bottom,0px))!important}
+      .admin-wrap{width:100%;max-width:100%}
+      .admin-top{gap:14px;margin-bottom:20px}
+      .admin-top h1{font-size:clamp(27px,8vw,36px)}
+      .admin-user{align-items:stretch;gap:10px}
+      .admin-user #admin-email{min-width:0;overflow-wrap:anywhere}
+      .admin-logout,.admin-secondary,.admin-submit{min-height:44px}
+      .dashboard-home{grid-template-columns:minmax(0,1fr)!important;gap:13px;margin:20px auto 8px}
+      .admin-page .dashboard-home>.dashboard-main-card{min-height:0;padding:22px}
+      .dashboard-grid,.news-admin-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+      .form-panel,.list-panel,.news-admin-grid .form-panel,.news-admin-grid .list-panel{padding:17px!important;min-width:0}
+      .form-grid{grid-template-columns:minmax(0,1fr)!important;gap:4px}
+      .form-grid .full{grid-column:1}
+      .form-actions{flex-wrap:wrap}
+      .form-actions>*{flex:1 1 100%;width:100%}
+      .list-head,.news-library-heading,.applications-heading{align-items:stretch;flex-direction:column;gap:12px}
+      .member-search,.applications-filters .admin-input,.applications-filters select{width:100%;max-width:none}
+      .admin-table-wrap,.applications-table-wrap{width:100%;max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+      .admin-table,.news-library-panel .admin-table{min-width:560px}
+      .applications-table{min-width:720px}
+      #members-section,#applications-section{padding:8px!important;overflow:auto!important;overscroll-behavior:contain}
+      #members-section .members-modal-shell,#applications-section .applications-shell{
+        width:100%;height:auto;min-height:calc(100dvh - 16px);max-height:none;
+        padding:17px 13px!important;border-radius:15px;overflow:visible;
+      }
+      #members-section .section-back-row,#applications-section .section-back-row{
+        align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:18px;
+      }
+      #members-section .section-back-row .admin-eyebrow{margin-left:0;width:100%}
+      .applications-filters{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+      .applications-filters>*{width:100%;max-width:none}
+      .application-status{min-height:42px}
+      .confirm-overlay{padding:12px}
+      .confirm-dialog{width:100%;padding:22px}
+      .confirm-actions{flex-wrap:wrap}
+      .confirm-actions>*{flex:1 1 100%;min-height:44px}
+      .login-panel{width:100%;max-width:480px}
+      .login-form-side{padding:28px 22px}
+      .login-brand{min-height:210px;padding:24px 22px}
+      .login-brand-copy{margin-top:24px}
+      .login-brand-copy h2{font-size:clamp(28px,8vw,34px)}
+    }
+    @media(max-width:420px){
+      .admin-page{padding-inline:11px!important}
+      .admin-page .dashboard-home>.dashboard-main-card{padding:19px}
+      .form-panel,.list-panel,.news-admin-grid .form-panel,.news-admin-grid .list-panel{padding:14px!important}
+      .admin-input{min-height:46px}
+      .admin-edit,.admin-delete,.application-view,.application-add,.application-delete{min-height:40px;padding:9px 10px}
+      #members-section .members-modal-shell,#applications-section .applications-shell{padding:14px 10px!important}
+      .news-workspace-heading{align-items:flex-start}
+    }
+    @media(hover:none){
+      .admin-submit:hover,.dashboard-main-card:hover{transform:none!important}
+    }
+  </style>
+
 </head>
 <body>
   <header class="site-header"><div data-include="navbar"></div></header>
