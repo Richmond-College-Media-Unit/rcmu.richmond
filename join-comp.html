@@ -24,6 +24,11 @@
     .competition-intro{max-width:590px;margin:0;color:#b7c9e5;font-size:clamp(14px,1.4vw,17px);line-height:1.85}
     .competition-hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:42px;padding-top:20px;border-top:1px solid rgba(169,211,255,.2);color:#a9bad5;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
     .competition-edition{color:#f3f7ff}.competition-edition strong{color:#a9d3ff}
+    .competition-next{padding:clamp(42px,6vw,68px) 7% clamp(68px,8vw,96px);background:linear-gradient(180deg,#030d24,#02091b)}
+    .competition-next-card{position:relative;display:flex;align-items:center;gap:24px;width:min(900px,100%);margin:0 auto;padding:clamp(24px,4vw,38px);border:1px solid rgba(169,211,255,.2);border-left:4px solid #a83250;border-radius:18px;background:linear-gradient(120deg,rgba(12,35,70,.96),rgba(5,17,40,.98));box-shadow:0 22px 55px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045)}
+    .competition-next-year{display:grid;place-items:center;flex:0 0 76px;width:76px;height:76px;border:1px solid rgba(169,211,255,.25);border-radius:17px;background:rgba(169,211,255,.07);color:#a9d3ff;font:800 20px 'HONOR Sans',sans-serif;letter-spacing:-.04em}
+    .competition-next-card p{max-width:680px;margin:0;color:#e5eefb;font-size:clamp(15px,1.7vw,19px);font-weight:600;line-height:1.75}
+    @media(max-width:560px){.competition-next{padding:34px 6% 58px}.competition-next-card{align-items:flex-start;flex-direction:column;gap:17px;padding:23px 20px}.competition-next-year{width:62px;height:62px;flex-basis:62px;font-size:18px}}
     .competition-section{padding:clamp(66px,8vw,108px) 7%;background:linear-gradient(180deg,#030d24,#02091b)}
     .competition-wrap{width:min(1120px,100%);margin:0 auto}
     .competition-section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:34px}
@@ -86,9 +91,19 @@
     <section class="competition-hero" aria-labelledby="competition-title">
       <div class="competition-hero-mark" aria-hidden="true"><img src="assets/icons/favicon.svg" alt=""></div>
       <div class="competition-hero-inner">
-        <span class="competition-eyebrow">THISSA JAYAWARDHANE MEMORIAL ALL ISLAND MEDIA COMPETITION</span>
-        <h1 class="competition-title" id="competition-title">LOOKING AHEAD <span>TO 2027</span></h1>
-        <p class="competition-intro">We look forward to welcoming you to the Thissa Jayawardhane Memorial All Island Media Competition 2027 next year.</p>
+        <h1 class="competition-title" id="competition-title">TJMAIMC<span>’25</span></h1>
+        <p class="competition-intro"><strong>Thissa Jayawardhane Memorial All Island Media Competition 2025.</strong> A platform for young voices, creative thinking and the next generation of media talent.</p>
+        <div class="competition-hero-bottom">
+          <span class="competition-edition">2025 <strong>Competition Edition</strong></span>
+          <span>Explore the truth · Create with purpose</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="competition-next" aria-label="Looking ahead to 2027">
+      <div class="competition-next-card">
+        <span class="competition-next-year">2027</span>
+        <p>We look forward to welcoming you to the Thissa Jayawardhane Memorial All Island Media Competition 2027 next year.</p>
       </div>
     </section>
 
