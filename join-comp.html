@@ -143,6 +143,52 @@
   <script src="assets/js/main.js"></script>
   <script>
     (() => {
+      const intro = document.getElementById('competition-intro');
+      const video = document.getElementById('competition-intro-video');
+      const root = document.documentElement;
+      const body = document.body;
+      const playedKey = 'rcmu-tjmaimc-intro-completed';
+      let plays = 0;
+      let finished = false;
+      const revealPage = () => {
+        if (finished) return;
+        finished = true;
+        try { sessionStorage.setItem(playedKey, '1'); } catch (_) {}
+        video.pause();
+        intro.classList.add('is-leaving');
+        body.classList.remove('intro-pending');
+        body.classList.add('intro-ready');
+        root.classList.remove('intro-lock');
+        window.setTimeout(() => { intro.hidden = true; }, 950);
+      };
+      const startIntro = () => {
+        root.classList.add('intro-lock');
+        body.classList.add('intro-pending');
+        video.loop = false;
+        video.controls = false;
+        video.addEventListener('ended', () => {
+          if (finished) return;
+          plays += 1;
+          if (plays >= 3) { revealPage(); return; }
+          try { video.currentTime = 0; } catch (_) {}
+          const nextPlay = video.play();
+          if (nextPlay && typeof nextPlay.catch === 'function') nextPlay.catch(revealPage);
+        });
+        video.addEventListener('error', revealPage, { once:true });
+        const firstPlay = video.play();
+        if (firstPlay && typeof firstPlay.catch === 'function') firstPlay.catch(revealPage);
+      };
+      let completed = false;
+      try { completed = sessionStorage.getItem(playedKey) === '1'; } catch (_) {}
+      if (completed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        intro.hidden = true;
+        body.classList.remove('intro-pending');
+        body.classList.add('intro-ready');
+      } else startIntro();
+    })();
+  </script>
+  <script>
+    (() => {
       const canvas = document.querySelector('.competition-particles');
       const hero = document.querySelector('.competition-hero');
       if (canvas && hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
