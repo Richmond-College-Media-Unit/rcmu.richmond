@@ -172,7 +172,7 @@
         video.addEventListener('ended', () => {
           if (finished) return;
           plays += 1;
-          if (plays >= 3) { revealPage(); return; }
+          if (plays >= 1) { revealPage(); return; }
           try { video.currentTime = 0; } catch (_) {}
           const nextPlay = video.play();
           if (nextPlay && typeof nextPlay.catch === 'function') nextPlay.catch(revealPage);
