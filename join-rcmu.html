@@ -80,56 +80,10 @@
   </main>
   <div data-include="footer"></div>
   <script src="assets/js/navigation.js"></script>
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-    const firebaseConfig = {
-      apiKey: "AIzaSyAfPj_5BaQZSNUZjxqpwWGxntCHWJtJj-I",
-      authDomain: "rcmu-nexus.firebaseapp.com",
-      projectId: "rcmu-nexus",
-      storageBucket: "rcmu-nexus.firebasestorage.app",
-      messagingSenderId: "292204659873",
-      appId: "1:292204659873:web:8ceca8131ef526a0269ce0",
-      measurementId: "G-GP1X8FHN9N"
-    };
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const form = document.getElementById("join-form");
-    const button = document.getElementById("join-submit");
-    const notice = document.getElementById("join-message");
-    function showMessage(text, error = false) {
-      notice.textContent = text;
-      notice.className = "join-rcmu-message" + (error ? " error" : "");
-      notice.style.display = "block";
-    }
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-      const data = {
-        fullName: document.getElementById("app-name").value.trim(),
-        grade: document.getElementById("app-grade").value,
-        indexNo: document.getElementById("app-index").value.trim(),
-        contactNumber: document.getElementById("app-contact").value.trim(),
-        ...(document.getElementById("app-email").value.trim() ? { email: document.getElementById("app-email").value.trim() } : {}),
-        status: "Pending",
-        createdAt: serverTimestamp()
-      };
-      button.disabled = true;
-      button.textContent = "Submitting…";
-      notice.style.display = "none";
-      try {
-        await addDoc(collection(db, "applications"), data);
-        form.reset();
-        showMessage("Your application has been submitted successfully. Thank you for your interest in RCMU!");
-      } catch (error) {
-        console.error(error);
-        showMessage(error?.code === "permission-denied"
-          ? "We could not submit your application because the database permissions are not active yet. Please try again later."
-          : "Something went wrong while submitting. Please check your connection and try again.", true);
-      } finally {
-        button.disabled = false;
-        button.innerHTML = 'Submit application <span aria-hidden="true">→</span>';
-      }
-    });
+  <script>
+const form=document.getElementById("join-form"),button=document.getElementById("join-submit"),notice=document.getElementById("join-message");
+function showMessage(text,error=false){notice.textContent=text;notice.className="join-rcmu-message"+(error?" error":"");notice.style.display="block";}
+form.addEventListener("submit",async e=>{e.preventDefault();const data={fullName:document.getElementById("app-name").value.trim(),grade:document.getElementById("app-grade").value,indexNo:document.getElementById("app-index").value.trim(),contactNumber:document.getElementById("app-contact").value.trim(),email:document.getElementById("app-email").value.trim()};if(!data.fullName||!data.grade||!/^\d{4}$/.test(data.indexNo)||!data.contactNumber){showMessage("Please complete all required fields and enter a 4-digit index number.",true);return;}button.disabled=true;button.textContent="Submitting…";notice.style.display="none";try{const r=await fetch("/api/applications",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(data)}),result=await r.json().catch(()=>({}));if(!r.ok)throw Error(result.error||"Application could not be submitted.");form.reset();showMessage("Your application has been submitted successfully. Thank you for your interest in RCMU!");}catch(err){console.error(err);showMessage(err.message||"Something went wrong while submitting. Please try again.",true);}finally{button.disabled=false;button.innerHTML='Submit application <span aria-hidden="true">→</span>';}}); 
   </script>
 </body>
 </html>
