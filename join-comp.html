@@ -14,9 +14,7 @@
   <style>
     .competition-page{background:#010615;color:#f7faff;overflow:hidden}
     .competition-hero{position:relative;min-height:76svh;display:flex;align-items:flex-end;padding:170px 7% 76px;background:linear-gradient(90deg,rgba(2,9,27,.94) 0%,rgba(2,9,27,.78) 48%,rgba(2,9,27,.3) 100%),url('assets/Abstract%20dynamic%20motion%20lines%20and%20dots%20connection%20background%20with%20plexus%20effect.%20Digital%20streaming%20background,%20wave%20flow.%20Dotted%20plexus%20stream%20background.%20Futuristic%20tech%20vector%20illustration.jpg') center/cover no-repeat;isolation:isolate}
-    .competition-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(2,9,27,.12),transparent 70%),linear-gradient(0deg,rgba(1,6,21,.7),transparent 65%)}
-    .competition-hero:after{content:"";position:absolute;z-index:0;inset:-35% -55%;pointer-events:none;background:linear-gradient(108deg,transparent 43%,rgba(169,211,255,.035) 48%,rgba(169,211,255,.16) 50%,rgba(168,50,80,.09) 51%,transparent 57%);transform:translateX(-65%) skewX(-12deg);animation:competition-light-sweep 9s ease-in-out infinite}
-    @keyframes competition-light-sweep{0%,18%{transform:translateX(-65%) skewX(-12deg);opacity:0}35%{opacity:1}68%,100%{transform:translateX(65%) skewX(-12deg);opacity:0}}
+    .competition-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(2,9,27,.12),transparent 70%),linear-gradient(0deg,rgba(1,6,21,.7),transparent 65%)}35%{opacity:1}68%,100%{transform:translateX(65%) skewX(-12deg);opacity:0}}
     @keyframes competition-title-reveal{from{opacity:0;transform:translate3d(0,42px,0);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translate3d(0,0,0);clip-path:inset(0 0 0 0)}}
     @keyframes competition-copy-reveal{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
     @keyframes competition-mark-arrive{0%{opacity:0;transform:translate(24px,-46%) scale(.86) rotate(-7deg)}100%{opacity:1;transform:translate(0,-50%) scale(1) rotate(0)}}
@@ -93,7 +91,7 @@
       .competition-end-inner{flex-direction:column;gap:8px}
     }
     @media(max-width:420px){.competition-document{padding:22px 18px;gap:20px}.competition-actions{grid-template-columns:1fr;gap:9px}.competition-button{min-height:46px;font-size:10px}}
-    @media(prefers-reduced-motion:reduce){.competition-card,.competition-button{transition:none}.competition-hero:after,.competition-title,.competition-intro,.competition-hero-bottom,.competition-hero-mark{animation:none!important}.competition-next-card{opacity:1;transform:none;transition:none}}
+    @media(prefers-reduced-motion:reduce){.competition-card,.competition-button{transition:none}.competition-title,.competition-intro,.competition-hero-bottom,.competition-hero-mark{animation:none!important}.competition-next-card{opacity:1;transform:none;transition:none}}
   </style>
 </head>
 <body>
