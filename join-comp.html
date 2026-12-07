@@ -14,7 +14,13 @@
   <style>
     .competition-page{background:#010615;color:#f7faff;overflow:hidden}
     .competition-hero{position:relative;min-height:76svh;display:flex;align-items:flex-end;padding:170px 7% 76px;background:linear-gradient(90deg,rgba(2,9,27,.94) 0%,rgba(2,9,27,.78) 48%,rgba(2,9,27,.3) 100%),url('assets/Abstract%20dynamic%20motion%20lines%20and%20dots%20connection%20background%20with%20plexus%20effect.%20Digital%20streaming%20background,%20wave%20flow.%20Dotted%20plexus%20stream%20background.%20Futuristic%20tech%20vector%20illustration.jpg') center/cover no-repeat;isolation:isolate}
-    .competition-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(2,9,27,.12),transparent 70%),linear-gradient(0deg,rgba(1,6,21,.7),transparent 65%)}35%{opacity:1}68%,100%{transform:translateX(65%) skewX(-12deg);opacity:0}}
+    .competition-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 76% 43%,rgba(39,105,164,.23),transparent 38%),linear-gradient(90deg,rgba(2,9,27,.12),transparent 70%),linear-gradient(0deg,rgba(1,6,21,.7),transparent 65%)}
+    .competition-particles{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none;opacity:.72}
+    .competition-hero-inner{perspective:1000px}
+    .competition-title{transform-origin:left center;text-shadow:0 10px 42px rgba(0,0,0,.3);animation:competition-title-cinematic 1.35s cubic-bezier(.16,1,.3,1) both .12s}
+    @keyframes competition-title-cinematic{0%{opacity:0;transform:translate3d(0,46px,-90px) rotateX(18deg) scale(.94);filter:blur(9px);clip-path:inset(0 0 100% 0)}65%{filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0);clip-path:inset(0 0 0 0)}}
+    .competition-hero-mark img{animation:competition-logo-float 7s ease-in-out infinite;filter:drop-shadow(0 18px 42px rgba(0,0,0,.38)) drop-shadow(0 0 28px rgba(115,174,230,.15))}
+    @keyframes competition-logo-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}35%{opacity:1}68%,100%{transform:translateX(65%) skewX(-12deg);opacity:0}}
     @keyframes competition-title-reveal{from{opacity:0;transform:translate3d(0,42px,0);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translate3d(0,0,0);clip-path:inset(0 0 0 0)}}
     @keyframes competition-copy-reveal{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
     @keyframes competition-mark-arrive{0%{opacity:0;transform:translate(24px,-46%) scale(.86) rotate(-7deg)}100%{opacity:1;transform:translate(0,-50%) scale(1) rotate(0)}}
@@ -98,6 +104,7 @@
   <header class="site-header"><div data-include="navbar"></div></header>
   <main class="competition-page">
     <section class="competition-hero" aria-labelledby="competition-title">
+      <canvas class="competition-particles" aria-hidden="true"></canvas>
       <div class="competition-hero-mark" aria-hidden="true"><img src="assets/icons/favicon.svg" alt=""></div>
       <div class="competition-hero-inner">
         <h1 class="competition-title" id="competition-title">TJMAIMC<span>’25</span></h1>
@@ -125,6 +132,38 @@
   <script src="assets/js/main.js"></script>
   <script>
     (() => {
+      const canvas = document.querySelector('.competition-particles');
+      const hero = document.querySelector('.competition-hero');
+      if (canvas && hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const ctx = canvas.getContext('2d');
+        let width = 0, height = 0, frame = 0, particles = [];
+        const resize = () => {
+          const rect = hero.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          width = rect.width; height = rect.height;
+          canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const count = Math.min(58, Math.max(24, Math.round(width / 19)));
+          particles = Array.from({length: count}, () => ({x:Math.random()*width,y:Math.random()*height,r:.5+Math.random()*1.5,vx:(Math.random()-.5)*.22,vy:-.12-Math.random()*.22,a:.18+Math.random()*.48}));
+        };
+        const draw = () => {
+          ctx.clearRect(0,0,width,height);
+          for (let i=0;i<particles.length;i++) {
+            const p=particles[i]; p.x+=p.vx; p.y+=p.vy;
+            if(p.y < -8){p.y=height+8;p.x=Math.random()*width;}
+            if(p.x < -8)p.x=width+8; if(p.x > width+8)p.x=-8;
+            ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(177,211,247,'+p.a+')';ctx.fill();
+            for(let j=i+1;j<particles.length;j++){
+              const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);
+              if(d<105){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(137,181,226,'+((1-d/105)*.105)+')';ctx.lineWidth=.7;ctx.stroke();}
+            }
+          }
+          frame=requestAnimationFrame(draw);
+        };
+        resize(); draw();
+        window.addEventListener('resize',resize,{passive:true});
+        document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);}else if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){cancelAnimationFrame(frame);draw();}});
+      }
       const card = document.querySelector('.competition-next-card');
       if (!card) return;
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
