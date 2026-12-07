@@ -2,183 +2,42 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#02091b">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="Thissa Jayawardhane Memorial All Island Media Competition — Richmond College Media Unit.">
-  <title>Media Competition | Richmond College Media Unit</title>
+  <title>TJMAIMC | Richmond College Media Unit</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/responsive.css">
-  <link rel="stylesheet" href="assets/css/animations.css">
-  <link rel="stylesheet" href="assets/css/brand-refresh.css">
   <style>
-    .competition-page{background:#010615;color:#f7faff;overflow:hidden}
-    .competition-hero{position:relative;min-height:76svh;display:flex;align-items:flex-end;padding:170px 7% 76px;background:linear-gradient(90deg,rgba(2,9,27,.94) 0%,rgba(2,9,27,.78) 48%,rgba(2,9,27,.3) 100%),url('assets/Abstract%20dynamic%20motion%20lines%20and%20dots%20connection%20background%20with%20plexus%20effect.%20Digital%20streaming%20background,%20wave%20flow.%20Dotted%20plexus%20stream%20background.%20Futuristic%20tech%20vector%20illustration.jpg') center/cover no-repeat;isolation:isolate}
-    .competition-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 76% 43%,rgba(39,105,164,.23),transparent 38%),linear-gradient(90deg,rgba(2,9,27,.12),transparent 70%),linear-gradient(0deg,rgba(1,6,21,.7),transparent 65%)}
-    .competition-particles{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none;opacity:.72}
-    .competition-hero-inner{perspective:1000px}
-    .competition-title{transform-origin:left center;text-shadow:0 10px 42px rgba(0,0,0,.3);animation:competition-title-cinematic 1.35s cubic-bezier(.16,1,.3,1) both .12s}
-    @keyframes competition-title-cinematic{0%{opacity:0;transform:translate3d(0,46px,-90px) rotateX(18deg) scale(.94);filter:blur(9px);clip-path:inset(0 0 100% 0)}65%{filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0);clip-path:inset(0 0 0 0)}}
-    .competition-hero-mark img{animation:competition-logo-float 7s ease-in-out infinite;filter:drop-shadow(0 18px 42px rgba(0,0,0,.38)) drop-shadow(0 0 28px rgba(115,174,230,.15))}
-    @keyframes competition-logo-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}35%{opacity:1}68%,100%{transform:translateX(65%) skewX(-12deg);opacity:0}}
-    @keyframes competition-title-reveal{from{opacity:0;transform:translate3d(0,42px,0);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translate3d(0,0,0);clip-path:inset(0 0 0 0)}}
-    @keyframes competition-copy-reveal{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes competition-mark-arrive{0%{opacity:0;transform:translate(24px,-46%) scale(.86) rotate(-7deg)}100%{opacity:1;transform:translate(0,-50%) scale(1) rotate(0)}}
-    .competition-title{animation:competition-title-reveal 1.15s cubic-bezier(.2,.75,.2,1) both;animation-delay:.12s}
-    .competition-intro{animation:competition-copy-reveal .9s ease both;animation-delay:.55s}
-    .competition-hero-bottom{animation:competition-copy-reveal .8s ease both;animation-delay:.78s}
-    .competition-hero-mark{animation:competition-mark-arrive 1.25s cubic-bezier(.2,.75,.2,1) both .2s}
-    .competition-next-card{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.75,.2,1)}
-    .competition-next-card.is-visible{opacity:1;transform:translateY(0)}
-    .competition-hero-mark{position:absolute;z-index:0;right:10%;top:50%;width:clamp(170px,23vw,300px);aspect-ratio:1;transform:translateY(-50%);display:grid;place-items:center;pointer-events:none}.competition-hero-mark img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 45px rgba(0,0,0,.3))}
-    .competition-hero-inner{position:relative;z-index:1;width:min(1120px,100%);margin:0 auto}
-    .competition-eyebrow{display:flex;align-items:center;gap:12px;color:#a9d3ff;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
-    .competition-eyebrow:before{content:"";width:34px;height:2px;background:#a83250}
-    .competition-title{position:relative;top:0;max-width:calc(100% - clamp(190px,27vw,330px));margin:22px 0 18px;font:800 clamp(38px,6.3vw,76px)/.98 'HONOR Sans',sans-serif;letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap}
-    .competition-title span{display:inline;color:#a9d3ff}
-    .competition-intro{max-width:590px;margin:0;color:#b7c9e5;font-size:clamp(14px,1.4vw,17px);line-height:1.85}
-    .competition-hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:42px;padding-top:20px;border-top:1px solid rgba(169,211,255,.2);color:#a9bad5;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
-    .competition-edition{color:#f3f7ff}.competition-edition strong{color:#a9d3ff}
-    .competition-next{padding:clamp(42px,6vw,68px) 7% clamp(68px,8vw,96px);background:linear-gradient(180deg,#030d24,#02091b)}
-    .competition-next-card{position:relative;display:flex;align-items:center;gap:24px;width:min(900px,100%);margin:0 auto;padding:clamp(24px,4vw,38px);border:1px solid rgba(169,211,255,.2);border-left:4px solid #a83250;border-radius:18px;background:linear-gradient(120deg,rgba(12,35,70,.96),rgba(5,17,40,.98));box-shadow:0 22px 55px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045)}
-    .competition-next-year{display:grid;place-items:center;flex:0 0 76px;width:76px;height:76px;border:1px solid rgba(169,211,255,.25);border-radius:17px;background:rgba(169,211,255,.07);color:#a9d3ff;font:800 20px 'HONOR Sans',sans-serif;letter-spacing:-.04em}
-    .competition-next-card p{max-width:680px;margin:0;color:#e5eefb;font-size:clamp(15px,1.7vw,19px);font-weight:600;line-height:1.75}
-    @media(max-width:560px){.competition-next{padding:34px 6% 58px}.competition-next-card{align-items:flex-start;flex-direction:column;gap:17px;padding:23px 20px}.competition-next-year{width:62px;height:62px;flex-basis:62px;font-size:18px}}
-    .competition-section{padding:clamp(66px,8vw,108px) 7%;background:linear-gradient(180deg,#030d24,#02091b)}
-    .competition-wrap{width:min(1120px,100%);margin:0 auto}
-    .competition-section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:34px}
-    .competition-label{color:#a9d3ff;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
-    .competition-heading{margin:12px 0 0;font:800 clamp(30px,4.2vw,48px)/1.08 'HONOR Sans',sans-serif;letter-spacing:-.04em}
-    .competition-heading em{color:#a83250;font-style:normal}
-    .competition-section-copy{max-width:390px;margin:0;color:#aebfda;font-size:13px;line-height:1.8}
-    .competition-status{display:flex;align-items:center;gap:14px;padding:19px 22px;border:1px solid rgba(168,50,80,.38);border-left:3px solid #a83250;border-radius:13px;background:rgba(132,36,63,.1)}
-    .competition-status-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:rgba(168,50,80,.18);color:#f0a9bd;font-size:17px}
-    .competition-status strong{display:block;font-size:13px;letter-spacing:.04em}
-    .competition-status p{margin:4px 0 0;color:#b9c7dc;font-size:12px;line-height:1.6}
-    .competition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
-    .competition-card{position:relative;min-height:172px;padding:25px 27px;border:1px solid rgba(169,211,255,.16);border-radius:16px;background:linear-gradient(145deg,rgba(12,33,66,.86),rgba(4,15,36,.96));transition:transform .25s ease,border-color .25s ease,background .25s ease}
-    .competition-card:hover{transform:translateY(-4px);border-color:rgba(169,211,255,.45);background:linear-gradient(145deg,rgba(14,42,83,.96),rgba(4,15,36,.98))}
-    .competition-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
-    .competition-number{color:#a9d3ff;font-size:11px;font-weight:800;letter-spacing:.16em}
-    .competition-card-line{width:34px;height:2px;background:#a83250}
-    .competition-card h3{margin:0 0 9px;font:700 20px 'HONOR Sans',sans-serif;letter-spacing:-.02em}
-    .competition-card p{max-width:440px;margin:0;color:#aebfda;font-size:13px;line-height:1.75}
-    .competition-document{display:grid;grid-template-columns:1fr auto;align-items:center;gap:26px;padding:clamp(25px,4vw,42px);border:1px solid rgba(169,211,255,.2);border-radius:18px;background:linear-gradient(115deg,#0b2144,#07152f 70%,#251326)}
-    .competition-document h3{margin:10px 0 8px;font:700 clamp(22px,3vw,30px) 'HONOR Sans',sans-serif}
-    .competition-document p{margin:0;color:#b3c4dd;font-size:13px;line-height:1.7}
-    .competition-actions{display:flex;flex-wrap:wrap;gap:10px}
-    .competition-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;background:linear-gradient(135deg,#a83250,#76223e);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;transition:transform .2s,box-shadow .2s}
-    .competition-button:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(132,36,63,.3)}
-    .competition-button.secondary{border:1px solid rgba(169,211,255,.28);background:rgba(8,28,60,.7);color:#dceaff}
-    .competition-contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
-    .competition-contact{padding:25px;border:1px solid rgba(169,211,255,.16);border-radius:15px;background:rgba(7,24,53,.78)}
-    .competition-contact-role{color:#a9d3ff;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-    .competition-contact h3{margin:12px 0 5px;font:700 20px 'HONOR Sans',sans-serif}
-    .competition-contact p{margin:0 0 16px;color:#aebfda;font-size:13px}
-    .competition-contact a{color:#e9f3ff;font-size:13px;font-weight:700}
-    .competition-contact a:hover{color:#a9d3ff}
-    .competition-end{padding:0 7% 76px;background:#02091b}
-    .competition-end-inner{width:min(1120px,100%);margin:0 auto;padding-top:25px;border-top:1px solid rgba(169,211,255,.15);display:flex;justify-content:space-between;gap:18px;color:#8fa5c5;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-    .competition-end-inner span:last-child{color:#a9d3ff}
-    @media(max-width:760px){
-      .competition-hero{min-height:70svh;padding:145px 6% 54px}
-      .competition-hero-mark{right:5%;top:34%;width:clamp(115px,27vw,190px);opacity:.72}
-      
-      .competition-title{max-width:100%;font-size:clamp(38px,11vw,62px);white-space:normal}.competition-title span{display:block}
-      .competition-hero-bottom{align-items:flex-start;flex-direction:column;gap:10px;margin-top:30px}
-      .competition-section{padding:65px 6%}
-      .competition-section-head{align-items:flex-start;flex-direction:column;gap:12px}
-      .competition-grid,.competition-contacts{grid-template-columns:1fr}
-      .competition-card{min-height:0}
-      .competition-document{grid-template-columns:1fr}
-      .competition-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:10px}
-      .competition-button{width:100%;min-width:0;padding:0 12px;flex:initial;text-align:center;white-space:nowrap}
-      .competition-end{padding:0 6% 54px}
-      .competition-end-inner{flex-direction:column;gap:8px}
-    }
-    @media(max-width:420px){.competition-document{padding:22px 18px;gap:20px}.competition-actions{grid-template-columns:1fr;gap:9px}.competition-button{min-height:46px;font-size:10px}}
-    @media(prefers-reduced-motion:reduce){.competition-card,.competition-button{transition:none}.competition-title,.competition-intro,.competition-hero-bottom,.competition-hero-mark{animation:none!important}.competition-next-card{opacity:1;transform:none;transition:none}}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
+    body{min-height:100svh}
+    .competition-film{position:fixed;inset:0;width:100%;height:100%;height:100svh;background:#000;display:grid;place-items:center;overflow:hidden}
+    .competition-film video{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#000}
+    @media(prefers-reduced-motion:reduce){.competition-film video{visibility:hidden}}
   </style>
 </head>
 <body>
-  <header class="site-header"><div data-include="navbar"></div></header>
-  <main class="competition-page">
-    <section class="competition-hero" aria-labelledby="competition-title">
-      <canvas class="competition-particles" aria-hidden="true"></canvas>
-      <div class="competition-hero-mark" aria-hidden="true"><img src="assets/icons/favicon.svg" alt=""></div>
-      <div class="competition-hero-inner">
-        <h1 class="competition-title" id="competition-title">TJMAIMC<span>’25</span></h1>
-        <p class="competition-intro"><strong>Thissa Jayawardhane Memorial All Island Media Competition 2025.</strong> A platform for young voices, creative thinking and the next generation of media talent.</p>
-        <div class="competition-hero-bottom">
-          <span>Explore the truth · Create with purpose</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="competition-next" aria-label="Looking ahead to 2027">
-      <div class="competition-next-card">
-        <span class="competition-next-year">2027</span>
-        <p>We look forward to welcoming you to the Thissa Jayawardhane Memorial All Island Media Competition 2027 next year.</p>
-      </div>
-    </section>
-
-
-
-
-
+  <main class="competition-film" aria-label="TJMAIMC competition film">
+    <video id="competition-film" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Thissa Jayawardhane Memorial All Island Media Competition animation">
+      <source src="assets/Scene.mp4" type="video/mp4">
+    </video>
   </main>
-  <div data-include="footer"></div>
-  <script src="assets/js/navigation.js"></script>
-  <script src="assets/js/main.js"></script>
   <script>
     (() => {
-      const canvas = document.querySelector('.competition-particles');
-      const hero = document.querySelector('.competition-hero');
-      if (canvas && hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const ctx = canvas.getContext('2d');
-        let width = 0, height = 0, frame = 0, particles = [];
-        const resize = () => {
-          const rect = hero.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          width = rect.width; height = rect.height;
-          canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          const count = Math.min(58, Math.max(24, Math.round(width / 19)));
-          particles = Array.from({length: count}, () => ({x:Math.random()*width,y:Math.random()*height,r:.5+Math.random()*1.5,vx:(Math.random()-.5)*.22,vy:-.12-Math.random()*.22,a:.18+Math.random()*.48}));
-        };
-        const draw = () => {
-          ctx.clearRect(0,0,width,height);
-          for (let i=0;i<particles.length;i++) {
-            const p=particles[i]; p.x+=p.vx; p.y+=p.vy;
-            if(p.y < -8){p.y=height+8;p.x=Math.random()*width;}
-            if(p.x < -8)p.x=width+8; if(p.x > width+8)p.x=-8;
-            ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(177,211,247,'+p.a+')';ctx.fill();
-            for(let j=i+1;j<particles.length;j++){
-              const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);
-              if(d<105){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(137,181,226,'+((1-d/105)*.105)+')';ctx.lineWidth=.7;ctx.stroke();}
-            }
-          }
-          frame=requestAnimationFrame(draw);
-        };
-        resize(); draw();
-        window.addEventListener('resize',resize,{passive:true});
-        document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);}else if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){cancelAnimationFrame(frame);draw();}});
-      }
-      const card = document.querySelector('.competition-next-card');
-      if (!card) return;
-      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        card.classList.add('is-visible');
-        return;
-      }
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            card.classList.add('is-visible');
-            observer.unobserve(card);
-          }
-        });
-      }, { threshold: 0.18 });
-      observer.observe(card);
+      const video = document.getElementById('competition-film');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const syncPlayback = () => {
+        if (reducedMotion.matches) {
+          video.pause();
+          video.currentTime = 0;
+        } else {
+          const playback = video.play();
+          if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+        }
+      };
+      syncPlayback();
+      if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncPlayback);
+      else if (reducedMotion.addListener) reducedMotion.addListener(syncPlayback);
     })();
   </script>
 </body>
