@@ -94,25 +94,9 @@
     @media(max-width:420px){.competition-document{padding:22px 18px;gap:20px}.competition-actions{grid-template-columns:1fr;gap:9px}.competition-button{min-height:46px;font-size:10px}}
     @media(prefers-reduced-motion:reduce){.competition-card,.competition-button{transition:none}.competition-title,.competition-intro,.competition-hero-bottom,.competition-hero-mark{animation:none!important}.competition-next-card{opacity:1;transform:none;transition:none}}
 
-    /* Single-play cinematic intro */
-    html.intro-lock,html.intro-lock body{overflow:hidden!important}
-    .competition-intro-film{position:fixed;z-index:99999;inset:0;width:100vw;height:100vh;height:100svh;height:100dvh;background:#000;overflow:hidden;opacity:1;visibility:visible;transition:opacity .9s ease,visibility .9s ease}
-    .competition-intro-film.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-    .competition-intro-film video{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 50%;transform:scale(1.18);transform-origin:center center;background:#000}
-    .competition-intro-film[hidden]{display:none}
-    body.intro-pending .site-header,body.intro-pending .competition-page,body.intro-pending [data-include="footer"]{visibility:hidden}
-    body.intro-ready .site-header,body.intro-ready .competition-page,body.intro-ready [data-include="footer"]{visibility:visible}
-    /* Portrait screens: fill the display and crop the sides evenly, with no extra zoom. */
-    @media(max-width:760px){.competition-intro-film{width:100vw;height:100vh;height:100svh;height:100dvh}.competition-intro-film video{object-fit:cover;object-position:50% 50%;transform:none}}
-    @media(orientation:landscape) and (max-height:520px){.competition-intro-film video{object-fit:cover;object-position:50% 50%;transform:none}}
   </style>
 </head>
-<body class="intro-pending">
-  <div class="competition-intro-film" id="competition-intro" aria-label="Competition opening animation">
-    <video id="competition-intro-video" autoplay muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Competition opening animation">
-      <source src="assets/Scene.mp4" type="video/mp4">
-    </video>
-  </div>
+<body class="intro-ready">
   <header class="site-header"><div data-include="navbar"></div></header>
   <main class="competition-page">
     <section class="competition-hero" aria-labelledby="competition-title">
@@ -145,50 +129,6 @@
   <!-- GSAP motion is intentionally loaded on the competition page only. -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script>
-    (() => {
-      const intro = document.getElementById('competition-intro');
-      const video = document.getElementById('competition-intro-video');
-      const root = document.documentElement;
-      const body = document.body;
-      let plays = 0;
-      let finished = false;
-      const revealPage = () => {
-        if (finished) return;
-        finished = true;
-        video.pause();
-        intro.classList.add('is-leaving');
-        body.classList.remove('intro-pending');
-        body.classList.add('intro-ready');
-        root.classList.remove('intro-lock');
-        document.dispatchEvent(new Event('competition:ready'));
-        window.setTimeout(() => { intro.hidden = true; }, 950);
-      };
-      const startIntro = () => {
-        root.classList.add('intro-lock');
-        body.classList.add('intro-pending');
-        video.loop = false;
-        video.controls = false;
-        video.addEventListener('ended', () => {
-          if (finished) return;
-          plays += 1;
-          if (plays >= 1) { revealPage(); return; }
-          try { video.currentTime = 0; } catch (_) {}
-          const nextPlay = video.play();
-          if (nextPlay && typeof nextPlay.catch === 'function') nextPlay.catch(revealPage);
-        });
-        video.addEventListener('error', revealPage, { once:true });
-        const firstPlay = video.play();
-        if (firstPlay && typeof firstPlay.catch === 'function') firstPlay.catch(revealPage);
-      };
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        intro.hidden = true;
-        body.classList.remove('intro-pending');
-        body.classList.add('intro-ready');
-        document.dispatchEvent(new Event('competition:ready'));
-      } else startIntro();
-    })();
-  </script>
   <script>
     (() => {
       const runMotion = () => {
