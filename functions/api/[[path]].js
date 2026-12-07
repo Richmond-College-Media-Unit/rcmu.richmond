@@ -70,7 +70,7 @@ async function handle(request, env) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method.toUpperCase();
 
-  // Verify reCAPTCHA v3 before the browser attempts Firebase sign-in.
+  // Verify reCAPTCHA v3 before Cloudflare administrator sign-in.
   if (path === "/api/recaptcha/verify" && method === "POST") {
     if (!sameOrigin(request)) return fail("Invalid request origin.", 403);
     if (!env.RECAPTCHA_SECRET_KEY) return fail("reCAPTCHA server secret is not configured.", 503);
@@ -221,6 +221,51 @@ async function handle(request, env) {
     if (row?.image_key) await env.MEDIA.delete(row.image_key);
     await env.DB.prepare("DELETE FROM news WHERE id=?").bind(id).run();
     return json({ ok: true });
+  }
+
+
+  // Join RCMU applications are stored only in Cloudflare D1.
+  if (path.startsWith("/api/applications")) {
+    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS applications (
+      id TEXT PRIMARY KEY, full_name TEXT NOT NULL, grade TEXT NOT NULL, index_no TEXT NOT NULL,
+      contact_number TEXT NOT NULL, email TEXT DEFAULT '', status TEXT NOT NULL DEFAULT 'Pending',
+      added_to_members INTEGER NOT NULL DEFAULT 0, member_id TEXT, data_json TEXT NOT NULL DEFAULT '{}',
+      created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+    )`).run();
+    if (path === "/api/applications" && method === "POST") {
+      const body = await readJson(request);
+      const fullName=String(body?.fullName||"").trim(),grade=String(body?.grade||"").trim(),indexNo=String(body?.indexNo||"").trim(),contactNumber=String(body?.contactNumber||"").trim(),email=String(body?.email||"").trim();
+      if(!fullName||fullName.length>120||!grade||!/^([6-9]|1[0-3])$/.test(grade)||!/^\\d{4}$/.test(indexNo)||!contactNumber||contactNumber.length>30||email.length>120)return fail("Please provide valid application details.");
+      const id=uuid(),stamp=now(),data={fullName,grade,indexNo,contactNumber,email,status:"Pending",addedToMembers:false};
+      await env.DB.prepare("INSERT INTO applications (id,full_name,grade,index_no,contact_number,email,status,data_json,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?)").bind(id,fullName,grade,indexNo,contactNumber,email,"Pending",JSON.stringify(data),stamp,stamp).run();
+      return json({ok:true,id},201);
+    }
+    if (path === "/api/applications" && method === "GET") {
+      if(url.searchParams.get("admin")!=="1"||!user)return fail("Administrator sign-in required.",401);
+      const rows=await env.DB.prepare("SELECT * FROM applications ORDER BY created_at DESC").all();
+      return json({items:(rows.results||[]).map(row=>({...JSON.parse(row.data_json||"{}"),id:row.id,fullName:row.full_name,grade:row.grade,indexNo:row.index_no,contactNumber:row.contact_number,email:row.email||"",status:row.status,addedToMembers:!!row.added_to_members,memberId:row.member_id,createdAt:row.created_at,updatedAt:row.updated_at}))});
+    }
+    if(path.startsWith("/api/applications/")){
+      const parts=path.slice("/api/applications/".length).split("/"),id=decodeURIComponent(parts[0]||""),action=parts[1]||"";
+      const denied=await adminOnly();if(denied)return denied;
+      const row=await env.DB.prepare("SELECT * FROM applications WHERE id=?").bind(id).first();
+      if(!row)return fail("Application not found.",404);
+      if(action==="add-to-members"&&method==="POST"){
+        if(row.added_to_members||row.member_id)return fail("This applicant has already been added to Members.",409);
+        const duplicate=await env.DB.prepare("SELECT id FROM members WHERE index_no=? LIMIT 1").bind(row.index_no).first();
+        if(duplicate)return fail("A member with this index number is already in the Members Directory.",409);
+        const memberId="application_"+id;
+        await saveMember(env,memberId,{name:row.full_name,role:"Member",grade:row.grade,indexNo:row.index_no,contactNumber:row.contact_number,sourceApplicationId:id});
+        await env.DB.prepare("UPDATE applications SET status='Accepted',added_to_members=1,member_id=?,updated_at=? WHERE id=?").bind(memberId,now(),id).run();
+        return json({ok:true,memberId});
+      }
+      if(method==="PUT"){
+        const body=await readJson(request),status=String(body?.status||"");
+        if(!["Pending","Reviewed","Accepted","Declined"].includes(status))return fail("Invalid application status.");
+        await env.DB.prepare("UPDATE applications SET status=?,updated_at=? WHERE id=?").bind(status,now(),id).run();return json({ok:true});
+      }
+      if(method==="DELETE"){await env.DB.prepare("DELETE FROM applications WHERE id=?").bind(id).run();return json({ok:true});}
+    }
   }
 
   if (path === "/api/uploads" && method === "POST") {
