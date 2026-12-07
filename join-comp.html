@@ -151,13 +151,11 @@
       const video = document.getElementById('competition-intro-video');
       const root = document.documentElement;
       const body = document.body;
-      const playedKey = 'rcmu-tjmaimc-intro-completed';
       let plays = 0;
       let finished = false;
       const revealPage = () => {
         if (finished) return;
         finished = true;
-        try { sessionStorage.setItem(playedKey, '1'); } catch (_) {}
         video.pause();
         intro.classList.add('is-leaving');
         body.classList.remove('intro-pending');
@@ -183,9 +181,7 @@
         const firstPlay = video.play();
         if (firstPlay && typeof firstPlay.catch === 'function') firstPlay.catch(revealPage);
       };
-      let completed = false;
-      try { completed = sessionStorage.getItem(playedKey) === '1'; } catch (_) {}
-      if (completed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         intro.hidden = true;
         body.classList.remove('intro-pending');
         body.classList.add('intro-ready');
