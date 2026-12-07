@@ -17,17 +17,12 @@
     .competition-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 76% 43%,rgba(39,105,164,.23),transparent 38%),linear-gradient(90deg,rgba(2,9,27,.12),transparent 70%),linear-gradient(0deg,rgba(1,6,21,.7),transparent 65%)}
     .competition-particles{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none;opacity:.72}
     .competition-hero-inner{perspective:1000px}
-    .competition-title{transform-origin:left center;text-shadow:0 10px 42px rgba(0,0,0,.3);animation:competition-title-cinematic 1.35s cubic-bezier(.16,1,.3,1) both .12s}
-    @keyframes competition-title-cinematic{0%{opacity:0;transform:translate3d(0,46px,-90px) rotateX(18deg) scale(.94);filter:blur(9px);clip-path:inset(0 0 100% 0)}65%{filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0);clip-path:inset(0 0 0 0)}}
+    .competition-title{transform-origin:left center;text-shadow:0 10px 42px rgba(0,0,0,.3)}
     .competition-hero-mark img{animation:competition-logo-float 7s ease-in-out infinite;filter:drop-shadow(0 18px 42px rgba(0,0,0,.38)) drop-shadow(0 0 28px rgba(115,174,230,.15))}
-    @keyframes competition-logo-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}35%{opacity:1}68%,100%{transform:translateX(65%) skewX(-12deg);opacity:0}}
+    @keyframes competition-logo-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}
     @keyframes competition-title-reveal{from{opacity:0;transform:translate3d(0,42px,0);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translate3d(0,0,0);clip-path:inset(0 0 0 0)}}
     @keyframes competition-copy-reveal{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
     @keyframes competition-mark-arrive{0%{opacity:0;transform:translate(24px,-46%) scale(.86) rotate(-7deg)}100%{opacity:1;transform:translate(0,-50%) scale(1) rotate(0)}}
-    .competition-title{animation:competition-title-reveal 1.15s cubic-bezier(.2,.75,.2,1) both;animation-delay:.12s}
-    .competition-intro{animation:competition-copy-reveal .9s ease both;animation-delay:.55s}
-    .competition-hero-bottom{animation:competition-copy-reveal .8s ease both;animation-delay:.78s}
-    .competition-hero-mark{animation:competition-mark-arrive 1.25s cubic-bezier(.2,.75,.2,1) both .2s}
     .competition-next-card{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.75,.2,1)}
     .competition-next-card.is-visible{opacity:1;transform:translateY(0)}
     .competition-hero-mark{position:absolute;z-index:0;right:10%;top:50%;width:clamp(170px,23vw,300px);aspect-ratio:1;transform:translateY(-50%);display:grid;place-items:center;pointer-events:none}.competition-hero-mark img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 45px rgba(0,0,0,.3))}
@@ -141,6 +136,9 @@
   <div data-include="footer"></div>
   <script src="assets/js/navigation.js"></script>
   <script src="assets/js/main.js"></script>
+  <!-- GSAP motion is intentionally loaded on the competition page only. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script>
     (() => {
       const intro = document.getElementById('competition-intro');
@@ -159,6 +157,7 @@
         body.classList.remove('intro-pending');
         body.classList.add('intro-ready');
         root.classList.remove('intro-lock');
+        document.dispatchEvent(new Event('competition:ready'));
         window.setTimeout(() => { intro.hidden = true; }, 950);
       };
       const startIntro = () => {
@@ -184,7 +183,40 @@
         intro.hidden = true;
         body.classList.remove('intro-pending');
         body.classList.add('intro-ready');
+        document.dispatchEvent(new Event('competition:ready'));
       } else startIntro();
+    })();
+  </script>
+  <script>
+    (() => {
+      const runMotion = () => {
+        if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const gsap = window.gsap;
+        if (gsap.registerPlugin && window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
+        const hero = document.querySelector('.competition-hero');
+        if (!hero || hero.dataset.motionPlayed === 'true') return;
+        hero.dataset.motionPlayed = 'true';
+        const eyebrow = hero.querySelector('.competition-eyebrow');
+        const title = hero.querySelector('.competition-title');
+        const copy = hero.querySelector('.competition-intro');
+        const bottom = hero.querySelector('.competition-hero-bottom');
+        const mark = hero.querySelector('.competition-hero-mark');
+        gsap.set([eyebrow,title,copy,bottom,mark].filter(Boolean), {willChange:'transform,opacity'});
+        const timeline = gsap.timeline({defaults:{ease:'power3.out'}});
+        if (eyebrow) timeline.fromTo(eyebrow,{y:18,autoAlpha:0},{y:0,autoAlpha:1,duration:.65},0);
+        if (mark) timeline.fromTo(mark,{x:70,yPercent:-50,rotationY:24,scale:.78,autoAlpha:0},{x:0,yPercent:-50,rotationY:0,scale:1,autoAlpha:1,duration:1.15,ease:'expo.out'},.08);
+        if (title) timeline.fromTo(title,{y:58,rotationX:16,scale:.94,filter:'blur(10px)',autoAlpha:0},{y:0,rotationX:0,scale:1,filter:'blur(0px)',autoAlpha:1,duration:1.05,ease:'power4.out'},.18);
+        if (copy) timeline.fromTo(copy,{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.75},.62);
+        if (bottom) timeline.fromTo(bottom,{y:18,autoAlpha:0},{y:0,autoAlpha:1,duration:.65},.82);
+        const nextCard = document.querySelector('.competition-next-card');
+        if (nextCard && window.ScrollTrigger) {
+          gsap.fromTo(nextCard,{y:54,autoAlpha:0},{y:0,autoAlpha:1,duration:1,ease:'power3.out',scrollTrigger:{trigger:nextCard,start:'top 88%',once:true}});
+        }
+      };
+      document.addEventListener('competition:ready', runMotion, {once:true});
+      window.addEventListener('load', () => {
+        if (document.body.classList.contains('intro-ready')) runMotion();
+      }, {once:true});
     })();
   </script>
   <script>
