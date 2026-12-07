@@ -65,6 +65,22 @@ async function saveNews(env, id, data) {
   const imageUrl = data.imageUrl || existing?.legacy_image_url || null;
   await env.DB.prepare(`INSERT INTO news (id,headline,publish_date,link,description,published,image_key,legacy_image_url,data_json,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET headline=excluded.headline,publish_date=excluded.publish_date,link=excluded.link,description=excluded.description,published=excluded.published,image_key=excluded.image_key,legacy_image_url=excluded.legacy_image_url,data_json=excluded.data_json,updated_at=excluded.updated_at`).bind(id, String(data.headline || merged.headline || "").trim(), data.date || merged.date || null, data.link || "", data.description || "", data.published ? 1 : 0, imageKey, imageUrl, JSON.stringify(merged), existing?.created_at || stamp, stamp).run();
 }
+
+async function ensureSchema(env) {
+  const statements = [
+    `CREATE TABLE IF NOT EXISTS admin_users (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, password_salt TEXT NOT NULL, password_iterations INTEGER NOT NULL DEFAULT 310000, role TEXT NOT NULL DEFAULT 'admin', active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`,
+    `CREATE TABLE IF NOT EXISTS admin_sessions (id TEXT PRIMARY KEY, admin_user_id TEXT NOT NULL, token_hash TEXT NOT NULL UNIQUE, expires_at TEXT NOT NULL, created_at TEXT NOT NULL, FOREIGN KEY(admin_user_id) REFERENCES admin_users(id) ON DELETE CASCADE)`,
+    `CREATE TABLE IF NOT EXISTS members (id TEXT PRIMARY KEY, name TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'Member', grade TEXT DEFAULT '', index_no TEXT DEFAULT '', order_index INTEGER, data_json TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`,
+    `CREATE TABLE IF NOT EXISTS news (id TEXT PRIMARY KEY, headline TEXT NOT NULL, publish_date TEXT, link TEXT DEFAULT '', description TEXT DEFAULT '', published INTEGER NOT NULL DEFAULT 0, image_key TEXT, legacy_image_url TEXT, data_json TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`,
+    `CREATE TABLE IF NOT EXISTS migration_log (id INTEGER PRIMARY KEY AUTOINCREMENT, source TEXT NOT NULL, record_type TEXT NOT NULL, record_count INTEGER NOT NULL DEFAULT 0, completed_at TEXT NOT NULL, notes TEXT DEFAULT '')`,
+    `CREATE TABLE IF NOT EXISTS applications (id TEXT PRIMARY KEY, full_name TEXT NOT NULL, grade TEXT NOT NULL, index_no TEXT NOT NULL, contact_number TEXT NOT NULL, email TEXT DEFAULT '', status TEXT NOT NULL DEFAULT 'Pending', added_to_members INTEGER NOT NULL DEFAULT 0, member_id TEXT, data_json TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`,
+    `CREATE INDEX IF NOT EXISTS idx_admin_sessions_token_expiry ON admin_sessions(token_hash, expires_at)`,
+    `CREATE INDEX IF NOT EXISTS idx_members_index_no ON members(index_no)`,
+    `CREATE INDEX IF NOT EXISTS idx_applications_created_at ON applications(created_at)`
+  ];
+  for (const sql of statements) await env.DB.prepare(sql).run();
+}
+
 async function handle(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
@@ -96,6 +112,7 @@ async function handle(request, env) {
   }
 
   if (!env.DB || !env.MEDIA) return fail("Cloudflare D1 or R2 binding is missing. Configure DB and MEDIA.", 503);
+  try { await ensureSchema(env); } catch (error) { console.error("RCMU D1 schema error:", error); return fail("Cloudflare D1 tables could not be initialized. Check the DB binding and database permissions.", 503); }
   if (!["GET", "HEAD", "OPTIONS"].includes(method) && !sameOrigin(request)) return fail("Invalid request origin.", 403);
 
   if (path === "/api/health" && method === "GET") {
