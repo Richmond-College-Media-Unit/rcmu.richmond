@@ -768,6 +768,13 @@ body.release-notice-open{overflow:hidden}
 .rcmu-footer .footer-brand strong{font:850 22px/1 'HONOR Sans',sans-serif;letter-spacing:.16em;color:#fff}
 .rcmu-footer .footer-brand small{font-size:9px;font-weight:750;letter-spacing:.12em;color:#a9d3ff}
 .footer-description{max-width:330px;margin:22px 0 18px;color:#b5c7de;font-size:13px;line-height:1.85}
+.footer-social{margin-top:22px}
+.footer-social-title{display:block;margin-bottom:11px;color:#a9d3ff;font-size:9px;font-weight:850;letter-spacing:.19em}
+.footer-social-links{display:flex;flex-wrap:wrap;gap:8px}
+.footer-social-links a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border:1px solid rgba(169,211,255,.24);border-radius:999px;background:rgba(169,211,255,.06);color:#dceaff;font-size:10px;font-weight:750;text-decoration:none;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.footer-social-links a:hover{background:rgba(169,211,255,.14);border-color:#a9d3ff;color:#fff}
+.footer-social-links a:focus-visible{outline:2px solid #a9d3ff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.footer-social-links a{transition:none}}
 .rcmu-footer .footer-tagline{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-left:3px solid #84243f;color:#c8e3ff;font-size:9px;font-weight:850;letter-spacing:.19em}
 .footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
 .footer-column h2{margin:5px 0 8px;color:#a9d3ff;font-size:10px;font-weight:850;letter-spacing:.19em}
