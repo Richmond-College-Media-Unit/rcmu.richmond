@@ -16,9 +16,9 @@ const optionalModules=await Promise.race([
  Promise.allSettled([import("three"),import("gsap"),import("gsap/ScrollTrigger")]),
  new Promise(resolve=>setTimeout(()=>resolve([]),3500))
 ]);
-if(optionalModules[0].status==="fulfilled") THREE=optionalModules[0].value;
-if(optionalModules[1].status==="fulfilled") gsap=optionalModules[1].value.gsap||optionalModules[1].value.default?.gsap||optionalModules[1].value.default;
-if(optionalModules[2].status==="fulfilled") ScrollTrigger=optionalModules[2].value.ScrollTrigger||optionalModules[2].value.default;
+if(optionalModules[0]?.status==="fulfilled") THREE=optionalModules[0].value;
+if(optionalModules[1]?.status==="fulfilled") gsap=optionalModules[1].value.gsap||optionalModules[1].value.default?.gsap||optionalModules[1].value.default;
+if(optionalModules[2]?.status==="fulfilled") ScrollTrigger=optionalModules[2].value.ScrollTrigger||optionalModules[2].value.default;
 if(gsap&&ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 const html=htm.bind(React.createElement);
 const years=[
