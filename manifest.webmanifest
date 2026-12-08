@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Richmond College Media Unit",
+  "short_name": "RCMU",
+  "description": "Official website of the Richmond College Media Unit, Sri Lanka.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#010615",
+  "theme_color": "#02091b",
+  "icons": [
+    {
+      "src": "/assets/icons/logowhite-02.png",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
