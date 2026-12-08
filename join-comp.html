@@ -92,7 +92,6 @@
       .competition-end-inner{flex-direction:column;gap:8px}
     }
     @media(max-width:420px){.competition-document{padding:22px 18px;gap:20px}.competition-actions{grid-template-columns:1fr;gap:9px}.competition-button{min-height:46px;font-size:10px}}
-    @media(prefers-reduced-motion:reduce){.competition-card,.competition-button{transition:none}.competition-title,.competition-intro,.competition-hero-bottom,.competition-hero-mark{animation:none!important}.competition-next-card{opacity:1;transform:none;transition:none}}
 
   </style>
 </head>
@@ -132,7 +131,7 @@
   <script>
     (() => {
       const runMotion = () => {
-        if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!window.gsap) return;
         const gsap = window.gsap;
         if (gsap.registerPlugin && window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
         const hero = document.querySelector('.competition-hero');
@@ -165,7 +164,7 @@
     (() => {
       const canvas = document.querySelector('.competition-particles');
       const hero = document.querySelector('.competition-hero');
-      if (canvas && hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (canvas && hero) {
         const ctx = canvas.getContext('2d');
         let width = 0, height = 0, frame = 0, particles = [];
         const resize = () => {
@@ -193,11 +192,11 @@
         };
         resize(); draw();
         window.addEventListener('resize',resize,{passive:true});
-        document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);}else if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){cancelAnimationFrame(frame);draw();}});
+        document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);}else{cancelAnimationFrame(frame);draw();}});
       }
       const card = document.querySelector('.competition-next-card');
       if (!card) return;
-      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!('IntersectionObserver' in window)) {
         card.classList.add('is-visible');
         return;
       }
