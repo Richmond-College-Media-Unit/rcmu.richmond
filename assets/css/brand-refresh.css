@@ -160,7 +160,7 @@ input,select,textarea{accent-color:#a83250}
 .rcmu-work-read span{color:#b94b68;font-size:14px}
 @media(max-width:900px){.rcmu-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rcmu-work-card:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.rcmu-work-card:last-child .rcmu-work-photo{height:100%;min-height:220px;aspect-ratio:auto}}
 @media(max-width:600px){.rcmu-work{padding:56px 16px}.rcmu-work-heading{align-items:flex-start;gap:12px}.rcmu-work-heading h2{font-size:34px}.rcmu-work-heading>a{margin-top:20px;font-size:8px}.rcmu-work-grid{grid-template-columns:1fr;gap:14px}.rcmu-work-card:last-child{display:flex;grid-column:auto}.rcmu-work-card:last-child .rcmu-work-photo{height:auto;min-height:0;aspect-ratio:16/9}.rcmu-work-body{padding:17px 18px 19px}.rcmu-work-body h3{font-size:19px}}
-@media(prefers-reduced-motion:reduce){.rcmu-work-card,.rcmu-work-photo img,.rcmu-work-heading>a,.rcmu-work-read{transition:none}}
+
 
 
 /* RCMU AI-inspired design system — shared interior pages only.
@@ -257,10 +257,7 @@ body{background-image:radial-gradient(ellipse at 8% 18%,rgba(20,88,212,.10),tran
   :where(.about-main,.members-page,.committee-page,.admin-page,.error-page,.eagle-page) :where(article,.card,.feature-card,.member-card,.committee-card,.about-card,.info-card,.stat-card,.achievement-card,.admin-card,.panel,.content-card){border-radius:20px}
   :where(body) button:not(.hero button),:where(body) .btn:not(.hero .btn),:where(body) a.button:not(.hero a),:where(body) a[class*="btn"]:not(.hero a){min-height:46px}
 }
-@media(prefers-reduced-motion:reduce){
-  :where(.about-main,.members-page,.committee-page,.admin-page,.error-page,.eagle-page) *,
-  :where(body) button:not(.hero button){transition:none!important}
-}
+
 
 
 /* Pre-release announcement */
@@ -277,7 +274,7 @@ body{background-image:radial-gradient(ellipse at 8% 18%,rgba(20,88,212,.10),tran
 .release-notice__continue:hover{transform:translateY(-2px);filter:brightness(1.12)}
 .release-notice__continue:focus-visible{outline:3px solid #a9d3ff;outline-offset:4px}
 body.release-notice-open{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.release-notice,.release-notice__panel,.release-notice__continue{transition:none}}
+
 
 
 /* Rounded premium CTA buttons for the three homepage story cards */
@@ -335,9 +332,7 @@ body.release-notice-open{overflow:hidden}
 @media(max-width:600px){
   .rcmu-work .rcmu-work-read{min-height:44px;padding-inline:18px;font-size:9px}
 }
-@media(prefers-reduced-motion:reduce){
-  .rcmu-work .rcmu-work-read,.rcmu-work .rcmu-work-read span{transition:none}
-}
+
 
 
 /* Keep homepage story-card actions aligned along one shared baseline */
@@ -440,10 +435,7 @@ body.release-notice-open{overflow:hidden}
     font-size:10px;
   }
 }
-@media(prefers-reduced-motion:reduce){
-  :where(body) button:not(.hero button):not(.dashboard-main-card):not(.nav-toggle):not(.slide-dot),
-  :where(body) .btn,:where(body) a.button,:where(body) a[class*="btn"]{transition:none}
-}
+
 
 
 /* Unified RCMU pill-button system — applied consistently across the site */
@@ -513,16 +505,7 @@ body.release-notice-open{overflow:hidden}
     padding:10px 17px;
   }
 }
-@media(prefers-reduced-motion:reduce){
-  :where(body) button:not(.hero button),
-  :where(body) input[type="button"],
-  :where(body) input[type="submit"],
-  :where(body) input[type="reset"],
-  :where(body) .btn,
-  :where(body) a.button,
-  :where(body) a[class*="btn"],
-  :where(body) [role="button"]{transition:none}
-}
+
 
 
 /* Final CTA UX polish: clean labels, clear interaction and accessible targets */
@@ -603,7 +586,7 @@ body.release-notice-open{overflow:hidden}
 .home-about-link:active{transform:scale(.97)}
 .home-about-link:focus-visible{outline:2px solid #b9d9fa;outline-offset:4px}
 @media(max-width:600px){.home-about{padding:48px 18px}.home-about-inner{grid-template-columns:1fr;gap:19px;padding:22px;border-radius:21px}.home-about-mark{width:94px;margin:auto;border-radius:18px}.home-about-copy{text-align:center}.home-about-copy p{margin-inline:auto}.home-about-link{width:100%;min-height:46px}}
-@media(prefers-reduced-motion:reduce){.home-about-link{transition:none}}
+
 
 
 /* AI-inspired About preview: glass surface, ambient neural glow and precision details */
@@ -623,7 +606,7 @@ body.release-notice-open{overflow:hidden}
 @keyframes home-about-orbit{to{transform:rotate(360deg)}}
 @keyframes home-about-scan{0%,15%{left:-45%}65%,100%{left:125%}}
 @media(max-width:600px){.home-about-inner{grid-template-columns:1fr;gap:20px}.home-about-mark{width:112px;margin:auto}.home-about-copy h2{margin-top:10px}}
-@media(prefers-reduced-motion:reduce){.home-about-inner:before,.home-about-mark:after{animation:none}}
+
 
 
 /* Thissa Jayawardhane Memorial competition feature card */
@@ -634,7 +617,7 @@ body.release-notice-open{overflow:hidden}
 .rcmu-memorial-orbit{position:absolute;z-index:0;width:48%;aspect-ratio:1;border:1px dashed rgba(169,211,255,.28);border-radius:50%;animation:rcmu-memorial-spin 34s linear infinite}
 .rcmu-memorial-tag{position:absolute;z-index:2;bottom:15px;left:50%;transform:translateX(-50%);padding:7px 12px;border:1px solid rgba(169,211,255,.25);border-radius:999px;background:rgba(3,12,29,.7);color:#c7e2ff;font-size:8px;font-weight:850;letter-spacing:.16em;white-space:nowrap}
 @keyframes rcmu-memorial-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.rcmu-memorial-orbit{animation:none}.rcmu-memorial-photo img{transition:none}}
+
 
 /* Thissa Jayawardhane Memorial competition card */
 .home-feature-background{position:relative;isolation:isolate;background:linear-gradient(105deg,rgba(3,10,27,.88) 0%,rgba(5,18,43,.76) 52%,rgba(5,15,35,.72) 100%),url('../360_F_824959385_mtUKHj3rfUgTWHXmAYgzEb31JvSXkT1e%20(1).jpg') center center/cover no-repeat}.thissa-join{position:relative;isolation:isolate;padding:34px 6%;overflow:hidden;background:transparent}
@@ -647,7 +630,7 @@ body.release-notice-open{overflow:hidden}
 .thissa-join-link[aria-disabled="true"]{cursor:default;opacity:.78}
 .thissa-join-link:hover{color:#fff;filter:brightness(1.08);box-shadow:0 14px 32px rgba(4,12,30,.34)}
 @media(max-width:600px){.thissa-join{padding:28px 18px}.thissa-join-inner{flex-direction:column;align-items:stretch;gap:20px;padding:22px;border-radius:21px;text-align:center}.thissa-join-link{width:100%}}
-@media(prefers-reduced-motion:reduce){.thissa-join-link{transition:none}}
+
 
 /* Mobile footer — compact, balanced and touch-friendly */
 @media(max-width:760px){
@@ -719,7 +702,7 @@ body.release-notice-open{overflow:hidden}
 .home-publications-link:hover{color:#fff;filter:brightness(1.1);box-shadow:0 14px 32px rgba(4,12,30,.36),0 0 24px rgba(91,157,255,.18)}
 .home-publications-link:focus-visible{outline:2px solid #b9d9fa;outline-offset:4px}
 @media(max-width:600px){.home-publications{padding:38px 18px}.home-publications-inner{flex-direction:column;align-items:stretch;gap:20px;padding:23px;border-radius:21px;text-align:center}.home-publications-link{width:100%;box-sizing:border-box;min-height:46px}}
-@media(prefers-reduced-motion:reduce){.home-publications-link{transition:none}}
+
 
 
 /* Distinct heritage-inspired background for C.W.W. Kannangara Day */
@@ -774,14 +757,14 @@ body.release-notice-open{overflow:hidden}
 .footer-social-icons svg .icon-fill{fill:currentColor;stroke:none}
 .footer-social-icons a:hover{transform:translateY(-2px);border-color:#a9d3ff;background:rgba(169,211,255,.16);color:#fff}
 .footer-social-icons a:focus-visible{outline:2px solid #a9d3ff;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.footer-social-icons a{transition:none}.footer-social-icons a:hover{transform:none}}
+
 .footer-social{margin-top:22px}
 .footer-social-title{display:block;margin-bottom:11px;color:#a9d3ff;font-size:9px;font-weight:850;letter-spacing:.19em}
 .footer-social-links{display:flex;flex-wrap:wrap;gap:8px}
 .footer-social-links a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border:1px solid rgba(169,211,255,.24);border-radius:999px;background:rgba(169,211,255,.06);color:#dceaff;font-size:10px;font-weight:750;text-decoration:none;transition:background .18s ease,border-color .18s ease,color .18s ease}
 .footer-social-links a:hover{background:rgba(169,211,255,.14);border-color:#a9d3ff;color:#fff}
 .footer-social-links a:focus-visible{outline:2px solid #a9d3ff;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.footer-social-links a{transition:none}}
+
 .rcmu-footer .footer-tagline{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-left:3px solid #84243f;color:#c8e3ff;font-size:9px;font-weight:850;letter-spacing:.19em}
 .footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
 .footer-column h2{margin:5px 0 8px;color:#a9d3ff;font-size:10px;font-weight:850;letter-spacing:.19em}
@@ -794,7 +777,7 @@ body.release-notice-open{overflow:hidden}
 .rcmu-footer .footer-credit a strong{color:#fff;font-weight:800}
 @media(max-width:850px){.footer-main{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.footer-identity{grid-column:1/-1;max-width:520px}}
 @media(max-width:560px){.rcmu-footer{padding:42px 20px calc(22px + env(safe-area-inset-bottom,0px))}.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px;padding-bottom:34px}.footer-identity{grid-column:1/-1}.footer-description{max-width:360px;margin:17px 0 14px}.footer-column{gap:12px}.footer-column h2{font-size:9px;margin-bottom:5px}.footer-column a{font-size:12px}.footer-wordmark{font-size:clamp(70px,22vw,116px);padding-bottom:15px}.footer-bottom{align-items:flex-start;flex-direction:column;gap:7px;padding-top:15px;font-size:10px}}
-@media(prefers-reduced-motion:reduce){.footer-column a{transition:none}}
+
 
 
 /* Discreet Admin Area link beneath the RCMU footer wordmark */
@@ -805,7 +788,7 @@ body.release-notice-open{overflow:hidden}
 .footer-admin-indicator{width:6px;height:6px;border-radius:50%;background:#84243f;box-shadow:0 0 0 3px rgba(132,36,63,.18)}
 .footer-admin-arrow{font-size:13px;line-height:1}
 @media(max-width:560px){.footer-admin-row{justify-content:flex-start;padding-top:13px}.footer-admin-link{min-height:40px}}
-@media(prefers-reduced-motion:reduce){.footer-admin-link{transition:none}}
+
 
 
 /* Site-wide typography: Plus Jakarta Sans for Latin text; HONOR Sans remains a fallback for Sinhala glyphs. */
