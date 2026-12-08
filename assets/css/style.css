@@ -362,7 +362,7 @@ html,body,body *:not(svg):not(svg *){font-family:'HONOR Sans',sans-serif!importa
 .what-we-do-foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:18px;padding-top:18px;border-top:1px solid #d5deea;color:#718198;font-size:9px;font-weight:800;letter-spacing:.14em}
 @media(max-width:820px){.what-we-do-inner{grid-template-columns:1fr;row-gap:38px}.what-we-do-intro{max-width:620px}.what-we-do-intro h2{font-size:clamp(40px,8vw,60px)}.what-we-do-foot{grid-column:auto}}
 @media(max-width:560px){.what-we-do{padding:68px 20px}.what-we-do-inner{row-gap:34px}.what-we-do-intro h2{margin:18px 0 16px;font-size:clamp(38px,10vw,49px)}.what-we-do-intro>p{font-size:14px}.what-we-do-link{font-size:9px;gap:12px;margin-top:26px}.what-we-do-item{grid-template-columns:30px minmax(0,1fr) 18px;gap:10px;padding:21px 0}.what-we-do-copy h3{font-size:18px}.what-we-do-copy p{font-size:12px}.what-we-do-foot{flex-direction:column;gap:8px;font-size:8px}}
-@media(prefers-reduced-motion:reduce){.what-we-do-item,.what-we-do-arrow,.what-we-do-link{transition:none}}
+
 
 
 /* What We Do — RCMU documentary editorial gallery */
@@ -393,7 +393,7 @@ html,body,body *:not(svg):not(svg *){font-family:'HONOR Sans',sans-serif!importa
 .what-we-do-foot{display:flex;justify-content:space-between;gap:16px;margin-top:35px;padding-top:17px;border-top:1px solid #d5deea;color:#718198;font-size:9px;font-weight:800;letter-spacing:.14em}
 @media(max-width:760px){.what-we-do{padding:70px 20px}.what-we-do-heading{margin-bottom:34px}.what-we-do-heading h2{font-size:clamp(37px,8vw,52px)}.what-we-do-heading>p{font-size:14px}.what-we-do-grid{gap:15px}.what-we-do-card-copy{padding:20px}.what-we-do-foot{font-size:8px}}
 @media(max-width:560px){.what-we-do-grid{grid-template-columns:1fr;gap:17px}.what-we-do-photo{aspect-ratio:16/9}.what-we-do-card-copy h3{font-size:21px}.what-we-do-foot{flex-direction:column;gap:8px}.what-we-do-eyebrow{font-size:8px;letter-spacing:.14em}}
-@media(prefers-reduced-motion:reduce){.what-we-do-card,.what-we-do-photo img,.what-we-do-link{transition:none}}
+
 
 
 /* WHAT WE DO — complete midnight editorial redesign */
@@ -441,7 +441,7 @@ html,body,body *:not(svg):not(svg *){font-family:'HONOR Sans',sans-serif!importa
 .what-we-do-footer a b{padding-left:7px;color:#72adff}
 @media(max-width:900px){.what-we-do-header{grid-template-columns:1fr;gap:20px}.what-we-do-intro{justify-self:start}.what-we-do-layout{grid-template-columns:1fr}.what-we-do-feature .what-we-do-image{min-height:300px;aspect-ratio:16/8}.what-we-do-side{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.what-we-do{padding:65px 16px}.what-we-do-header{margin-bottom:30px}.what-we-do-header h2{font-size:clamp(39px,10vw,54px)}.what-we-do-eyebrow{font-size:8px;letter-spacing:.14em}.what-we-do-intro p{font-size:13px}.what-we-do-side{grid-template-columns:1fr;gap:13px}.what-we-do-side .what-we-do-card:nth-child(3){grid-column:auto;display:flex;flex-direction:column}.what-we-do-side .what-we-do-card:nth-child(3) .what-we-do-image{min-height:0;aspect-ratio:16/8.5}.what-we-do-side .what-we-do-card:nth-child(3) .what-we-do-card-body{padding:20px 22px 23px}.what-we-do-side .what-we-do-card:nth-child(4) .what-we-do-image,.what-we-do-side .what-we-do-card:nth-child(5) .what-we-do-image{aspect-ratio:16/8.5}.what-we-do-feature .what-we-do-image{min-height:230px}.what-we-do-feature .what-we-do-card-body{padding:22px}.what-we-do-footer{align-items:flex-start;flex-direction:column;gap:10px;font-size:7px}}
-@media(prefers-reduced-motion:reduce){.what-we-do-card,.what-we-do-image img,.what-we-do-link{transition:none}}
+
 
 
 /* What We Do — dark college-news editorial cards */
@@ -471,4 +471,4 @@ html,body,body *:not(svg):not(svg *){font-family:'HONOR Sans',sans-serif!importa
 .what-we-do-read span{font-size:14px;color:#80b6ff}
 @media(max-width:900px){.what-we-do-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.what-we-do-news-card:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.what-we-do-news-card:last-child .what-we-do-news-image{height:100%;min-height:220px;aspect-ratio:auto}}
 @media(max-width:600px){.what-we-do{padding:58px 16px}.what-we-do-heading{align-items:flex-start;margin-bottom:22px}.what-we-do-heading h2{font-size:34px}.what-we-do-view{margin-top:22px;font-size:8px}.what-we-do-news-grid{grid-template-columns:1fr;gap:15px}.what-we-do-news-card:last-child{display:flex;grid-column:auto}.what-we-do-news-card:last-child .what-we-do-news-image{height:auto;min-height:0;aspect-ratio:16/9}.what-we-do-news-content{padding:18px}.what-we-do-news-content h3{font-size:19px}}
-@media(prefers-reduced-motion:reduce){.what-we-do-news-card,.what-we-do-news-image img,.what-we-do-view,.what-we-do-read{transition:none}}
+
