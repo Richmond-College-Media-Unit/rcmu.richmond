@@ -61,7 +61,6 @@
     .eagle-meta-pill svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:#b9d9fa;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
     .eagle-meta-pill:hover{color:#b9d9fa}
     @media(max-width:540px){.eagle-hero-meta{gap:9px;margin-top:23px}.eagle-hero-meta .eagle-meta-pill{min-height:41px;padding:9px 13px;font-size:9px;letter-spacing:.07em}}
-    @media(prefers-reduced-motion:reduce){.eagle-meta-pill{transition:none!important}}
 
     /* Event photography layout: preserve the full panoramic stage image */
     .eagle-feature-wide{align-self:start;border-radius:16px}
@@ -112,10 +111,10 @@
     @keyframes eagle-video-drift{from{transform:scale(1.035) translate3d(-.5%,0,0)}to{transform:scale(1.09) translate3d(.5%,0,0)}}
     @keyframes eagle-scan{0%{left:-35%}70%,100%{left:110%}}
     @media(max-width:800px){.eagle-gallery-section{grid-template-columns:1fr;gap:24px}.eagle-gallery-visual,.eagle-gallery-visual img{min-height:230px}}
-    @media(prefers-reduced-motion:reduce){.eagle-hero:before,.eagle-hero-video,.eagle-overline,.eagle-hero h1,.eagle-hero-sub,.eagle-hero-meta,.eagle-divider:after{animation:none!important}[data-reveal]{opacity:1;transform:none;transition:none}.eagle-award-card,.eagle-feature-image img,.eagle-gallery-visual img{transition:none}}
+
     @media(max-width:800px){.eagle-hero{height:86svh;min-height:610px}.eagle-hero-content{padding:150px 24px 70px}.eagle-intro{grid-template-columns:1fr}.eagle-feature-image{max-width:560px}.eagle-feature-image img{aspect-ratio:16/9}.eagle-awards-grid{grid-template-columns:1fr 1fr}.eagle-results-head{display:block}.eagle-results-head p{margin-top:12px}}
     @media(max-width:540px){.eagle-hero{height:82svh;min-height:570px}.eagle-hero-video{object-position:57% center}.eagle-hero-shade{background:linear-gradient(90deg,rgba(2,8,22,.78),rgba(3,12,29,.42)),linear-gradient(0deg,rgba(2,7,19,.97),rgba(2,8,22,.18) 75%)}.eagle-hero-content{padding:130px 20px 56px}.eagle-hero h1{font-size:clamp(39px,12vw,58px)}.eagle-content{width:calc(100% - 36px);padding:56px 0 72px}.eagle-awards-grid,.eagle-committee{grid-template-columns:1fr}.eagle-award-card{min-height:0}.eagle-source{align-items:flex-start;flex-direction:column}.eagle-source a{width:100%;text-align:center}.eagle-committee-row{font-size:11px}}
-    @media(prefers-reduced-motion:reduce){.eagle-hero-video{display:none}}
+
     /* Center the hero content and keep the event details removed */
     .eagle-hero{align-items:center}
     .eagle-hero-content{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:150px;padding-bottom:70px}
@@ -224,7 +223,7 @@
     (() => {
       const revealItems = document.querySelectorAll('.eagle-intro, .eagle-results-head, .eagle-award-card, #eagle-committee-title, .eagle-committee, .eagle-gallery-section, .eagle-source');
       revealItems.forEach((item) => item.setAttribute('data-reveal', ''));
-      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!('IntersectionObserver' in window)) {
         revealItems.forEach((item) => item.classList.add('is-visible'));
         return;
       }
