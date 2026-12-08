@@ -13,8 +13,7 @@ async function handle(request, env) {
   const url = new URL(request.url);
   const method = request.method.toUpperCase();
 
-  // Firebase remains the application database and authentication provider.
-  // This Pages Function only verifies the reCAPTCHA token using the server secret.
+  // Verify the reCAPTCHA token using the server secret.
   if (url.pathname !== "/api/recaptcha/verify" || method !== "POST") {
     return fail("Not found.", 404);
   }
