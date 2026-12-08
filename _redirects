@@ -1,0 +1,8 @@
+# Return the site's custom 404 page for routes that were intentionally removed.
+/admin /404.html 404
+/admin/ /404.html 404
+/admin/* /404.html 404
+/report.html /404.html 404
+/members.html /404.html 404
+/join-rcmu.html /404.html 404
+/achievements.html /404.html 404
