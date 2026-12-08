@@ -2,7 +2,7 @@
 @keyframes rcmu-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @keyframes rcmu-glow{0%,100%{box-shadow:0 0 0 rgba(42,119,255,0)}50%{box-shadow:0 0 28px rgba(42,119,255,.16)}}
 .feature-card{animation:rcmu-glow 7s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
 
 /* Homepage motion polish — subtle, lightweight effects */
 .hero{
@@ -79,13 +79,7 @@
   .hero-logos .hero-logo{animation-duration:6.5s}
   .hero-content::after{margin-top:17px}
 }
-@media(prefers-reduced-motion:reduce){
-  .hero::after,.hero-logos .hero-logo,.hero-kicker,.hero h1.hero-slogan,
-  .hero-content::after,.hero-slide.active{
-    animation:none!important;
-    will-change:auto;
-  }
-}
+
 
 
 /* Refined cinematic hero finish — subtle lighting and fine texture only.
@@ -134,10 +128,4 @@
   .hero::after{animation-duration:34s;opacity:.48}
   .hero-shade::after{opacity:.025}
 }
-@media(prefers-reduced-motion:reduce){
-  .hero::after,.hero-logos .hero-logo,.hero-kicker,.hero h1.hero-slogan,
-  .hero-content::after,.hero-slide.active{
-    animation:none!important;
-    will-change:auto;
-  }
-}
+
