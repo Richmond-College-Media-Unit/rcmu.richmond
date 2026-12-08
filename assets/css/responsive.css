@@ -109,10 +109,7 @@ button,a,input,select,textarea{touch-action:manipulation}
   .hero h1.hero-slogan{font-size:22px}
   .admin-page{padding-inline:14px}
 }
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-}
+
 
 /* Mobile homepage hero hierarchy inspired by mcdssc.lk:
    make the institution identity the primary headline and the slogan secondary. */
