@@ -5,47 +5,32 @@
     const rail=document.querySelector('[data-work-scroller]');
     if(!rail || rail.dataset.carouselReady==='true') return;
 
-    const originalCards=Array.from(rail.children).filter(card=>!card.hasAttribute('data-scroll-clone'));
-    if(originalCards.length<2) return;
+    const originals=Array.from(rail.children).filter(card=>!card.hasAttribute('data-scroll-clone'));
+    if(originals.length<2) return;
     rail.dataset.carouselReady='true';
 
-    const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-    if(reducedMotion.matches) return;
+    const clones=originals.map(card=>{
+      const clone=card.cloneNode(true);
+      clone.dataset.scrollClone='';
+      clone.setAttribute('aria-hidden','true');
+      clone.setAttribute('inert','');
+      clone.querySelectorAll('a,button,input,select,textarea,[tabindex]').forEach(node=>node.setAttribute('tabindex','-1'));
+      rail.appendChild(clone);
+      return clone;
+    });
 
-    let clones=[];
     let loopDistance=0;
     let lastTime=0;
     let paused=false;
-    let animationFrame=0;
-    const pixelsPerSecond=32;
+    let frame=0;
+    const speed=30;
 
-    function removeClones(){
-      clones.forEach(card=>card.remove());
-      clones=[];
-      loopDistance=0;
-    }
-
-    function measureAndBuild(){
-      removeClones();
-      originalCards.forEach(card=>{
-        const clone=card.cloneNode(true);
-        clone.dataset.scrollClone='';
-        clone.setAttribute('aria-hidden','true');
-        clone.setAttribute('inert','');
-        clone.querySelectorAll('a,button,input,select,textarea,[tabindex]').forEach(node=>{
-          node.setAttribute('tabindex','-1');
-        });
-        rail.appendChild(clone);
-        clones.push(clone);
-      });
-      requestAnimationFrame(()=>{
-        if(!originalCards[0] || !clones[0]) return;
-        loopDistance=clones[0].offsetLeft-originalCards[0].offsetLeft;
-        if(!Number.isFinite(loopDistance) || loopDistance<=0){
-          loopDistance=originalCards.reduce((total,card)=>total+card.getBoundingClientRect().width,0)
-            +((originalCards.length-1)*parseFloat(getComputedStyle(rail).columnGap||'0'));
-        }
-      });
+    function measure(){
+      if(!clones[0] || !originals[0]) return;
+      loopDistance=clones[0].getBoundingClientRect().left-originals[0].getBoundingClientRect().left+rail.scrollLeft;
+      if(!Number.isFinite(loopDistance) || loopDistance<=0){
+        loopDistance=rail.scrollWidth/2;
+      }
     }
 
     function pause(){paused=true;}
@@ -57,16 +42,12 @@
       lastTime=now;
 
       if(!paused && !document.hidden && loopDistance>0 && rail.scrollWidth>rail.clientWidth){
-        rail.scrollLeft+=pixelsPerSecond*elapsed;
-        if(rail.scrollLeft>=loopDistance){
-          rail.scrollLeft-=loopDistance;
-        }
+        rail.scrollLeft+=speed*elapsed;
+        if(rail.scrollLeft>=loopDistance) rail.scrollLeft-=loopDistance;
       }
-      animationFrame=requestAnimationFrame(animate);
+      frame=requestAnimationFrame(animate);
     }
 
-    rail.addEventListener('pointerenter',pause);
-    rail.addEventListener('pointerleave',resume);
     rail.addEventListener('focusin',pause);
     rail.addEventListener('focusout',event=>{
       if(!rail.contains(event.relatedTarget)) resume();
@@ -81,18 +62,14 @@
       }
     },{passive:false});
     document.addEventListener('visibilitychange',()=>{lastTime=0;});
-    window.addEventListener('resize',measureAndBuild,{passive:true});
+    window.addEventListener('resize',measure,{passive:true});
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
-    if('ResizeObserver' in window){
-      const observer=new ResizeObserver(()=>measureAndBuild());
-      observer.observe(rail);
-    }
-    if(document.fonts && document.fonts.ready){
-      document.fonts.ready.then(measureAndBuild);
-    }
-    measureAndBuild();
-    animationFrame=requestAnimationFrame(animate);
-    window.addEventListener('pagehide',()=>cancelAnimationFrame(animationFrame),{once:true});
+    requestAnimationFrame(()=>{
+      measure();
+      frame=requestAnimationFrame(animate);
+    });
+    window.addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true});
   }
 
   if(document.readyState==='loading'){
