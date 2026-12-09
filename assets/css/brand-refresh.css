@@ -834,8 +834,8 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   -webkit-overflow-scrolling:touch;
   scroll-behavior:auto;
   scroll-snap-type:none;
-  scrollbar-width:thin;
-  scrollbar-color:rgba(169,211,255,.5) rgba(169,211,255,.1);
+  scrollbar-width:none;
+  -ms-overflow-style:none;
   cursor:grab;
 }
 .rcmu-work-grid[data-work-scroller]:active{cursor:grabbing}
@@ -844,7 +844,7 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   outline-offset:4px;
   border-radius:8px;
 }
-.rcmu-work-grid[data-work-scroller]::-webkit-scrollbar{height:4px}
+.rcmu-work-grid[data-work-scroller]::-webkit-scrollbar{display:none;width:0;height:0}
 .rcmu-work-grid[data-work-scroller]::-webkit-scrollbar-track{
   background:rgba(169,211,255,.1);
   border-radius:99px;
