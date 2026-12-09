@@ -19,6 +19,17 @@
       return clone;
     });
 
+    if('IntersectionObserver' in window){
+      const visibilityObserver=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          entry.target.classList.toggle('is-in-view',entry.isIntersecting && entry.intersectionRatio>=0.16);
+        });
+      },{root:rail,threshold:[0,0.16,0.5,1],rootMargin:'0px 10px 0px 10px'});
+      [...originals,...clones].forEach(card=>visibilityObserver.observe(card));
+    }else{
+      [...originals,...clones].forEach(card=>card.classList.add('is-in-view'));
+    }
+
     let loopDistance=0;
     let lastTime=0;
     let paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
