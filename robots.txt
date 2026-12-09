@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rcmu-richmond.pages.dev/sitemap.xml
+Sitemap: https://rcmu.pages.dev/sitemap.xml
