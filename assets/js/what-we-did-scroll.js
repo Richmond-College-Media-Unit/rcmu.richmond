@@ -31,6 +31,7 @@
     let lastTime=0;
     let frame=0;
     let loopWidth=0;
+    let touchResumeTimer=0;
     const speed=38;
 
     function measure(){
@@ -67,9 +68,9 @@
     });
     rail.addEventListener('focusin',pause);
     rail.addEventListener('focusout',event=>{if(!rail.contains(event.relatedTarget)) resume();});
-    rail.addEventListener('touchstart',pause,{passive:true});
-    rail.addEventListener('touchend',resume,{passive:true});
-    rail.addEventListener('touchcancel',resume,{passive:true});
+    rail.addEventListener('touchstart',()=>{clearTimeout(touchResumeTimer);pause();},{passive:true});
+    rail.addEventListener('touchend',()=>{clearTimeout(touchResumeTimer);touchResumeTimer=setTimeout(resume,700);},{passive:true});
+    rail.addEventListener('touchcancel',()=>{clearTimeout(touchResumeTimer);touchResumeTimer=setTimeout(resume,300);},{passive:true});
     rail.addEventListener('wheel',event=>{
       if(Math.abs(event.deltaY)>=Math.abs(event.deltaX) && event.deltaY!==0){
         event.preventDefault();
