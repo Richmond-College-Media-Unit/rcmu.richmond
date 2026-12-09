@@ -1274,3 +1274,19 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   .site-nav{width:100%;min-height:60px;margin-inline:0;justify-content:flex-end;gap:10px;padding:9px 13px}
   .site-nav .nav-links{width:100%;margin:0}
 }
+
+
+/* Frosted-glass RCMU navigation — shared across all pages */
+.site-nav{
+  background:rgba(5,17,39,.58);
+  border-color:rgba(190,220,255,.24);
+  box-shadow:0 14px 42px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(22px) saturate(155%);
+  backdrop-filter:blur(22px) saturate(155%);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .site-nav{background:rgba(5,17,39,.94)}
+}
+@media(prefers-reduced-transparency:reduce){
+  .site-nav{background:rgba(5,17,39,.96);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
