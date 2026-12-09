@@ -76,12 +76,6 @@
     rail.addEventListener('touchstart',pause,{passive:true});
     rail.addEventListener('touchend',resume,{passive:true});
     rail.addEventListener('touchcancel',resume,{passive:true});
-    rail.addEventListener('wheel',event=>{
-      if(Math.abs(event.deltaY)>Math.abs(event.deltaX) && !event.shiftKey){
-        rail.scrollLeft+=event.deltaY;
-        event.preventDefault();
-      }
-    },{passive:false});
     document.addEventListener('visibilitychange',()=>{lastTime=0;});
     window.addEventListener('resize',measure,{passive:true});
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
