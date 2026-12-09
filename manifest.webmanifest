@@ -15,7 +15,7 @@
       "purpose": "any"
     },
     {
-      "src": "/assets/icons/favicon.svg",
+      "src": "/assets/icons/favicon.svg?v=20261209-logo-zoom",
       "type": "image/svg+xml",
       "purpose": "any"
     }
