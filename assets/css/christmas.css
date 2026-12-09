@@ -1,3 +1,23 @@
-/* Cinematic layered snowfall canvas — confined to the homepage hero. */
+/* Premium Christmas hero dressing: evergreen garland, warm lights and suspended ornaments. */
 .hero{position:relative}
 #rcmu-christmas-snow{position:absolute;z-index:2;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.rcmu-christmas-decor{position:absolute;z-index:3;inset:0;overflow:hidden;pointer-events:none}
+.christmas-garland{position:absolute;z-index:1;top:-4px;left:-1%;width:102%;height:clamp(58px,10vw,130px);filter:drop-shadow(0 5px 10px rgba(0,0,0,.42));opacity:.95}
+.christmas-light-string{position:absolute;z-index:2;top:clamp(12px,2vw,25px);left:0;right:0;height:30px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 2%}
+.christmas-light-string i{position:relative;width:7px;height:11px;border-radius:45% 45% 55% 55%;background:#ffe7a1;box-shadow:0 0 7px 2px rgba(255,207,105,.65),0 0 17px 5px rgba(255,191,77,.25);animation:christmas-light-glow 2.8s ease-in-out infinite alternate}
+.christmas-light-string i:nth-child(3n){animation-delay:-1.2s;background:#e9f5ff;box-shadow:0 0 8px 2px rgba(170,215,255,.65),0 0 17px 5px rgba(130,190,255,.25)}
+.christmas-light-string i:nth-child(3n + 1){animation-delay:-.5s}
+@keyframes christmas-light-glow{from{opacity:.52;filter:brightness(.8)}to{opacity:1;filter:brightness(1.45)}}
+.christmas-hanger{position:absolute;top:0;display:flex;align-items:center;flex-direction:column;transform-origin:top center;animation:christmas-bauble-sway 5.5s ease-in-out infinite}
+.hanger-left{left:10%;animation-delay:-1.4s}.hanger-mid-left{left:27%;top:3%;transform:scale(.72);animation-delay:-3s}.hanger-mid-right{right:27%;top:3%;transform:scale(.78);animation-delay:-.8s}.hanger-right{right:10%;animation-delay:-2.2s}
+.hanger-thread{height:clamp(72px,12vw,145px);width:1px;background:linear-gradient(to bottom,rgba(255,224,158,.8),rgba(255,224,158,.18))}
+.christmas-bauble{position:relative;width:clamp(22px,3vw,38px);height:clamp(22px,3vw,38px);border-radius:50%;margin-top:-1px;border:1px solid rgba(255,255,255,.6);box-shadow:inset -7px -8px 12px rgba(0,0,0,.28),inset 5px 5px 10px rgba(255,255,255,.48),0 8px 18px rgba(0,0,0,.28)}
+.christmas-bauble:before{content:"";position:absolute;top:-5px;left:38%;width:24%;height:6px;border:1px solid #e7c77e;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#9c7432,#f5dfa0,#a77b36)}
+.bauble-gold{background:radial-gradient(circle at 32% 25%,#fff7d8 0,#f3d68a 17%,#c18b32 58%,#79501e 100%)}
+.bauble-red{background:radial-gradient(circle at 32% 25%,#ffe2d8 0,#d86b62 17%,#8e1f32 60%,#3d0c20 100%)}
+@keyframes christmas-bauble-sway{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+.christmas-corner-sprig{position:absolute;bottom:-20px;color:#d5b56d;font-size:clamp(52px,8vw,100px);opacity:.42;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.sprig-left{left:-12px;transform:rotate(-28deg)}.sprig-right{right:-12px;transform:rotate(28deg)}
+.hero-content{z-index:4}
+@media(max-width:760px){.christmas-garland{height:76px}.christmas-light-string{top:13px}.christmas-hanger{opacity:.82}.hanger-left{left:5%}.hanger-right{right:5%}.hanger-mid-left,.hanger-mid-right{display:none}.hanger-thread{height:74px}.christmas-corner-sprig{font-size:54px;bottom:-13px}}
+@media(prefers-reduced-motion:reduce){.christmas-light-string i,.christmas-hanger{animation:none}}
