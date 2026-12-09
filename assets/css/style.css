@@ -336,3 +336,10 @@ html,body,body *:not(svg):not(svg *){font-family:'HONOR Sans',sans-serif!importa
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#78b2ff,#2868c8)}
 ::-webkit-scrollbar-corner{background:#020b20}
 *{scrollbar-color:#2868c8 #020b20;scrollbar-width:thin}
+
+
+/* Improve logowhite visibility without changing its size or layout */
+.nav-brand img,
+.footer-brand img{
+  filter:contrast(1.12) drop-shadow(0 2px 4px rgba(0,0,0,.42));
+}
