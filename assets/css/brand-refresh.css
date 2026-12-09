@@ -824,3 +824,88 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 @media(prefers-reduced-motion:reduce){
   .rcmu-work-grid[data-work-scroller]{scroll-behavior:auto}
 }
+
+
+/* What We Did rail — consistent card geometry and free pixel scrolling */
+.rcmu-work-grid[data-work-scroller]{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scroll-snap-type:none!important;
+  scroll-behavior:auto!important;
+  scrollbar-width:none!important;
+}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card,
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card:last-child{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex:0 0 clamp(300px,34vw,390px)!important;
+  flex-direction:column!important;
+  width:clamp(300px,34vw,390px)!important;
+  min-width:0!important;
+  height:520px!important;
+  min-height:520px!important;
+  max-height:520px!important;
+  grid-column:auto!important;
+  overflow:hidden!important;
+}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-photo,
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card:last-child .rcmu-work-photo{
+  display:block!important;
+  flex:0 0 190px!important;
+  width:100%!important;
+  height:190px!important;
+  min-height:190px!important;
+  aspect-ratio:auto!important;
+}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-photo img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body,
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card:last-child .rcmu-work-body{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:18px 19px 18px!important;
+  overflow:hidden!important;
+}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-meta{flex:0 0 auto;min-height:25px}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body h3{
+  display:-webkit-box;
+  flex:0 0 auto;
+  min-height:5.2em;
+  max-height:5.2em;
+  overflow:hidden;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:4;
+}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body p{
+  display:-webkit-box;
+  flex:0 0 auto;
+  min-height:5.4em;
+  max-height:5.4em;
+  overflow:hidden;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:4;
+}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-read{margin-top:auto!important;flex:0 0 42px!important;min-height:42px!important}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[aria-hidden="true"]{pointer-events:none}
+@media(max-width:600px){
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card,
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card:last-child{
+    flex-basis:min(86vw,370px)!important;
+    width:min(86vw,370px)!important;
+    height:520px!important;
+    min-height:520px!important;
+    max-height:520px!important;
+  }
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-photo{flex-basis:190px!important;height:190px!important;min-height:190px!important}
+}
