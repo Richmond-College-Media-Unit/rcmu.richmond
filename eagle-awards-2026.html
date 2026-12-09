@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#06142f">
   <meta name="description" content="EAGLE AWARDS 2026 — the grand awarding ceremony of the Thissa Jayawardhane Memorial All Island Media Competition 2025, presented by Richmond College Media Unit.">
   <title>EAGLE AWARDS 2026 | RCMU</title>
-  <script>document.documentElement.classList.add('media-gated');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
@@ -121,13 +120,6 @@
     .eagle-overline{justify-content:center}
     .eagle-hero h1{max-width:1000px;margin-inline:auto}
     .eagle-hero-sub{max-width:720px;margin:25px auto 0;text-align:center}
-
-    html.media-gated,html.media-gated body{overflow:hidden!important}
-    html.media-gated body>*:not(#rcmu-video-gate){visibility:hidden!important}
-    #rcmu-video-gate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#030b1d;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}
-    #rcmu-video-gate video{display:block;width:100%;height:100%;object-fit:cover;background:#030b1d}
-    #rcmu-video-gate.is-ready{opacity:0;visibility:hidden;pointer-events:none}
-    @media(prefers-reduced-motion:reduce){#rcmu-video-gate{transition:none}}
   </style>
 
   <link rel="icon" type="image/png" href="/assets/icons/logowhite-02.png">
@@ -142,16 +134,11 @@
   <meta name="twitter:image" content="https://rcmu.pages.dev/assets/icons/logowhite-02.png">
 </head>
 <body class="eagle-page">
-  <div id="rcmu-video-gate" aria-label="Loading event video">
-    <video autoplay muted playsinline preload="auto" poster="https://backend.richmondcollege.lk/storage/v1/object/public/uploads/news/1795334807248_compressed.webp" aria-hidden="true">
-      <source src="assets/images/events/AQNjJK26C6TEz_G3Ou_CJI06ssfr9pGnFL8szcQQLK5ZK-MrFsPjVpqlqrmtkP-2zYly7PfzVYiX13Gb8f83FINUhVzQNRE89bAzoyedZoNACQ.mp4" type="video/mp4">
-    </video>
-  </div>
   <header class="site-header"><div data-include="navbar"></div></header>
   <main>
     <section class="eagle-hero" aria-labelledby="eagle-title">
       <img class="eagle-hero-poster" src="https://backend.richmondcollege.lk/storage/v1/object/public/uploads/news/1795334807248_compressed.webp" alt="" aria-hidden="true">
-      <video class="eagle-hero-video" autoplay muted loop playsinline preload="auto" fetchpriority="high" poster="https://backend.richmondcollege.lk/storage/v1/object/public/uploads/news/1795334807248_compressed.webp" aria-label="EAGLE AWARDS 2026 event video">
+      <video class="eagle-hero-video" autoplay muted loop playsinline preload="metadata" poster="https://backend.richmondcollege.lk/storage/v1/object/public/uploads/news/1795334807248_compressed.webp" aria-label="EAGLE AWARDS 2026 event video">
         <source src="assets/images/events/AQNjJK26C6TEz_G3Ou_CJI06ssfr9pGnFL8szcQQLK5ZK-MrFsPjVpqlqrmtkP-2zYly7PfzVYiX13Gb8f83FINUhVzQNRE89bAzoyedZoNACQ.mp4" type="video/mp4">
       </video>
       <div class="eagle-hero-shade"></div>
@@ -259,27 +246,6 @@
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' });
       revealItems.forEach((item) => observer.observe(item));
-    })();
-  </script>
-
-  <script>
-    (() => {
-      const gate = document.getElementById('rcmu-video-gate');
-      const video = gate && gate.querySelector('video');
-      if (!gate || !video) return;
-      let revealed = false;
-      const revealPage = () => {
-        if (revealed) return;
-        revealed = true;
-        document.documentElement.classList.remove('media-gated');
-        gate.classList.add('is-ready');
-        window.setTimeout(() => gate.remove(), 400);
-      };
-      video.addEventListener('canplay', revealPage, { once: true });
-      video.addEventListener('error', revealPage, { once: true });
-      video.play().catch(() => {
-        video.addEventListener('loadeddata', revealPage, { once: true });
-      });
     })();
   </script>
   <script src="assets/js/navigation.js"></script>
