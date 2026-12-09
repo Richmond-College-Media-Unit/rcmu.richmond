@@ -62,6 +62,13 @@
       frame=requestAnimationFrame(animate);
     }
 
+    rail.addEventListener('pointerover',event=>{
+      if(event.pointerType==='mouse' && event.target.closest('.rcmu-work-card')) pause();
+    });
+    rail.addEventListener('pointerout',event=>{
+      if(event.pointerType==='mouse' && event.target.closest('.rcmu-work-card') && !event.relatedTarget?.closest('.rcmu-work-card')) resume();
+    });
+
     rail.addEventListener('focusin',pause);
     rail.addEventListener('focusout',event=>{
       if(!rail.contains(event.relatedTarget)) resume();
