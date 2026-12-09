@@ -34,7 +34,7 @@
     let lastTime=0;
     let paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let frame=0;
-    const speed=30;
+    const speed=38;
 
     function measure(){
       if(!clones[0] || !originals[0]) return;
@@ -52,7 +52,7 @@
 
     function animate(now){
       if(!lastTime) lastTime=now;
-      const elapsed=Math.min((now-lastTime)/1000,.05);
+      const elapsed=Math.min((now-lastTime)/1000,.032);
       lastTime=now;
 
       if(!paused && !document.hidden && loopDistance>0 && rail.scrollWidth>rail.clientWidth){
