@@ -793,3 +793,34 @@ body.release-notice-open{overflow:hidden}
 
 /* Site-wide typography: Plus Jakarta Sans for Latin text; HONOR Sans remains a fallback for Sinhala glyphs. */
 html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!important}
+
+
+/* What We Did — continuous horizontal story rail */
+.rcmu-work-grid[data-work-scroller]{
+  display:flex;
+  align-items:stretch;
+  gap:19px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:3px 2px 16px;
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.rcmu-work-grid[data-work-scroller]::-webkit-scrollbar{display:none}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card{
+  flex:0 0 clamp(300px,34vw,390px);
+  min-width:0;
+  scroll-snap-align:start;
+}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card:last-child{grid-column:auto;display:flex}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card:last-child .rcmu-work-photo{height:auto;min-height:0;aspect-ratio:16/9}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[aria-hidden="true"]{pointer-events:none}
+@media(max-width:600px){
+  .rcmu-work-grid[data-work-scroller]{gap:14px}
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card{flex-basis:min(86vw,370px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .rcmu-work-grid[data-work-scroller]{scroll-behavior:auto}
+}
