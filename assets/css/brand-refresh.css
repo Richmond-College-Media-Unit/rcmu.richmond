@@ -1061,3 +1061,15 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   mask-image:linear-gradient(270deg,#000 0%,transparent 100%);
   -webkit-mask-image:linear-gradient(270deg,#000 0%,transparent 100%);
 }
+
+
+/* Let the What We Did section use the full available page width */
+.rcmu-work-inner{
+  width:100%!important;
+  max-width:none!important;
+  margin-inline:0!important;
+}
+.rcmu-work-grid[data-work-scroller]{
+  width:100%!important;
+  max-width:none!important;
+}
