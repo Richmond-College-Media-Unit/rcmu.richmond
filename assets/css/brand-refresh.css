@@ -1078,3 +1078,32 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 /* Keep the normal arrow cursor over story cards; retain pointer on actual links */
 .rcmu-work-grid[data-work-scroller]>.rcmu-work-card{cursor:default!important}
 .rcmu-work-grid[data-work-scroller]>.rcmu-work-card a{cursor:pointer!important}
+
+/* Full-bleed What We Did section — extend background and story rail edge to edge */
+.rcmu-work{
+  width:100vw!important;
+  max-width:100vw!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:0!important;
+  padding:44px 0!important;
+  box-sizing:border-box!important;
+}
+.rcmu-work-inner{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+}
+.rcmu-work-heading{
+  margin-inline:clamp(16px,3vw,44px)!important;
+}
+.rcmu-work-grid[data-work-scroller]{
+  width:100%!important;
+  max-width:none!important;
+  padding:2px clamp(16px,2vw,28px) 9px!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:640px){
+  .rcmu-work{padding:34px 0!important}
+  .rcmu-work-heading{margin-inline:16px!important}
+  .rcmu-work-grid[data-work-scroller]{padding-inline:14px!important}
+}
