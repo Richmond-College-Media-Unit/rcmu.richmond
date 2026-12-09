@@ -12,17 +12,17 @@ radial-gradient(circle at 95% 5%,rgba(255,235,190,.48) 0 17px,transparent 21px),
 radial-gradient(circle at 7% 82%,rgba(24,143,211,.24) 0 16px,transparent 20px),
 radial-gradient(circle at 91% 78%,rgba(24,143,211,.24) 0 17px,transparent 21px)}
 .christmas-ornaments{position:absolute;inset:0 0 auto;height:min(48%,390px)}
-.ornament{position:absolute;top:0;display:block;transform-origin:50% 0;animation:ornament-sway 6s ease-in-out infinite}
+.ornament{position:absolute;top:0;display:block;transform-origin:50% 0;translate:0 var(--string-height,170px);animation:ornament-sway 6s ease-in-out infinite}
 .ornament:before{content:"";position:absolute;top:0;left:50%;height:var(--string-height,170px);width:1px;transform:translateX(-50%);background:linear-gradient(to bottom,rgba(245,221,164,.9),rgba(220,190,126,.65))}
-.ornament:after{content:"";position:absolute;top:calc(var(--string-height,170px) - 2px);left:50%;width:12px;height:8px;transform:translateX(-50%);border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,#8a672d,#f7e6b6 48%,#8a672d);box-shadow:0 1px 3px #111}
+.ornament:after{content:"";position:absolute;top:calc(var(--string-height,170px) - 7px);left:50%;width:12px;height:8px;transform:translateX(-50%);border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,#8a672d,#f7e6b6 48%,#8a672d);box-shadow:0 1px 3px #111}
 .ornament-red,.ornament-gold,.ornament-silver,.ornament-mini{--string-height:clamp(115px,19vw,235px)}
 .ornament-red,.ornament-gold,.ornament-silver{width:clamp(37px,6vw,94px);height:clamp(37px,6vw,94px);top:var(--ornament-top,0)}
 .ornament-red{border-radius:50%;background:radial-gradient(ellipse at 28% 20%,#ffb0a0 0,#ef4c43 13%,#c20f20 43%,#720b19 78%,#3a0711 100%);box-shadow:inset -12px -13px 18px rgba(0,0,0,.42),inset 7px 6px 13px rgba(255,255,255,.42),0 10px 24px rgba(0,0,0,.35)}
 .ornament-red:before{height:var(--string-height)}
-.ornament-red:after{top:-7px;width:16px;height:10px}
+.ornament-red:after{top:calc(var(--string-height) - 7px);width:16px;height:10px}
 .ornament-red{background-image:repeating-linear-gradient(105deg,transparent 0 9px,rgba(255,255,255,.12) 10px,transparent 13px),radial-gradient(ellipse at 28% 20%,#ffb0a0 0,#ef4c43 13%,#c20f20 43%,#720b19 78%,#3a0711 100%)}
 .ornament-gold{border:1px solid rgba(255,237,177,.7);background:repeating-conic-gradient(from 8deg at 50% 50%,#63451d 0deg 9deg,#f2d58b 10deg 17deg,#9d722c 18deg 25deg);box-shadow:inset -10px -12px 18px rgba(0,0,0,.45),inset 6px 6px 12px rgba(255,255,255,.45),0 9px 22px rgba(0,0,0,.35)}
-.ornament-gold:after{top:-7px}
+.ornament-gold:after{top:calc(var(--string-height) - 7px)}
 .ornament-silver{width:clamp(21px,3.1vw,45px);height:clamp(21px,3.1vw,45px);--string-height:clamp(100px,16vw,190px);border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0,#d9e2e8 18%,#8f9ca7 50%,#e6e9eb 68%,#53606c 100%);box-shadow:inset -5px -6px 9px rgba(0,0,0,.4),inset 4px 4px 8px rgba(255,255,255,.8),0 6px 16px rgba(0,0,0,.3)}
 .ornament-one{left:5%;--string-height:155px;animation-delay:-2s}
 .ornament-two{left:27%;--string-height:245px;animation-delay:-.8s}
