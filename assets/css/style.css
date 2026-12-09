@@ -343,3 +343,9 @@ html,body,body *:not(svg):not(svg *){font-family:'HONOR Sans',sans-serif!importa
 .footer-brand img{
   filter:contrast(1.12) drop-shadow(0 2px 4px rgba(0,0,0,.42));
 }
+
+
+/* Slightly enlarge the navbar logo artwork without changing navbar layout */
+.nav-brand img{
+  transform:scale(1.14) translateZ(0);
+}
