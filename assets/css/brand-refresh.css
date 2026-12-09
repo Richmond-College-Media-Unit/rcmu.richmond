@@ -982,3 +982,52 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   .rcmu-work-grid[data-work-scroller]{scroll-behavior:auto!important}
   .rcmu-work-grid[data-work-scroller]>.rcmu-work-card{transition:none!important}
 }
+
+/* Soft edge blur and elegant in/out reveal for the auto-scrolling story cards */
+.rcmu-work-grid[data-work-scroller]{
+  position:relative!important;
+  isolation:isolate;
+}
+.rcmu-work-grid[data-work-scroller]::before,
+.rcmu-work-grid[data-work-scroller]::after{
+  content:"";
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:block;
+  flex:0 0 0;
+  width:0;
+  height:0;
+  pointer-events:none;
+}
+.rcmu-work-grid[data-work-scroller]::before{
+  left:0;
+  margin-right:0;
+  box-shadow:0 0 0 0 transparent;
+}
+.rcmu-work-grid[data-work-scroller]::after{
+  right:0;
+}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card,
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
+  opacity:.38!important;
+  filter:blur(5px)!important;
+  transform:scale(.975)!important;
+  transition:opacity .72s ease,filter .72s ease,transform .72s cubic-bezier(.2,.75,.25,1),border-color .3s ease,box-shadow .3s ease!important;
+  will-change:opacity,filter,transform;
+}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card.is-in-view,
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone].is-in-view{
+  opacity:1!important;
+  filter:blur(0)!important;
+  transform:scale(1)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card,
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
+    opacity:1!important;
+    filter:none!important;
+    transform:none!important;
+    transition:none!important;
+  }
+}
