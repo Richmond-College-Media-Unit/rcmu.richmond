@@ -1,10 +1,9 @@
 /* Three Santa hats drift from the top to the bottom of the homepage hero. */
 .rcmu-hanging-hats{position:absolute;z-index:3;inset:0;height:100%;overflow:hidden;pointer-events:none}
 .hanging-hat{position:absolute;top:-145px;width:clamp(38px,5vw,62px);height:104px;transform-origin:50% 0;animation:hat-fall 10s linear infinite}
-.hanging-hat:before{content:"";position:absolute;top:0;left:50%;height:var(--drop,48px);width:1px;background:linear-gradient(#f5e5c5,rgba(245,229,197,.2))}
-.hanging-hat i{position:absolute;top:var(--drop,48px);left:50%;width:0;height:0;border-left:clamp(19px,2.5vw,30px) solid transparent;border-right:clamp(19px,2.5vw,30px) solid transparent;border-bottom:clamp(45px,5.6vw,58px) solid #bd2537;transform:translateX(-50%) rotate(8deg);filter:drop-shadow(0 4px 5px rgba(0,0,0,.28))}
-.hanging-hat i:after{content:"";position:absolute;top:clamp(38px,4.8vw,50px);left:50%;width:clamp(39px,5vw,62px);height:10px;border-radius:10px;background:linear-gradient(#fff,#e8e8e8);transform:translateX(-50%);box-shadow:0 2px 4px rgba(0,0,0,.2)}
-.hanging-hat b{position:absolute;top:calc(var(--drop,48px) + clamp(42px,5.2vw,54px));left:calc(50% + 16px);width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e6e6e6 70%);box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.hanging-hat i{position:absolute;top:var(--drop,48px);left:50%;width:clamp(39px,4.8vw,57px);height:clamp(53px,6vw,68px);border:0;border-radius:88% 12% 42% 12%;background:linear-gradient(135deg,#ed4654 0%,#c51f35 52%,#8f1428 100%);transform:translateX(-50%) rotate(13deg);transform-origin:50% 90%;filter:drop-shadow(0 5px 7px rgba(0,0,0,.3));box-shadow:inset 5px 2px 8px rgba(255,255,255,.16)}
+.hanging-hat i:after{content:"";position:absolute;bottom:-5px;left:-5px;width:calc(100% + 10px);height:13px;border-radius:999px;background:linear-gradient(180deg,#fff 0%,#f5f2ed 65%,#d8d8d8 100%);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.hanging-hat b{position:absolute;top:calc(var(--drop,48px) - 1px);left:calc(50% + 18px);width:clamp(13px,1.25vw,16px);height:clamp(13px,1.25vw,16px);border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0%,#f5f2ed 58%,#d8d8d8 100%);box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .hat-left{left:13%;--drop:35px;animation-duration:9s;animation-delay:-2s}
 .hat-center{left:49%;--drop:72px;transform:scale(.82);animation-duration:12s;animation-delay:-7s}
 .hat-right{right:13%;--drop:43px;transform:scale(.9);animation-duration:10.5s;animation-delay:-4.5s}
