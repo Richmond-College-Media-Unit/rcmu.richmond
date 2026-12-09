@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://rcmu-richmond.pages.dev/">Live Website</a> ·
+  <a href="https://rcmu.pages.dev/">Live Website</a> ·
   <a href="https://github.com/Richmond-College-Media-Unit/rcmu.richmond">Source Code</a>
 </p>
 
@@ -115,7 +115,7 @@ The website is published through **Cloudflare Pages**.
 
 For updates, commit and push the changes to the connected GitHub branch. Cloudflare Pages can then build and deploy the updated static site according to the repository's Pages configuration.
 
-Live website: **https://rcmu-richmond.pages.dev/**
+Live website: **https://rcmu.pages.dev/**
 
 ## Content and Contributions
 
