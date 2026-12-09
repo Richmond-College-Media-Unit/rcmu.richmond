@@ -58,6 +58,13 @@
     .kannangara-footerline-inner span:last-child{color:var(--k-blue)}
     @media(max-width:800px){.kannangara-hero{min-height:78svh;padding:135px 6% 55px}.kannangara-section{padding:65px 6%}.kannangara-section-head{align-items:flex-start;flex-direction:column;gap:12px}.kannangara-story{grid-template-columns:1fr;gap:18px}.kannangara-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.kannangara-legacy{grid-template-columns:1fr}.kannangara-video-caption{flex-direction:column;gap:5px}.kannangara-footerline{padding:0 6% 50px}.kannangara-footerline-inner{flex-direction:column;gap:8px}}
     @media(max-width:480px){.kannangara-timeline{grid-template-columns:1fr}.kannangara-milestone{min-height:0}.kannangara-year{margin-bottom:14px}}
+
+    html.media-gated,html.media-gated body{overflow:hidden!important}
+    html.media-gated body>*:not(#rcmu-video-gate){visibility:hidden!important}
+    #rcmu-video-gate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#030b1d;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}
+    #rcmu-video-gate video{display:block;width:100%;height:100%;object-fit:cover;background:#030b1d}
+    #rcmu-video-gate.is-ready{opacity:0;visibility:hidden;pointer-events:none}
+    @media(prefers-reduced-motion:reduce){#rcmu-video-gate{transition:none}}
   </style>
 
   <link rel="icon" type="image/png" href="/assets/icons/logowhite-02.png">
@@ -72,6 +79,11 @@
   <meta name="twitter:image" content="https://rcmu.pages.dev/assets/icons/logowhite-02.png">
 </head>
 <body>
+  <div id="rcmu-video-gate" aria-label="Loading event video">
+    <video autoplay muted playsinline preload="auto" aria-hidden="true">
+      <source src="components/AQMZLd_rD6v3uXN-_nvmA9PuVQ0dd22kw2tFYM3lvCC12bxjfVBe5yptqoOuO1fCvuVMvA81x82Y3NbE_dAxRtMdHFvjjtp0pCzN_AkG6eTvTw.mp4" type="video/mp4">
+    </video>
+  </div>
   <header class="site-header"><div data-include="navbar"></div></header>
   <main class="kannangara-page">
     <section class="kannangara-hero" aria-labelledby="kannangara-title">
@@ -179,6 +191,27 @@
     <div class="kannangara-footerline"><div class="kannangara-footerline-inner"><span>Richmond College Media Unit</span><span>Honouring a legacy · Inspiring the future</span></div></div>
   </main>
   <div data-include="footer"></div>
+
+  <script>
+    (() => {
+      const gate = document.getElementById('rcmu-video-gate');
+      const video = gate && gate.querySelector('video');
+      if (!gate || !video) return;
+      let revealed = false;
+      const revealPage = () => {
+        if (revealed) return;
+        revealed = true;
+        document.documentElement.classList.remove('media-gated');
+        gate.classList.add('is-ready');
+        window.setTimeout(() => gate.remove(), 400);
+      };
+      video.addEventListener('canplay', revealPage, { once: true });
+      video.addEventListener('error', revealPage, { once: true });
+      video.play().catch(() => {
+        video.addEventListener('loadeddata', revealPage, { once: true });
+      });
+    })();
+  </script>
   <script src="assets/js/navigation.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
