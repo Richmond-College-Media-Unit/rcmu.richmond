@@ -82,6 +82,13 @@
     rail.addEventListener('touchend',resume,{passive:true});
     rail.addEventListener('touchcancel',resume,{passive:true});
     rail.addEventListener('scroll',recyclePassedCards,{passive:true});
+    /* Vertical wheel over a card must move the document, never the card rail. */
+    rail.addEventListener('wheel',event=>{
+      if(Math.abs(event.deltaY)>=Math.abs(event.deltaX) && event.deltaY!==0){
+        event.preventDefault();
+        window.scrollBy({top:event.deltaY,left:0,behavior:'auto'});
+      }
+    },{passive:false});
     document.addEventListener('visibilitychange',()=>{lastTime=0;});
     window.addEventListener('resize',measure,{passive:true});
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
