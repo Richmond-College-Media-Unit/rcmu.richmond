@@ -1259,3 +1259,18 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 /* Larger RCMU mark in the footer */
 .rcmu-footer .footer-brand img{width:72px;height:72px;flex:0 0 72px;object-fit:contain}
 @media(max-width:760px){.rcmu-footer .footer-brand img{width:62px;height:62px;flex-basis:62px}}
+
+
+/* Compact centered navigation after removing the side logos */
+.site-header{left:0;right:0;width:100%;padding-inline:5.2%}
+.site-nav{width:fit-content;max-width:100%;min-height:64px;margin-inline:auto;justify-content:center;gap:0;padding-inline:clamp(22px,3vw,38px)}
+.site-nav .nav-links{width:auto;margin:0;justify-content:center;gap:clamp(16px,2.2vw,30px)}
+@media(max-width:1100px) and (min-width:761px){
+  .site-nav{padding-inline:22px}
+  .site-nav .nav-links{gap:clamp(12px,1.5vw,20px)}
+}
+@media(max-width:760px){
+  .site-header{padding-inline:14px}
+  .site-nav{width:100%;min-height:60px;margin-inline:0;justify-content:flex-end;gap:10px;padding:9px 13px}
+  .site-nav .nav-links{width:100%;margin:0}
+}
