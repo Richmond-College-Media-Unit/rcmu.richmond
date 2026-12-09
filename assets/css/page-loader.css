@@ -1,0 +1,11 @@
+#rcmu-page-loader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#06142f;color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#rcmu-page-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.rcmu-loader-mark{position:relative;width:76px;height:76px;display:grid;place-items:center}
+.rcmu-loader-mark img{width:58px;height:58px;object-fit:contain;position:relative;z-index:1}
+.rcmu-loader-mark span{position:absolute;inset:0;border:2px solid rgba(255,255,255,.16);border-top-color:#9fc8ff;border-right-color:#8b2638;border-radius:50%;animation:rcmu-loader-spin 1s linear infinite}
+#rcmu-page-loader p{margin:0;font:500 12px/1.5 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.76)}
+.rcmu-loader-track{width:132px;height:2px;background:rgba(255,255,255,.16);overflow:hidden;border-radius:4px}
+.rcmu-loader-track span{display:block;width:42%;height:100%;background:linear-gradient(90deg,#8b2638,#a9d0ff);animation:rcmu-loader-progress 1.25s ease-in-out infinite}
+@keyframes rcmu-loader-spin{to{transform:rotate(360deg)}}
+@keyframes rcmu-loader-progress{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
+@media(prefers-reduced-motion:reduce){.rcmu-loader-mark span,.rcmu-loader-track span{animation:none}.rcmu-loader-track span{width:100%}#rcmu-page-loader{transition:none}}
