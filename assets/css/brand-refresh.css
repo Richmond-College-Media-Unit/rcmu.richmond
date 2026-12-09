@@ -1254,3 +1254,8 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
     transform:none!important;
   }
 }
+
+
+/* Larger RCMU mark in the footer */
+.rcmu-footer .footer-brand img{width:72px;height:72px;flex:0 0 72px;object-fit:contain}
+@media(max-width:760px){.rcmu-footer .footer-brand img{width:62px;height:62px;flex-basis:62px}}
