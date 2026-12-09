@@ -1254,3 +1254,29 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
     transform:none!important;
   }
 }
+
+/* Clear RCMU identity marks in shared navbar and footer — preserve original logo dimensions. */
+.nav-brand img{
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
+  padding:4px;
+  object-fit:contain;
+  object-position:center;
+  background:#07152f;
+  border:1px solid rgba(169,211,255,.42);
+  border-radius:12px;
+  box-shadow:0 3px 12px rgba(0,0,0,.24),inset 0 0 0 1px rgba(255,255,255,.035);
+}
+.footer-brand img{
+  width:54px;
+  height:54px;
+  flex:0 0 54px;
+  padding:5px;
+  object-fit:contain;
+  object-position:center;
+  background:#07152f;
+  border:1px solid rgba(169,211,255,.38);
+  border-radius:13px;
+  box-shadow:0 4px 16px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.035);
+}
