@@ -1073,3 +1073,8 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   width:100%!important;
   max-width:none!important;
 }
+
+
+/* Keep the normal arrow cursor over story cards; retain pointer on actual links */
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card{cursor:default!important}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card a{cursor:pointer!important}
