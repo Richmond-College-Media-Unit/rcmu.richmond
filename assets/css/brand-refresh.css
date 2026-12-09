@@ -833,7 +833,7 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   overscroll-behavior-y:none;
   -webkit-overflow-scrolling:touch;
   scroll-behavior:auto;
-  scroll-snap-type:x proximity;
+  scroll-snap-type:none;
   scrollbar-width:thin;
   scrollbar-color:rgba(169,211,255,.5) rgba(169,211,255,.1);
   cursor:grab;
