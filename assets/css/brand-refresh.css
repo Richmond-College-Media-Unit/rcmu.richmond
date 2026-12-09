@@ -955,6 +955,10 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   white-space:nowrap!important;
 }
 .rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
+  pointer-events:auto!important;
+}
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone] a,
+.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone] button{
   pointer-events:none!important;
 }
 @media(max-width:640px){
