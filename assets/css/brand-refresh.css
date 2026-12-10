@@ -2134,3 +2134,29 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 }
 @media(max-width:520px){#rcmu-welcome-dialog .rcmu-welcome-close{top:12px;right:12px;width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){#rcmu-welcome-dialog .rcmu-welcome-close,#rcmu-welcome-dialog .rcmu-welcome-close svg{transition:none}}
+
+
+/* Definitive popup close reset: icon only, no inherited button box */
+#rcmu-welcome-dialog button.rcmu-welcome-close,
+#rcmu-welcome-dialog button.rcmu-welcome-close:hover,
+#rcmu-welcome-dialog button.rcmu-welcome-close:active,
+#rcmu-welcome-dialog button.rcmu-welcome-close:focus,
+#rcmu-welcome-dialog button.rcmu-welcome-close:focus-visible{
+  all:unset;
+  position:absolute;top:16px;right:16px;
+  width:44px;height:44px;display:grid;place-items:center;
+  color:rgba(235,242,251,.82);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:color .2s ease,transform .24s cubic-bezier(.2,.8,.2,1);
+}
+#rcmu-welcome-dialog button.rcmu-welcome-close svg{
+  display:block;width:20px;height:20px;fill:none;stroke:currentColor;
+  stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1);
+}
+#rcmu-welcome-dialog button.rcmu-welcome-close:hover{color:#fff;transform:scale(1.06)}
+#rcmu-welcome-dialog button.rcmu-welcome-close:hover svg{transform:rotate(90deg)}
+#rcmu-welcome-dialog button.rcmu-welcome-close:active{transform:scale(.92)}
+#rcmu-welcome-dialog button.rcmu-welcome-close:focus-visible{outline:none;color:#fff}
+@media(max-width:520px){#rcmu-welcome-dialog button.rcmu-welcome-close{top:12px;right:12px;width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){#rcmu-welcome-dialog button.rcmu-welcome-close,#rcmu-welcome-dialog button.rcmu-welcome-close svg{transition:none}}
