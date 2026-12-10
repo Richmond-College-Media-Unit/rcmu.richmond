@@ -1318,10 +1318,13 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   overflow:hidden;
   padding:clamp(64px,8vw,112px) clamp(20px,5vw,76px);
   color:#f5f8ff;
-  background:
-    radial-gradient(ellipse at 82% 44%,rgba(48,103,163,.22),transparent 38%),
-    radial-gradient(ellipse at 4% 100%,rgba(128,35,64,.19),transparent 34%),
-    linear-gradient(128deg,#06152d 0%,#0a1d3a 54%,#101b35 100%);
+  background-image:
+    linear-gradient(90deg,rgba(4,15,34,.94) 0%,rgba(5,19,42,.86) 43%,rgba(5,18,39,.68) 100%),
+    linear-gradient(0deg,rgba(5,17,38,.62),rgba(5,17,38,.42)),
+    url("https://images.wallpaperscraft.ru/image/single/orel_ptitsa_dozhd_199710_3840x2160.jpg");
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
   border-top:1px solid rgba(173,207,242,.12);
   border-bottom:1px solid rgba(173,207,242,.12);
 }
