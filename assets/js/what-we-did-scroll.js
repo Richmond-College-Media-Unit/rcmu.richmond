@@ -13,8 +13,9 @@
     originals.forEach(card=>{
       const clone=card.cloneNode(true);
       clone.setAttribute('data-scroll-clone','true');
-      clone.setAttribute('aria-hidden','true');
-      clone.querySelectorAll('a,button,[tabindex]').forEach(el=>el.setAttribute('tabindex','-1'));
+      /* Loop copies must remain fully interactive and keyboard accessible. */
+      clone.removeAttribute('aria-hidden');
+      clone.querySelectorAll('a,button,[tabindex]').forEach(el=>el.removeAttribute('tabindex'));
       rail.appendChild(clone);
     });
 
