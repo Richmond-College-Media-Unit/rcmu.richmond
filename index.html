@@ -20,7 +20,7 @@
   "alternateName": ["RCMU", "Richmond College Media Unit"],
   "url": "https://rcmu.pages.dev/"
 }
-</script><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/responsive.css"><link rel="stylesheet" href="assets/css/animations.css"><link rel="stylesheet" href="assets/css/brand-refresh.css?v=20261210-close-ring-final">
+</script><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/responsive.css"><link rel="stylesheet" href="assets/css/animations.css"><link rel="stylesheet" href="assets/css/brand-refresh.css?v=20261210-no-close-control">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=20261209-logo-zoom">
   <link rel="apple-touch-icon" href="/assets/icons/logowhite-02.png">
   <link rel="manifest" href="/manifest.webmanifest?v=20261209-logo-zoom">
@@ -230,8 +230,7 @@
 
 <dialog class="rcmu-welcome" id="rcmu-welcome-dialog" aria-labelledby="rcmu-welcome-title" aria-describedby="rcmu-welcome-copy">
   <div class="rcmu-welcome-card">
-    <button class="rcmu-welcome-close" type="button" aria-label="Close welcome message" data-rcmu-welcome-close ><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
-    
+
     <span class="rcmu-welcome-kicker">RICHMOND COLLEGE MEDIA UNIT</span>
     <h2 class="rcmu-welcome-title" id="rcmu-welcome-title">Introducing<span class="rcmu-welcome-domain" aria-label="rcmu.lk"><span aria-hidden="true">r</span><span aria-hidden="true">c</span><span aria-hidden="true">m</span><span aria-hidden="true">u</span><span aria-hidden="true">.</span><span aria-hidden="true">l</span><span aria-hidden="true">k</span></span></h2>
     <div class="rcmu-welcome-divider" aria-hidden="true"></div>
@@ -244,9 +243,10 @@
 (function(){
   const dialog=document.getElementById('rcmu-welcome-dialog');
   if(!dialog || typeof dialog.showModal!=='function') return;
+  const enter=dialog.querySelector('.rcmu-welcome-enter');
   const close=()=>{if(dialog.open) dialog.close();};
-  dialog.querySelectorAll('[data-rcmu-welcome-close]').forEach(button=>button.addEventListener('click',close));
-  dialog.addEventListener('click',event=>{if(event.target===dialog) close();});
+  if(enter) enter.addEventListener('click',close);
+  dialog.addEventListener('cancel',event=>event.preventDefault());
   const showWelcome=()=>window.setTimeout(()=>{
     if(!dialog.open) dialog.showModal();
   },450);
