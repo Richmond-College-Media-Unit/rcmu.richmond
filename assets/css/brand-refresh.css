@@ -2105,3 +2105,32 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   }
   .rcmu-welcome-domain > span{display:inline}
 }
+
+
+/* RCMU welcome popup — minimal premium icon-only close button */
+#rcmu-welcome-dialog .rcmu-welcome-close{
+  position:absolute;top:16px;right:16px;
+  display:grid;place-items:center;
+  width:44px;height:44px;padding:0;margin:0;
+  color:rgba(235,242,251,.82);
+  background:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0;box-shadow:none!important;
+  outline:none;appearance:none;-webkit-appearance:none;cursor:pointer;
+  transition:color .2s ease,transform .24s cubic-bezier(.2,.8,.2,1);
+}
+#rcmu-welcome-dialog .rcmu-welcome-close svg{
+  display:block;width:20px;height:20px;fill:none;stroke:currentColor;
+  stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1);
+}
+#rcmu-welcome-dialog .rcmu-welcome-close:hover{
+  color:#fff;background:transparent!important;border:0!important;
+  box-shadow:none!important;transform:scale(1.06);
+}
+#rcmu-welcome-dialog .rcmu-welcome-close:hover svg{transform:rotate(90deg)}
+#rcmu-welcome-dialog .rcmu-welcome-close:active{transform:scale(.92)}
+#rcmu-welcome-dialog .rcmu-welcome-close:focus-visible{
+  outline:1px solid rgba(235,242,251,.45)!important;outline-offset:3px;
+}
+@media(max-width:520px){#rcmu-welcome-dialog .rcmu-welcome-close{top:12px;right:12px;width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){#rcmu-welcome-dialog .rcmu-welcome-close,#rcmu-welcome-dialog .rcmu-welcome-close svg{transition:none}}
