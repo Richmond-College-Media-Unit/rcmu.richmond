@@ -1756,3 +1756,31 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   .eagle-crew-watch:hover{transform:none}
 }
 
+
+
+/* Minimal Eagle Crew player control: play / pause only */
+.eagle-crew-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  min-height:46px;
+  margin-top:13px;
+  border:1px solid rgba(169,211,255,.28);
+  border-radius:7px;
+  background:linear-gradient(110deg,rgba(169,207,255,.13),rgba(255,255,255,.035));
+  color:#eef6ff;
+  font:800 9px/1 "Plus Jakarta Sans",sans-serif;
+  letter-spacing:.17em;
+  cursor:pointer;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.eagle-crew-toggle:hover:not(:disabled){
+  transform:translateY(-1px);
+  border-color:rgba(190,222,255,.65);
+  background:rgba(169,207,255,.15);
+}
+.eagle-crew-toggle:disabled{opacity:.55;cursor:wait}
+.eagle-crew-toggle-icon{font-size:13px;color:#a9cfff}
+@media(prefers-reduced-motion:reduce){.eagle-crew-toggle{transition:none}.eagle-crew-toggle:hover{transform:none}}
