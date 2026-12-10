@@ -20,7 +20,7 @@
   "alternateName": ["RCMU", "Richmond College Media Unit"],
   "url": "https://rcmu.pages.dev/"
 }
-</script><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/responsive.css"><link rel="stylesheet" href="assets/css/animations.css"><link rel="stylesheet" href="assets/css/brand-refresh.css?v=20261210-close-icon-pro">
+</script><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/responsive.css"><link rel="stylesheet" href="assets/css/animations.css"><link rel="stylesheet" href="assets/css/brand-refresh.css?v=20261210-popup-every-visit">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=20261209-logo-zoom">
   <link rel="apple-touch-icon" href="/assets/icons/logowhite-02.png">
   <link rel="manifest" href="/manifest.webmanifest?v=20261209-logo-zoom">
@@ -244,18 +244,14 @@
 (function(){
   const dialog=document.getElementById('rcmu-welcome-dialog');
   if(!dialog || typeof dialog.showModal!=='function') return;
-  const storageKey='rcmuWelcomeCinematic20261210';
   const close=()=>{if(dialog.open) dialog.close();};
   dialog.querySelectorAll('[data-rcmu-welcome-close]').forEach(button=>button.addEventListener('click',close));
   dialog.addEventListener('click',event=>{if(event.target===dialog) close();});
-  dialog.addEventListener('close',()=>{
-    try{sessionStorage.setItem(storageKey,'1');}catch(error){}
-  });
-  let alreadySeen=false;
-  try{alreadySeen=sessionStorage.getItem(storageKey)==='1';}catch(error){}
-  if(!alreadySeen){
-    window.addEventListener('load',()=>window.setTimeout(()=>{if(!dialog.open) dialog.showModal();},450),{once:true});
-  }
+  const showWelcome=()=>window.setTimeout(()=>{
+    if(!dialog.open) dialog.showModal();
+  },450);
+  if(document.readyState==='complete') showWelcome();
+  else window.addEventListener('load',showWelcome,{once:true});
 })();
 </script>
 
