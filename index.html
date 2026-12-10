@@ -20,7 +20,7 @@
   "alternateName": ["RCMU", "Richmond College Media Unit"],
   "url": "https://rcmu.pages.dev/"
 }
-</script><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/responsive.css"><link rel="stylesheet" href="assets/css/animations.css"><link rel="stylesheet" href="assets/css/brand-refresh.css?v=20261210-rcmu-cinematic-motion">
+</script><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/responsive.css"><link rel="stylesheet" href="assets/css/animations.css"><link rel="stylesheet" href="assets/css/brand-refresh.css?v=20261210-rcmu-signature-motion">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=20261209-logo-zoom">
   <link rel="apple-touch-icon" href="/assets/icons/logowhite-02.png">
   <link rel="manifest" href="/manifest.webmanifest?v=20261209-logo-zoom">
@@ -233,7 +233,7 @@
     <button class="rcmu-welcome-close" type="button" aria-label="Close welcome message" data-rcmu-welcome-close autofocus>&times;</button>
     
     <span class="rcmu-welcome-kicker">RICHMOND COLLEGE MEDIA UNIT</span>
-    <h2 class="rcmu-welcome-title" id="rcmu-welcome-title">Introducing<span>rcmu.lk</span></h2>
+    <h2 class="rcmu-welcome-title" id="rcmu-welcome-title">Introducing<span class="rcmu-welcome-domain" aria-label="rcmu.lk"><span aria-hidden="true">r</span><span aria-hidden="true">c</span><span aria-hidden="true">m</span><span aria-hidden="true">u</span><span aria-hidden="true">.</span><span aria-hidden="true">l</span><span aria-hidden="true">k</span></span></h2>
     <div class="rcmu-welcome-divider" aria-hidden="true"></div>
     <p class="rcmu-welcome-copy" id="rcmu-welcome-copy">A new digital home for the stories, creativity and spirit of the Richmond College Media Unit.</p>
     <span class="rcmu-welcome-meta">EXPLORE THE TRUTH · EST. 2002</span>
@@ -244,7 +244,7 @@
 (function(){
   const dialog=document.getElementById('rcmu-welcome-dialog');
   if(!dialog || typeof dialog.showModal!=='function') return;
-  const storageKey='rcmuWelcomeSeen20261210';
+  const storageKey='rcmuWelcomeCinematic20261210';
   const close=()=>{if(dialog.open) dialog.close();};
   dialog.querySelectorAll('[data-rcmu-welcome-close]').forEach(button=>button.addEventListener('click',close));
   dialog.addEventListener('click',event=>{if(event.target===dialog) close();});
