@@ -1968,3 +1968,140 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
     filter:none;
   }
 }
+
+
+/* RCMU signature reveal — cinematic frame + kinetic domain typography */
+.rcmu-welcome-card{
+  transform-style:preserve-3d;
+  perspective:900px;
+}
+.rcmu-welcome-card:before{
+  animation:rcmu-welcome-frame-draw .95s cubic-bezier(.16,1,.3,1) .12s both;
+}
+.rcmu-welcome[open] .rcmu-welcome-card{
+  animation:rcmu-welcome-signature-entry .95s cubic-bezier(.16,1,.3,1) both;
+}
+.rcmu-welcome[open] .rcmu-welcome-kicker{
+  animation:rcmu-welcome-kicker-reveal .65s cubic-bezier(.2,.8,.2,1) .24s both;
+}
+.rcmu-welcome[open] .rcmu-welcome-title{
+  animation:rcmu-welcome-heading-reveal .72s cubic-bezier(.2,.8,.2,1) .34s both;
+}
+.rcmu-welcome-domain{
+  display:block;
+  white-space:nowrap;
+  perspective:500px;
+}
+.rcmu-welcome-domain > span{
+  display:inline-block;
+  opacity:0;
+  transform:translate3d(0,34px,0) rotateX(-75deg) scale(.72);
+  transform-origin:50% 100%;
+  animation:none;
+}
+.rcmu-welcome[open] .rcmu-welcome-domain > span{
+  animation:rcmu-welcome-glyph-assemble .72s cubic-bezier(.16,1,.3,1) both;
+}
+.rcmu-welcome[open] .rcmu-welcome-domain > span:nth-child(1){animation-delay:.48s}
+.rcmu-welcome[open] .rcmu-welcome-domain > span:nth-child(2){animation-delay:.535s}
+.rcmu-welcome[open] .rcmu-welcome-domain > span:nth-child(3){animation-delay:.59s}
+.rcmu-welcome[open] .rcmu-welcome-domain > span:nth-child(4){animation-delay:.645s}
+.rcmu-welcome[open] .rcmu-welcome-domain > span:nth-child(5){animation-delay:.70s}
+.rcmu-welcome[open] .rcmu-welcome-domain > span:nth-child(6){animation-delay:.755s}
+.rcmu-welcome[open] .rcmu-welcome-domain > span:nth-child(7){animation-delay:.81s}
+.rcmu-welcome-domain:after{
+  content:"";
+  display:block;
+  width:0;
+  height:2px;
+  margin:8px auto 0;
+  border-radius:2px;
+  background:linear-gradient(90deg,transparent,#8fb8e5 20%,#fff 50%,#8fb8e5 80%,transparent);
+  box-shadow:0 0 16px rgba(137,186,235,.5);
+  opacity:0;
+}
+.rcmu-welcome[open] .rcmu-welcome-domain:after{
+  animation:rcmu-welcome-domain-underline .7s cubic-bezier(.16,1,.3,1) 1.02s both;
+}
+.rcmu-welcome[open] .rcmu-welcome-divider{
+  animation:rcmu-welcome-divider-draw .65s cubic-bezier(.16,1,.3,1) 1.08s both;
+}
+.rcmu-welcome[open] .rcmu-welcome-copy{
+  animation:rcmu-welcome-copy-settle .62s cubic-bezier(.2,.8,.2,1) 1.16s both;
+}
+.rcmu-welcome[open] .rcmu-welcome-meta{
+  animation:rcmu-welcome-copy-settle .58s cubic-bezier(.2,.8,.2,1) 1.27s both;
+}
+.rcmu-welcome[open] .rcmu-welcome-enter{
+  animation:rcmu-welcome-cta-arrive .68s cubic-bezier(.16,1,.3,1) 1.32s both;
+}
+.rcmu-welcome-enter:before{
+  z-index:1;
+  pointer-events:none;
+}
+.rcmu-welcome[open] .rcmu-welcome-enter:before{
+  animation:rcmu-welcome-cta-sheen .9s cubic-bezier(.2,.7,.2,1) 1.72s both;
+}
+@keyframes rcmu-welcome-signature-entry{
+  0%{opacity:0;transform:translate3d(0,48px,0) scale(.76) rotateX(13deg);filter:blur(10px)}
+  55%{opacity:1;transform:translate3d(0,-7px,0) scale(1.025) rotateX(0);filter:blur(0)}
+  76%{transform:translate3d(0,2px,0) scale(.994)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+@keyframes rcmu-welcome-frame-draw{
+  0%{opacity:0;transform:scale(.94)}
+  100%{opacity:1;transform:scale(1)}
+}
+@keyframes rcmu-welcome-kicker-reveal{
+  0%{opacity:0;transform:translate3d(0,13px,0);letter-spacing:.42em}
+  100%{opacity:1;transform:translate3d(0,0,0);letter-spacing:.23em}
+}
+@keyframes rcmu-welcome-heading-reveal{
+  0%{opacity:0;transform:translate3d(0,18px,0);clip-path:inset(0 0 100% 0)}
+  100%{opacity:1;transform:translate3d(0,0,0);clip-path:inset(0 0 0 0)}
+}
+@keyframes rcmu-welcome-glyph-assemble{
+  0%{opacity:0;transform:translate3d(0,34px,0) rotateX(-75deg) scale(.72);filter:blur(7px)}
+  68%{opacity:1;transform:translate3d(0,-3px,0) rotateX(8deg) scale(1.08);filter:blur(0)}
+  100%{opacity:1;transform:translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0)}
+}
+@keyframes rcmu-welcome-domain-underline{
+  0%{width:0;opacity:0}
+  100%{width:72%;opacity:1}
+}
+@keyframes rcmu-welcome-divider-draw{
+  0%{opacity:0;transform:scaleX(0)}
+  100%{opacity:1;transform:scaleX(1)}
+}
+@keyframes rcmu-welcome-copy-settle{
+  0%{opacity:0;transform:translate3d(0,12px,0)}
+  100%{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes rcmu-welcome-cta-arrive{
+  0%{opacity:0;transform:translate3d(0,16px,0) scale(.92)}
+  70%{opacity:1;transform:translate3d(0,-2px,0) scale(1.035)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@media(max-width:480px){
+  .rcmu-welcome-domain{letter-spacing:-.07em}
+  .rcmu-welcome-domain > span{transform-origin:50% 80%}
+}
+@media(prefers-reduced-motion:reduce){
+  .rcmu-welcome[open] .rcmu-welcome-card,
+  .rcmu-welcome[open] .rcmu-welcome-kicker,
+  .rcmu-welcome[open] .rcmu-welcome-title,
+  .rcmu-welcome[open] .rcmu-welcome-domain > span,
+  .rcmu-welcome[open] .rcmu-welcome-domain:after,
+  .rcmu-welcome[open] .rcmu-welcome-divider,
+  .rcmu-welcome[open] .rcmu-welcome-copy,
+  .rcmu-welcome[open] .rcmu-welcome-meta,
+  .rcmu-welcome[open] .rcmu-welcome-enter,
+  .rcmu-welcome[open] .rcmu-welcome-enter:before{
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important;
+    filter:none!important;
+    clip-path:none!important;
+  }
+  .rcmu-welcome-domain > span{display:inline}
+}
