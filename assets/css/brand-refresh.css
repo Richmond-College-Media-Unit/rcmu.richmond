@@ -2149,3 +2149,27 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 }
 @media(max-width:520px){.rcmu-welcome-close{top:12px;right:12px;width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){.rcmu-welcome-close,.rcmu-welcome-close svg{transition:none}}
+
+
+/* Final override: prevent the autofocus ring from appearing as a blue circle */
+#rcmu-welcome-dialog .rcmu-welcome-card > button.rcmu-welcome-close,
+#rcmu-welcome-dialog .rcmu-welcome-card > button.rcmu-welcome-close:hover,
+#rcmu-welcome-dialog .rcmu-welcome-card > button.rcmu-welcome-close:active{
+  background:transparent !important;
+  background-image:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+  outline:0 !important;
+  -webkit-appearance:none;
+  appearance:none;
+}
+#rcmu-welcome-dialog .rcmu-welcome-card > button.rcmu-welcome-close:focus-visible{
+  outline:2px solid rgba(225,238,255,.9) !important;
+  outline-offset:4px !important;
+  box-shadow:none !important;
+}
+#rcmu-welcome-dialog .rcmu-welcome-card > button.rcmu-welcome-close::before,
+#rcmu-welcome-dialog .rcmu-welcome-card > button.rcmu-welcome-close::after{
+  content:none !important;
+  display:none !important;
+}
