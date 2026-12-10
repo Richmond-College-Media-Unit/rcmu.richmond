@@ -2105,3 +2105,42 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   }
   .rcmu-welcome-domain > span{display:inline}
 }
+
+
+/* RCMU welcome popup — refined accessible close control */
+.rcmu-welcome-close{
+  width:44px;
+  height:44px;
+  top:16px;
+  right:16px;
+  color:rgba(232,241,252,.88);
+  background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
+  border:1px solid rgba(205,224,247,.22);
+  box-shadow:0 5px 18px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.09);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  transition:color .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.2,.8,.2,1);
+}
+.rcmu-welcome-close svg{
+  display:block;
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1);
+}
+.rcmu-welcome-close:hover{
+  color:#fff;
+  transform:translateY(-1px);
+  background:linear-gradient(145deg,rgba(111,157,210,.25),rgba(255,255,255,.09));
+  border-color:rgba(202,225,252,.48);
+  box-shadow:0 8px 24px rgba(0,0,0,.24),0 0 0 3px rgba(154,190,232,.07),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.rcmu-welcome-close:hover svg{transform:rotate(90deg)}
+.rcmu-welcome-close:active{transform:scale(.94)}
+.rcmu-welcome-close:focus-visible{outline:2px solid #b9d8ff;outline-offset:3px}
+@media(max-width:520px){.rcmu-welcome-close{top:12px;right:12px;width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.rcmu-welcome-close,.rcmu-welcome-close svg{transition:none}}
