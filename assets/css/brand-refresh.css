@@ -2241,3 +2241,18 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
     transition:none!important;
   }
 }
+
+
+/* HARD FIX: second-round What We Did loop cards must have working CTAs */
+.rcmu-work-grid[data-work-scroller] > .rcmu-work-card[data-scroll-clone] .rcmu-work-read,
+.rcmu-work-grid[data-work-scroller] > .rcmu-work-card[data-scroll-clone] a,
+.rcmu-work-grid[data-work-scroller] > .rcmu-work-card[data-scroll-clone] button{
+  pointer-events:auto!important;
+  position:relative!important;
+  z-index:10!important;
+  cursor:pointer!important;
+}
+.rcmu-work-grid[data-work-scroller] > .rcmu-work-card[data-scroll-clone] .rcmu-work-body,
+.rcmu-work-grid[data-work-scroller] > .rcmu-work-card[data-scroll-clone] .rcmu-work-read{
+  pointer-events:auto!important;
+}
