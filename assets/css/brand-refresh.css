@@ -1290,18 +1290,3 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 @media(prefers-reduced-transparency:reduce){
   .site-nav{background:rgba(5,17,39,.96);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
-
-
-/* One gentle pop when the glass navbar is hovered */
-@media(hover:hover) and (pointer:fine){
-  .site-nav{transform:translateY(0) scale(1);transform-origin:center;transition:transform .22s ease,box-shadow .22s ease}
-  .site-nav:hover{animation:rcmu-nav-pop .42s cubic-bezier(.2,.8,.25,1) 1 both;box-shadow:0 20px 52px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)}
-}
-@keyframes rcmu-nav-pop{
-  0%{transform:translateY(0) scale(1)}
-  55%{transform:translateY(-4px) scale(1.025)}
-  100%{transform:translateY(0) scale(1)}
-}
-@media(prefers-reduced-motion:reduce){
-  .site-nav:hover{animation:none}
-}
