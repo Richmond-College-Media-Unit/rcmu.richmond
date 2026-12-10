@@ -1290,3 +1290,23 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 @media(prefers-reduced-transparency:reduce){
   .site-nav{background:rgba(5,17,39,.96);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* One-time pop on hover for each What We Did story card */
+@media(hover:hover) and (pointer:fine){
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card{
+    transform:translateY(0) scale(1);
+    transform-origin:center;
+  }
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card:hover{
+    animation:rcmu-work-card-pop .42s cubic-bezier(.2,.8,.25,1) 1 both;
+  }
+}
+@keyframes rcmu-work-card-pop{
+  0%{transform:translateY(0) scale(1)}
+  55%{transform:translateY(-7px) scale(1.035)}
+  100%{transform:translateY(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card:hover{animation:none}
+}
+
