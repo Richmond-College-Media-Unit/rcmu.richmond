@@ -1815,3 +1815,50 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   .rcmu-welcome::backdrop{animation:none}
   .rcmu-welcome-close,.rcmu-welcome-enter{transition:none}
 }
+
+
+/* RCMU welcome popup — staggered text choreography */
+.rcmu-welcome[open] .rcmu-welcome-kicker,
+.rcmu-welcome[open] .rcmu-welcome-title,
+.rcmu-welcome[open] .rcmu-welcome-title span,
+.rcmu-welcome[open] .rcmu-welcome-divider,
+.rcmu-welcome[open] .rcmu-welcome-copy,
+.rcmu-welcome[open] .rcmu-welcome-meta,
+.rcmu-welcome[open] .rcmu-welcome-enter{
+  animation:rcmu-welcome-text-in .58s cubic-bezier(.2,.75,.25,1) both;
+}
+.rcmu-welcome[open] .rcmu-welcome-kicker{animation-delay:.12s}
+.rcmu-welcome[open] .rcmu-welcome-title{animation-delay:.22s}
+.rcmu-welcome[open] .rcmu-welcome-title span{
+  animation-name:rcmu-welcome-domain-in;
+  animation-duration:.72s;
+  animation-delay:.38s;
+}
+.rcmu-welcome[open] .rcmu-welcome-divider{animation-delay:.48s}
+.rcmu-welcome[open] .rcmu-welcome-copy{animation-delay:.57s}
+.rcmu-welcome[open] .rcmu-welcome-meta{animation-delay:.67s}
+.rcmu-welcome[open] .rcmu-welcome-enter{animation-delay:.78s}
+@keyframes rcmu-welcome-text-in{
+  0%{opacity:0;transform:translate3d(0,17px,0);filter:blur(7px)}
+  72%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+@keyframes rcmu-welcome-domain-in{
+  0%{opacity:0;transform:translate3d(0,13px,0) scale(.96);filter:blur(9px);letter-spacing:-.11em}
+  68%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);letter-spacing:-.078em}
+}
+@media(prefers-reduced-motion:reduce){
+  .rcmu-welcome[open] .rcmu-welcome-kicker,
+  .rcmu-welcome[open] .rcmu-welcome-title,
+  .rcmu-welcome[open] .rcmu-welcome-title span,
+  .rcmu-welcome[open] .rcmu-welcome-divider,
+  .rcmu-welcome[open] .rcmu-welcome-copy,
+  .rcmu-welcome[open] .rcmu-welcome-meta,
+  .rcmu-welcome[open] .rcmu-welcome-enter{
+    animation:none;
+    opacity:1;
+    transform:none;
+    filter:none;
+  }
+}
