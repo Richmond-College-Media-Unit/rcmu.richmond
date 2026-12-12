@@ -75,12 +75,7 @@
     rail.addEventListener('touchstart',()=>{clearTimeout(touchResumeTimer);pause();},{passive:true});
     rail.addEventListener('touchend',()=>{clearTimeout(touchResumeTimer);touchResumeTimer=setTimeout(resume,700);},{passive:true});
     rail.addEventListener('touchcancel',()=>{clearTimeout(touchResumeTimer);touchResumeTimer=setTimeout(resume,300);},{passive:true});
-    rail.addEventListener('wheel',event=>{
-      if(Math.abs(event.deltaY)>=Math.abs(event.deltaX) && event.deltaY!==0){
-        event.preventDefault();
-        window.scrollBy({top:event.deltaY,left:0,behavior:'auto'});
-      }
-    },{passive:false});
+    /* Let vertical wheel events bubble naturally to the page. */
 
     document.addEventListener('visibilitychange',()=>{lastTime=0;});
     window.addEventListener('resize',measure,{passive:true});
