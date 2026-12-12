@@ -9,13 +9,13 @@
     if(originals.length<2) return;
     rail.dataset.carouselReady='true';
 
-    /* Keep five source cards; duplicate them only as the seamless loop buffer. */
     originals.forEach(card=>{
       const clone=card.cloneNode(true);
       clone.setAttribute('data-scroll-clone','true');
-      /* Loop copies must remain fully interactive and keyboard accessible. */
-      clone.removeAttribute('aria-hidden');
-      clone.querySelectorAll('a,button,[tabindex]').forEach(el=>el.removeAttribute('tabindex'));
+      clone.setAttribute('aria-hidden','true');
+      clone.inert=true;
+      clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+      clone.querySelectorAll('a,button,input,select,textarea,[tabindex],[contenteditable="true"]').forEach(el=>el.setAttribute('tabindex','-1'));
       rail.appendChild(clone);
     });
 
@@ -28,7 +28,8 @@
       Array.from(rail.children).forEach(card=>card.classList.add('is-in-view'));
     }
 
-    let paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused=motion.matches;
     let lastTime=0;
     let frame=0;
     let loopWidth=0;
@@ -38,36 +39,50 @@
     function measure(){
       const firstClone=rail.querySelector('[data-scroll-clone]');
       if(!firstClone) return;
-      const first=originals[0];
-      loopWidth=firstClone.offsetLeft-first.offsetLeft;
+      loopWidth=firstClone.offsetLeft-originals[0].offsetLeft;
     }
 
-    function pause(){paused=true;}
-    function resume(){
-      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-        paused=false;
-        lastTime=0;
-      }
+    function stopFrame(){
+      if(frame) cancelAnimationFrame(frame);
+      frame=0;
+      lastTime=0;
+    }
+
+    function schedule(){
+      if(!frame && !paused && !document.hidden) frame=requestAnimationFrame(animate);
     }
 
     function animate(now){
+      frame=0;
+      if(paused || document.hidden) return;
       if(!lastTime) lastTime=now;
       const elapsed=Math.min((now-lastTime)/1000,.032);
       lastTime=now;
-      if(!paused && !document.hidden && loopWidth>0){
+      if(loopWidth>0){
         rail.scrollLeft+=speed*elapsed;
         if(rail.scrollLeft>=loopWidth) rail.scrollLeft-=loopWidth;
       }
-      frame=requestAnimationFrame(animate);
+      schedule();
     }
 
-    /* Pause over every visible card, including the second-round loop clones. */
+    function pause(){
+      paused=true;
+      stopFrame();
+    }
+
+    function resume(){
+      if(!motion.matches){
+        paused=false;
+        lastTime=0;
+        schedule();
+      }
+    }
+
     rail.addEventListener('pointerover',event=>{
       if(event.pointerType==='mouse' && event.target.closest('.rcmu-work-card')) pause();
     });
     rail.addEventListener('pointerout',event=>{
-      if(event.pointerType==='mouse' &&
-         event.target.closest('.rcmu-work-card') &&
+      if(event.pointerType==='mouse' && event.target.closest('.rcmu-work-card') &&
          !event.relatedTarget?.closest('.rcmu-work-card')) resume();
     });
     rail.addEventListener('focusin',pause);
@@ -75,17 +90,21 @@
     rail.addEventListener('touchstart',()=>{clearTimeout(touchResumeTimer);pause();},{passive:true});
     rail.addEventListener('touchend',()=>{clearTimeout(touchResumeTimer);touchResumeTimer=setTimeout(resume,700);},{passive:true});
     rail.addEventListener('touchcancel',()=>{clearTimeout(touchResumeTimer);touchResumeTimer=setTimeout(resume,300);},{passive:true});
-    /* Let vertical wheel events bubble naturally to the page. */
 
-    document.addEventListener('visibilitychange',()=>{lastTime=0;});
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden) stopFrame();
+      else schedule();
+    });
     window.addEventListener('resize',measure,{passive:true});
     if(document.fonts?.ready) document.fonts.ready.then(measure);
-    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-    if(motion.addEventListener) motion.addEventListener('change',e=>e.matches?pause():resume());
-    else if(motion.addListener) motion.addListener(e=>e.matches?pause():resume());
+    if(motion.addEventListener) motion.addEventListener('change',event=>event.matches?pause():resume());
+    else if(motion.addListener) motion.addListener(event=>event.matches?pause():resume());
 
-    requestAnimationFrame(()=>{measure();frame=requestAnimationFrame(animate);});
-    window.addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true});
+    requestAnimationFrame(()=>{measure();schedule();});
+    window.addEventListener('pagehide',()=>{
+      stopFrame();
+      clearTimeout(touchResumeTimer);
+    },{once:true});
   }
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initWhatWeDidCarousel,{once:true});

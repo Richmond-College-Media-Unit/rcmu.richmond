@@ -39,7 +39,7 @@
 <canvas id="rcmu-premium-snow" aria-hidden="true"></canvas>
 
 <div class="hero-slides" aria-hidden="true">
-<div class="hero-slide active" style="background-image:url('assets/images/slideshow/%27.jpg.jpeg')"></div>
+<div class="hero-slide active" style="background-image:url('assets/images/slideshow/552498930_1199220922016496_1734260649468582434_n.jpg.jpeg')"></div>
 <div class="hero-slide" style="background-image:url('assets/images/slideshow/552498930_1199220922016496_1734260649468582434_n.jpg.jpeg')"></div>
 <div class="hero-slide" style="background-image:url('assets/images/slideshow/553293691_1199225168682738_7548439034921271581_n.jpg.jpeg')"></div>
 <div class="hero-slide" style="background-image:url('assets/images/slideshow/554967856_1199217435350178_3916245436582905890_n.jpg.jpeg')"></div>
@@ -192,7 +192,7 @@
         <p class="eagle-crew-new-description">Behind every frame, voice and publication is a shared commitment to learning, working together and presenting each story with purpose. It is this spirit that continues to shape the identity of RCMU and its motto, <strong>“Explore The Truth.”</strong></p>
       </div>
       <div class="eagle-crew-new-film-column">
-        <div class="eagle-crew-new-film">
+        <div class="eagle-crew-new-film" role="group" aria-label="Eagle Crew video player" tabindex="0">
           <div class="eagle-crew-new-film-glass" aria-hidden="true"></div>
           <video
             src="assets/videos/Introducing Eagle Crew _ Powered By RCMU.mp4"
@@ -200,12 +200,40 @@
             aria-label="Introducing Eagle Crew — Richmond College Media Unit"
             loop
             playsinline
-            preload="metadata"></video>
+            preload="metadata"
+            tabindex="-1"></video>
           <button class="eagle-crew-video-toggle" type="button" aria-label="Play video" aria-pressed="false">
             <svg class="eagle-crew-video-icon eagle-crew-video-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l10 6.2a1 1 0 0 1 0 1.7l-10 6.2c-.7.4-1.6-.1-1.6-.9V5.8Z" fill="currentColor"/></svg>
             <svg class="eagle-crew-video-icon eagle-crew-video-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></svg>
           </button>
-          <span class="eagle-crew-video-hint" aria-hidden="true">CLICK TO PLAY</span>
+          <span class="eagle-crew-video-hint" aria-hidden="true"><strong>CLICK TO PLAY</strong><small>Sound on · Full experience</small></span>
+          <div class="eagle-crew-player-controls" role="group" aria-label="Video controls">
+            <div class="eagle-crew-player-main">
+              <button class="eagle-crew-control-button" type="button" data-action="play" aria-label="Play video">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l10 6.2a1 1 0 0 1 0 1.7l-10 6.2c-.7.4-1.6-.1-1.6-.9V5.8Z" fill="currentColor"/></svg>
+              </button>
+              <span class="eagle-crew-time" data-time="current">0:00</span>
+              <input class="eagle-crew-seek" data-control="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek video">
+              <span class="eagle-crew-time" data-time="duration">0:00</span>
+            </div>
+            <div class="eagle-crew-player-secondary">
+              <button class="eagle-crew-control-button" type="button" data-action="mute" aria-label="Mute video">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5-.5a5 5 0 0 1 0 7m2.5-9.5a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <input class="eagle-crew-volume" data-control="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Video volume">
+              <label class="eagle-crew-speed-label"><span class="visually-hidden">Playback speed</span>
+                <select class="eagle-crew-speed" data-control="speed" aria-label="Playback speed">
+                  <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+                </select>
+              </label>
+              <button class="eagle-crew-control-button eagle-crew-pip" type="button" data-action="pip" aria-label="Picture in picture">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor"/></svg>
+              </button>
+              <button class="eagle-crew-control-button" type="button" data-action="fullscreen" aria-label="Enter fullscreen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
           <span class="eagle-crew-new-film-tag">EXPLORE THE TRUTH</span>
         </div>
         <div class="eagle-crew-new-film-caption"><span>A LOOK INSIDE OUR CREATIVE COMMUNITY</span><span>EST. 2002</span></div>
@@ -235,66 +263,8 @@
 
 
 
-<script>
-document.addEventListener('DOMContentLoaded',()=>{
-  document.querySelectorAll('.eagle-crew-new-film').forEach(frame=>{
-    const video=frame.querySelector('video');
-    const button=frame.querySelector('.eagle-crew-video-toggle');
-    if(!video||!button)return;
-    let hideControlsTimer;
-    const showControls=()=>{
-      frame.classList.remove('eagle-crew-controls-hidden');
-      window.clearTimeout(hideControlsTimer);
-      if(!video.paused&&!video.ended){
-        hideControlsTimer=window.setTimeout(()=>{
-          if(!button.matches(':focus')) frame.classList.add('eagle-crew-controls-hidden');
-        },2200);
-      }
-    };
-    const sync=()=>{
-      const playing=!video.paused&&!video.ended;
-      button.classList.toggle('is-playing',playing);
-      frame.classList.toggle('is-playing',playing);
-      button.setAttribute('aria-pressed',String(playing));
-      button.setAttribute('aria-label',playing?'Pause video':'Play video');
-      if(video.ended){
-        window.clearTimeout(hideControlsTimer);
-        frame.classList.add('eagle-crew-controls-hidden');
-      }else if(!playing){
-        window.clearTimeout(hideControlsTimer);
-        frame.classList.remove('eagle-crew-controls-hidden');
-      }else showControls();
-    };
-    const togglePlayback=()=>{
-      if(video.paused){
-        video.muted=false;
-        video.volume=1;
-        video.play().catch(()=>sync());
-      }else video.pause();
-    };
-    const hideControlsImmediately=()=>{
-      window.clearTimeout(hideControlsTimer);
-      if(!video.paused&&!video.ended&&!button.matches(':focus')){
-        frame.classList.add('eagle-crew-controls-hidden');
-      }
-    };
-    frame.addEventListener('mousemove',showControls);
-    frame.addEventListener('touchstart',showControls,{passive:true});
-    frame.addEventListener('mouseenter',showControls);
-    frame.addEventListener('mouseleave',hideControlsImmediately);
-    button.addEventListener('focus',showControls);
-    button.addEventListener('click',event=>{
-      event.stopPropagation();
-      togglePlayback();
-    });
-    video.addEventListener('click',togglePlayback);
-    video.addEventListener('play',sync);
-    video.addEventListener('pause',sync);
-    video.addEventListener('ended',sync);
-    sync();
-  });
-});
-</script>
+<script src="assets/js/eagle-crew-player.js" defer></script>
+
 <script src="assets/js/navigation.js"></script>
 <script src="assets/js/slideshow.js"></script><script src="assets/js/main.js"></script><script src="assets/js/premium-snow.js" defer></script><script src="assets/js/what-we-did-scroll.js?v=20261210-clone-buttons-hard-fix" defer></script>
 </body></html>

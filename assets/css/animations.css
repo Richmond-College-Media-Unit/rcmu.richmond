@@ -129,3 +129,15 @@
   .hero-shade::after{opacity:.025}
 }
 
+
+
+/* Respect operating-system reduced-motion preferences across the site. */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
