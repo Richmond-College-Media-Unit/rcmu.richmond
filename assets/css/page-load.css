@@ -1,0 +1,28 @@
+/* RCMU Microsoft-style page reveal.
+   Content stays hidden only when the early JavaScript bootstrap has run.
+   With JavaScript disabled, the document remains visible by default. */
+html.rcmu-loading body {
+  opacity: 0;
+  visibility: hidden;
+}
+
+html.rcmu-loaded body {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 420ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.rcmu-loaded body {
+    transition: none;
+  }
+}
+
+@media print {
+  html.rcmu-loading body,
+  html.rcmu-loaded body {
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+  }
+}
