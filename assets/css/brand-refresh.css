@@ -1866,3 +1866,44 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 
 
 
+
+
+/* Eagle Crew video control — static, minimal, no glow or motion */
+.eagle-crew-video-toggle{
+  position:absolute;
+  z-index:5;
+  top:50%;
+  left:50%;
+  display:grid;
+  place-items:center;
+  width:54px;
+  height:54px;
+  padding:0;
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:50%;
+  color:#fff;
+  background:rgba(8,17,30,.72);
+  box-shadow:none;
+  cursor:pointer;
+  transform:translate(-50%,-50%);
+  transition:none;
+  animation:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.eagle-crew-video-toggle:hover,
+.eagle-crew-video-toggle:active{
+  background:rgba(8,17,30,.86);
+  box-shadow:none;
+  transform:translate(-50%,-50%);
+}
+.eagle-crew-video-toggle:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:4px;
+}
+.eagle-crew-video-icon{display:none;width:22px;height:22px}
+.eagle-crew-video-icon-play{margin-left:3px}
+.eagle-crew-video-toggle:not(.is-playing) .eagle-crew-video-icon-play{display:block}
+.eagle-crew-video-toggle.is-playing .eagle-crew-video-icon-pause{display:block}
+@media(max-width:600px){
+  .eagle-crew-video-toggle{width:48px;height:48px}
+}
