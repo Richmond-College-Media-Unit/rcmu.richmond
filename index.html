@@ -198,8 +198,6 @@
             src="assets/videos/Introducing Eagle Crew _ Powered By RCMU.mp4"
             title="Introducing Eagle Crew — Richmond College Media Unit"
             aria-label="Introducing Eagle Crew — Richmond College Media Unit"
-            autoplay
-            muted
             loop
             playsinline
             preload="metadata"></video>
@@ -249,8 +247,11 @@ document.addEventListener('DOMContentLoaded',()=>{
       toggle.setAttribute('aria-label',playing?'Pause video':'Play video');
     };
     toggle.addEventListener('click',()=>{
-      if(video.paused) video.play().catch(()=>sync());
-      else video.pause();
+      if(video.paused){
+        video.muted=false;
+        video.volume=1;
+        video.play().catch(()=>sync());
+      }else video.pause();
     });
     video.addEventListener('play',sync);
     video.addEventListener('pause',sync);
