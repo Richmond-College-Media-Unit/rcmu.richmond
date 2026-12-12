@@ -2027,8 +2027,8 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   visibility:hidden!important;
   pointer-events:none!important;
 }
-.eagle-crew-new-film.eagle-crew-controls-hidden:hover .eagle-crew-video-toggle,
-.eagle-crew-new-film.eagle-crew-controls-hidden:focus-within .eagle-crew-video-toggle{
+.eagle-crew-new-film.eagle-crew-controls-hidden:not(.is-playing):hover .eagle-crew-video-toggle,
+.eagle-crew-new-film.eagle-crew-controls-hidden:not(.is-playing):focus-within .eagle-crew-video-toggle{
   opacity:1!important;
   visibility:visible!important;
   pointer-events:auto!important;
@@ -2082,8 +2082,8 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 /* Eagle Crew player: compact YouTube-inspired controls, without third-party branding. */
 .eagle-crew-new-film{isolation:isolate}
 .eagle-crew-new-film .eagle-crew-video-toggle{z-index:6}
-.eagle-crew-new-film.is-playing .eagle-crew-video-toggle{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-.eagle-crew-new-film:not(.is-playing) .eagle-crew-video-toggle{opacity:1;visibility:visible;pointer-events:auto}
+.eagle-crew-new-film.is-playing .eagle-crew-video-toggle{opacity:0;visibility:hidden;pointer-events:none}
+
 .eagle-crew-new-film .eagle-crew-video-hint{
   top:calc(50% + 55px);display:grid;gap:5px;padding:10px 15px;text-align:center;
   letter-spacing:.12em;box-shadow:0 8px 24px rgba(0,0,0,.22)
@@ -2137,8 +2137,8 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 .eagle-crew-new-film .eagle-crew-new-film-tag{transition:opacity .18s ease,visibility .18s ease}
 .eagle-crew-new-film:focus-visible{outline:2px solid #a9cfff;outline-offset:5px}
 .eagle-crew-new-film .visually-hidden{
-  position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
-  overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0
 }
 @media(max-width:600px){
   .eagle-crew-new-film .eagle-crew-player-controls{left:8px;right:8px;bottom:9px;padding:8px;gap:6px}
@@ -2155,11 +2155,7 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   .eagle-crew-new-film .eagle-crew-new-film-tag{transition:none}
 }
 
-/* Final player interaction overrides: never reveal a pause overlay while playing. */
-.eagle-crew-new-film.is-playing.eagle-crew-controls-hidden:hover .eagle-crew-video-toggle,
-.eagle-crew-new-film.is-playing.eagle-crew-controls-hidden:focus-within .eagle-crew-video-toggle{
-  opacity:0!important;visibility:hidden!important;pointer-events:none!important
-}
+/* Keep the film label clear of the control bar and show volume level accurately. */
 .eagle-crew-new-film .eagle-crew-new-film-tag{top:16px;bottom:auto}
 .eagle-crew-new-film.is-playing .eagle-crew-new-film-tag{opacity:0;visibility:hidden}
 .eagle-crew-volume{background:linear-gradient(90deg,#d8e8ff var(--volume-progress,100%),rgba(222,235,252,.3) var(--volume-progress,100%))}
