@@ -201,10 +201,6 @@
             loop
             playsinline
             preload="metadata"></video>
-          <button class="eagle-crew-video-toggle" type="button" aria-label="Pause video" aria-pressed="true">
-            <svg class="eagle-crew-video-icon eagle-crew-video-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l10 6.2a1 1 0 0 1 0 1.7l-10 6.2c-.7.4-1.6-.1-1.6-.9V5.8Z" fill="currentColor"/></svg>
-            <svg class="eagle-crew-video-icon eagle-crew-video-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor"/></svg>
-          </button>
           <span class="eagle-crew-new-film-tag">EXPLORE THE TRUTH</span>
         </div>
         <div class="eagle-crew-new-film-caption"><span>A LOOK INSIDE OUR CREATIVE COMMUNITY</span><span>EST. 2002</span></div>
@@ -236,29 +232,14 @@
 
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
-  document.querySelectorAll('.eagle-crew-new-film').forEach(frame=>{
-    const video=frame.querySelector('video');
-    const toggle=frame.querySelector('.eagle-crew-video-toggle');
-    if(!video||!toggle)return;
-    const sync=()=>{
-      const playing=!video.paused&&!video.ended;
-      toggle.classList.toggle('is-playing',playing);
-      toggle.setAttribute('aria-pressed',String(playing));
-      toggle.setAttribute('aria-label',playing?'Pause video':'Play video');
-    };
-    const togglePlayback=()=>{
+  document.querySelectorAll('.eagle-crew-new-film video').forEach(video=>{
+    video.addEventListener('click',()=>{
       if(video.paused){
         video.muted=false;
         video.volume=1;
-        video.play().catch(()=>sync());
+        video.play().catch(()=>{});
       }else video.pause();
-    };
-    toggle.addEventListener('click',togglePlayback);
-    video.addEventListener('click',togglePlayback);
-    video.addEventListener('play',sync);
-    video.addEventListener('pause',sync);
-    video.addEventListener('ended',sync);
-    sync();
+    });
   });
 });
 </script>
