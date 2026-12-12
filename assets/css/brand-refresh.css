@@ -1920,3 +1920,53 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   filter:none!important;
   box-shadow:none!important;
 }
+
+
+/* Eagle Crew — refined frosted-glass media control (static interaction). */
+.eagle-crew-new-film .eagle-crew-video-toggle,
+.eagle-crew-new-film .eagle-crew-video-toggle:hover,
+.eagle-crew-new-film .eagle-crew-video-toggle:active,
+.eagle-crew-new-film .eagle-crew-video-toggle:focus{
+  width:66px!important;
+  height:66px!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  border-radius:50%!important;
+  color:#fff!important;
+  background:rgba(12,20,32,.48)!important;
+  background-image:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 18px rgba(0,0,0,.18)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(135%)!important;
+  backdrop-filter:blur(14px) saturate(135%)!important;
+  transform:translate(-50%,-50%)!important;
+  transition:none!important;
+  animation:none!important;
+  filter:none!important;
+}
+.eagle-crew-new-film .eagle-crew-video-toggle:hover,
+.eagle-crew-new-film .eagle-crew-video-toggle:active{
+  background:rgba(12,20,32,.58)!important;
+  border-color:rgba(255,255,255,.9)!important;
+}
+.eagle-crew-new-film .eagle-crew-video-icon{
+  width:25px!important;
+  height:25px!important;
+  color:#fff!important;
+}
+.eagle-crew-new-film .eagle-crew-video-icon-play{margin-left:4px!important}
+.eagle-crew-new-film .eagle-crew-video-toggle:focus-visible{
+  outline:2px solid #fff!important;
+  outline-offset:5px!important;
+}
+@media(max-width:600px){
+  .eagle-crew-new-film .eagle-crew-video-toggle,
+  .eagle-crew-new-film .eagle-crew-video-toggle:hover,
+  .eagle-crew-new-film .eagle-crew-video-toggle:active,
+  .eagle-crew-new-film .eagle-crew-video-toggle:focus{
+    width:58px!important;
+    height:58px!important;
+  }
+  .eagle-crew-new-film .eagle-crew-video-icon{width:23px!important;height:23px!important}
+}
