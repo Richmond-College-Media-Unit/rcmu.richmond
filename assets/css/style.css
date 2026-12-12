@@ -349,3 +349,6 @@ html,body,body *:not(svg):not(svg *){font-family:'HONOR Sans',sans-serif!importa
 .nav-brand img{
   transform:scale(1.14) translateZ(0);
 }
+
+/* Mobile: slightly reduce the hero's vertical height without affecting desktop. */
+@media(max-width:760px){.hero{min-height:88svh;min-height:88vh}}
