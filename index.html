@@ -267,9 +267,16 @@ document.addEventListener('DOMContentLoaded',()=>{
         video.play().catch(()=>sync());
       }else video.pause();
     };
+    const hideControlsImmediately=()=>{
+      window.clearTimeout(hideControlsTimer);
+      if(!video.paused&&!video.ended&&!button.matches(':focus')){
+        frame.classList.add('eagle-crew-controls-hidden');
+      }
+    };
     frame.addEventListener('mousemove',showControls);
     frame.addEventListener('touchstart',showControls,{passive:true});
     frame.addEventListener('mouseenter',showControls);
+    frame.addEventListener('mouseleave',hideControlsImmediately);
     button.addEventListener('focus',showControls);
     button.addEventListener('click',event=>{
       event.stopPropagation();
