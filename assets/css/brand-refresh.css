@@ -2002,3 +2002,15 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
     height:23px!important;
   }
 }
+
+
+/* Remove the outer white rim around the Eagle Crew glass control. */
+.eagle-crew-new-film .eagle-crew-video-toggle,
+.eagle-crew-new-film .eagle-crew-video-toggle:hover,
+.eagle-crew-new-film .eagle-crew-video-toggle:active,
+.eagle-crew-new-film .eagle-crew-video-toggle:focus,
+.eagle-crew-new-film .eagle-crew-video-toggle:focus-visible{
+  border-color:transparent!important;
+  outline:none!important;
+  box-shadow:none!important;
+}
