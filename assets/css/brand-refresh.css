@@ -2016,6 +2016,88 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 }
 
 
+/* Animated play invitation — visible before playback, hidden while playing. */
+.eagle-crew-new-film .eagle-crew-video-hint{
+  position:absolute;
+  z-index:6;
+  top:calc(50% + 58px);
+  left:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:10px 15px;
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:999px;
+  color:#fff;
+  background:rgba(10,18,30,.72);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  box-shadow:0 8px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.19em;
+  line-height:1;
+  white-space:nowrap;
+  pointer-events:none;
+  transform:translateX(-50%);
+  animation:eagleCrewPromptFloat 2s ease-in-out infinite,eagleCrewPromptGlow 2s ease-in-out infinite;
+}
+.eagle-crew-video-hint-pulse{
+  width:7px;
+  height:7px;
+  flex:0 0 7px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 0 0 rgba(255,255,255,.55);
+  animation:eagleCrewPromptPulse 1.6s ease-out infinite;
+}
+.eagle-crew-video-hint svg{
+  width:13px;
+  height:13px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  animation:eagleCrewPromptArrow 1s ease-in-out infinite;
+}
+.eagle-crew-new-film.is-playing .eagle-crew-video-hint{
+  opacity:0;
+  visibility:hidden;
+  animation:none;
+}
+@keyframes eagleCrewPromptFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -5px}
+}
+@keyframes eagleCrewPromptGlow{
+  0%,100%{box-shadow:0 8px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)}
+  50%{box-shadow:0 10px 34px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.2)}
+}
+@keyframes eagleCrewPromptPulse{
+  0%{box-shadow:0 0 0 0 rgba(255,255,255,.48)}
+  75%,100%{box-shadow:0 0 0 8px rgba(255,255,255,0)}
+}
+@keyframes eagleCrewPromptArrow{
+  0%,100%{transform:translateY(-2px)}
+  50%{transform:translateY(2px)}
+}
+@media(max-width:600px){
+  .eagle-crew-new-film .eagle-crew-video-hint{
+    top:calc(50% + 49px);
+    gap:7px;
+    padding:9px 12px;
+    font-size:9px;
+    letter-spacing:.16em;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .eagle-crew-new-film .eagle-crew-video-hint,
+  .eagle-crew-video-hint-pulse,
+  .eagle-crew-video-hint svg{animation:none!important}
+}
+
 /* Eagle Crew play/pause control: hide instantly during playback until user interaction. */
 .eagle-crew-new-film .eagle-crew-video-toggle{
   opacity:1;
