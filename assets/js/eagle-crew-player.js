@@ -23,6 +23,13 @@
 
   let hideTimer = 0;
   let seeking = false;
+  const focusPlayer = () => {
+    try { frame.focus({ preventScroll: true }); } catch (error) { frame.focus(); }
+  };
+
+  if (!document.pictureInPictureEnabled || typeof video.requestPictureInPicture !== 'function') {
+    pipButton.hidden = true;
+  }
 
   const formatTime = value => {
     if (!Number.isFinite(value)) return '0:00';
@@ -110,13 +117,13 @@
     event.preventDefault();
     event.stopPropagation();
     togglePlayback();
-    if (event.detail > 0) centerButton.blur();
+    if (event.detail > 0) { centerButton.blur(); focusPlayer(); }
   });
   playButton.addEventListener('click', event => {
     togglePlayback();
-    if (event.detail > 0) playButton.blur();
+    if (event.detail > 0) { playButton.blur(); focusPlayer(); }
   });
-  video.addEventListener('click', togglePlayback);
+  video.addEventListener('click', () => { togglePlayback(); focusPlayer(); });
   controls.addEventListener('click', event => event.stopPropagation());
 
   video.addEventListener('play', syncPlayback);
@@ -218,6 +225,10 @@
       /* Media session actions vary by browser. */
     }
   }
+
+  document.addEventListener('fullscreenchange', () => {
+    fullscreenButton.setAttribute('aria-label', document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen');
+  });
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && !video.paused) video.pause();
