@@ -258,41 +258,19 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('.eagle-crew-new-film').forEach(frame=>{
     const video=frame.querySelector('video');
     const button=frame.querySelector('.eagle-crew-video-toggle');
-    if(!video||!button)return;
-
-    let dismissedUntilExit=false;
+    if(!video||!button||button.dataset.playerInitialized==='true')return;
+    button.dataset.playerInitialized='true';
 
     const setPlayingUI=playing=>{
       button.classList.toggle('is-playing',playing);
       frame.classList.toggle('is-playing',playing);
+      frame.classList.toggle('eagle-crew-controls-hidden',playing);
       button.setAttribute('aria-pressed',String(playing));
       button.setAttribute('aria-label',playing?'Pause video':'Play video');
-      if(playing){
-        frame.classList.add('eagle-crew-controls-hidden');
-      }else{
-        dismissedUntilExit=false;
-        frame.classList.remove('eagle-crew-controls-hidden');
-      }
     };
 
-    const sync=()=>{
-      setPlayingUI(!video.paused&&!video.ended);
-    };
-
-    const revealForInteraction=()=>{
-      if(video.paused||video.ended){
-        frame.classList.remove('eagle-crew-controls-hidden');
-        return;
-      }
-      if(!dismissedUntilExit){
-        frame.classList.remove('eagle-crew-controls-hidden');
-      }
-    };
-
-    const hideAfterPlayClick=()=>{
-      dismissedUntilExit=true;
-      frame.classList.add('eagle-crew-controls-hidden');
-    };
+    const showPausedUI=()=>setPlayingUI(false);
+    const showPlayingUI=()=>setPlayingUI(true);
 
     const togglePlayback=()=>{
       if(video.paused||video.ended){
@@ -300,39 +278,17 @@ document.addEventListener('DOMContentLoaded',()=>{
         video.volume=1;
         const playRequest=video.play();
         if(playRequest&&typeof playRequest.catch==='function'){
-          playRequest.catch(sync);
+          playRequest.catch(showPausedUI);
         }
-        // Keep the control hidden immediately; media events confirm playback.
         return;
       }
       video.pause();
-      sync();
     };
-
-    frame.addEventListener('pointerenter',()=>{
-      dismissedUntilExit=false;
-      revealForInteraction();
-    });
-    frame.addEventListener('pointerleave',()=>{
-      if(!video.paused&&!video.ended){
-        dismissedUntilExit=true;
-        frame.classList.add('eagle-crew-controls-hidden');
-      }
-    });
-    frame.addEventListener('touchstart',()=>{
-      dismissedUntilExit=false;
-      revealForInteraction();
-    },{passive:true});
 
     button.addEventListener('click',event=>{
       event.preventDefault();
       event.stopPropagation();
-      if(video.paused||video.ended){
-        hideAfterPlayClick();
-        togglePlayback();
-      }else{
-        togglePlayback();
-      }
+      togglePlayback();
     });
 
     video.addEventListener('click',event=>{
@@ -340,11 +296,13 @@ document.addEventListener('DOMContentLoaded',()=>{
       togglePlayback();
     });
 
-    ['play','playing','pause','ended','emptied','error'].forEach(type=>{
-      video.addEventListener(type,sync);
-    });
+    video.addEventListener('play',showPausedUI);
+    video.addEventListener('playing',showPlayingUI);
+    video.addEventListener('pause',showPausedUI);
+    video.addEventListener('ended',showPausedUI);
+    video.addEventListener('error',showPausedUI);
 
-    sync();
+    showPausedUI();
   });
 });
 </script>
