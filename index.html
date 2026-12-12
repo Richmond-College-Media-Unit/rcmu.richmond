@@ -272,31 +272,34 @@ document.addEventListener('DOMContentLoaded',()=>{
     const showPausedUI=()=>setPlayingUI(false);
     const showPlayingUI=()=>setPlayingUI(true);
 
-    const togglePlayback=()=>{
-      if(video.paused||video.ended){
-        video.muted=false;
-        video.volume=1;
+    const startPlayback=()=>{
+      if(!video.paused)return;
+      if(video.ended||(Number.isFinite(video.duration)&&video.currentTime>=video.duration)){
+        try{video.currentTime=0;}catch(error){showPausedUI();return;}
+      }
+      video.muted=false;
+      video.volume=1;
+      try{
         const playRequest=video.play();
         if(playRequest&&typeof playRequest.catch==='function'){
           playRequest.catch(showPausedUI);
         }
-        return;
+      }catch(error){
+        showPausedUI();
       }
-      video.pause();
     };
 
     button.addEventListener('click',event=>{
       event.preventDefault();
       event.stopPropagation();
-      togglePlayback();
+      if(video.paused||video.ended)startPlayback();
+      else video.pause();
     });
 
-    video.addEventListener('click',event=>{
-      event.preventDefault();
-      togglePlayback();
+    video.addEventListener('click',()=>{
+      if(!video.paused&&!video.ended)video.pause();
     });
 
-    video.addEventListener('play',showPausedUI);
     video.addEventListener('playing',showPlayingUI);
     video.addEventListener('pause',showPausedUI);
     video.addEventListener('ended',showPausedUI);
