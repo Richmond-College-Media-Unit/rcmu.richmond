@@ -2016,22 +2016,16 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 }
 
 
-/* Auto-hide the Eagle Crew control while the video is playing. */
+/* Eagle Crew play/pause control: hide instantly during playback until user interaction. */
 .eagle-crew-new-film .eagle-crew-video-toggle{
   opacity:1;
   visibility:visible;
-  transition:opacity .22s ease,visibility .22s ease!important;
+  transition:none!important;
 }
 .eagle-crew-new-film.eagle-crew-controls-hidden .eagle-crew-video-toggle{
   opacity:0!important;
   visibility:hidden!important;
   pointer-events:none!important;
-}
-.eagle-crew-new-film.eagle-crew-controls-hidden:hover .eagle-crew-video-toggle,
-.eagle-crew-new-film.eagle-crew-controls-hidden:focus-within .eagle-crew-video-toggle{
-  opacity:1!important;
-  visibility:visible!important;
-  pointer-events:auto!important;
 }
 @media(prefers-reduced-motion:reduce){
   .eagle-crew-new-film .eagle-crew-video-toggle{transition:none!important}
