@@ -33,17 +33,18 @@
     return hours ? hours + ':' + String(minutes).padStart(2, '0') + ':' + remainder : minutes + ':' + remainder;
   };
 
+  const hasFocusedControl = () => controls.contains(document.activeElement) || centerButton === document.activeElement;
   const showControls = () => {
     frame.classList.remove('eagle-crew-controls-hidden');
     window.clearTimeout(hideTimer);
-    if (!video.paused && !video.ended && !frame.contains(document.activeElement)) {
+    if (!video.paused && !video.ended && !hasFocusedControl()) {
       hideTimer = window.setTimeout(hideControls, 2200);
     }
   };
 
   const hideControls = () => {
     window.clearTimeout(hideTimer);
-    if (!video.paused && !video.ended && !frame.contains(document.activeElement)) {
+    if (!video.paused && !video.ended && !hasFocusedControl()) {
       frame.classList.add('eagle-crew-controls-hidden');
     }
   };
@@ -108,8 +109,12 @@
     event.preventDefault();
     event.stopPropagation();
     togglePlayback();
+    if (event.detail > 0) centerButton.blur();
   });
-  playButton.addEventListener('click', togglePlayback);
+  playButton.addEventListener('click', event => {
+    togglePlayback();
+    if (event.detail > 0) playButton.blur();
+  });
   video.addEventListener('click', togglePlayback);
   controls.addEventListener('click', event => event.stopPropagation());
 
@@ -133,10 +138,11 @@
     updateProgress();
   });
 
-  muteButton.addEventListener('click', () => {
+  muteButton.addEventListener('click', event => {
     video.muted = !video.muted;
     if (!video.muted && video.volume === 0) video.volume = 0.7;
     updateVolume();
+    if (event.detail > 0) muteButton.blur();
   });
   volume.addEventListener('input', () => {
     video.volume = Number(volume.value);
@@ -148,7 +154,7 @@
     video.playbackRate = Number(speed.value);
   });
 
-  fullscreenButton.addEventListener('click', async () => {
+  fullscreenButton.addEventListener('click', async event => {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else if (frame.requestFullscreen) await frame.requestFullscreen();
@@ -156,6 +162,7 @@
     } catch (error) {
       /* Fullscreen can be unavailable in embedded or restricted contexts. */
     }
+    if (event.detail > 0) fullscreenButton.blur();
   });
 
   pipButton.addEventListener('click', async () => {
@@ -175,7 +182,7 @@
     if (!frame.contains(event.relatedTarget)) hideControls();
   });
   frame.addEventListener('keydown', event => {
-    if (event.target.matches('input,select,textarea,button') && event.key !== ' ') return;
+    if (event.target.matches('input,select,textarea') || (event.target.matches('button') && event.key !== ' ')) return;
     const key = event.key.toLowerCase();
     const shortcuts = {
       ' ': () => togglePlayback(),
