@@ -228,33 +228,7 @@
 <div data-include="footer"></div>
 
 
-<dialog class="rcmu-welcome" id="rcmu-welcome-dialog" aria-labelledby="rcmu-welcome-title" aria-describedby="rcmu-welcome-copy">
-  <div class="rcmu-welcome-card">
-    <button class="rcmu-welcome-close" type="button" aria-label="Close welcome popup" data-rcmu-welcome-close><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 
-    <span class="rcmu-welcome-kicker">RICHMOND COLLEGE MEDIA UNIT</span>
-    <h2 class="rcmu-welcome-title" id="rcmu-welcome-title">Introducing<span class="rcmu-welcome-domain" aria-label="rcmu.lk"><span aria-hidden="true">r</span><span aria-hidden="true">c</span><span aria-hidden="true">m</span><span aria-hidden="true">u</span><span aria-hidden="true">.</span><span aria-hidden="true">l</span><span aria-hidden="true">k</span></span></h2>
-    <div class="rcmu-welcome-divider" aria-hidden="true"></div>
-    <p class="rcmu-welcome-copy" id="rcmu-welcome-copy">A new digital home for the stories, creativity and spirit of the Richmond College Media Unit.</p>
-    <span class="rcmu-welcome-meta">EXPLORE THE TRUTH · EST. 2002</span>
-    <button class="rcmu-welcome-enter" type="button">EXPLORE RCMU <span aria-hidden="true">→</span></button>
-  </div>
-</dialog>
-<script>
-(function(){
-  const dialog=document.getElementById('rcmu-welcome-dialog');
-  if(!dialog || typeof dialog.showModal!=='function') return;
-  const close=()=>{if(dialog.open) dialog.close();};
-  dialog.querySelectorAll('[data-rcmu-welcome-close]').forEach(button=>button.addEventListener('click',close));
-  const enter=dialog.querySelector('.rcmu-welcome-enter');
-  if(enter) enter.addEventListener('click',close);
-  const showWelcome=()=>window.setTimeout(()=>{
-    if(!dialog.open) dialog.showModal();
-  },450);
-  if(document.readyState==='complete') showWelcome();
-  else window.addEventListener('load',showWelcome,{once:true});
-})();
-</script>
 
 <script src="assets/js/navigation.js"></script>
 <script src="assets/js/slideshow.js"></script><script src="assets/js/main.js"></script><script src="assets/js/premium-snow.js" defer></script><script src="assets/js/what-we-did-scroll.js?v=20261210-clone-buttons-hard-fix" defer></script>
