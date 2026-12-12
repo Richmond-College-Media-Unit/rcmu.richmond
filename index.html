@@ -246,13 +246,15 @@ document.addEventListener('DOMContentLoaded',()=>{
       toggle.setAttribute('aria-pressed',String(playing));
       toggle.setAttribute('aria-label',playing?'Pause video':'Play video');
     };
-    toggle.addEventListener('click',()=>{
+    const togglePlayback=()=>{
       if(video.paused){
         video.muted=false;
         video.volume=1;
         video.play().catch(()=>sync());
       }else video.pause();
-    });
+    };
+    toggle.addEventListener('click',togglePlayback);
+    video.addEventListener('click',togglePlayback);
     video.addEventListener('play',sync);
     video.addEventListener('pause',sync);
     video.addEventListener('ended',sync);
