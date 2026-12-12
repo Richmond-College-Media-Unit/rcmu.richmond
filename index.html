@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06142f"><meta name="description" content="Official website of the Richmond College Media Unit (RCMU), Sri Lanka. Explore our stories, events, media competitions, publications and achievements.">
+<head>
+<script>
+(function () {
+  var root = document.documentElement;
+  var completed = false;
+  root.classList.add('rcmu-loading');
+  window.__rcmuPageReady = function () {
+    if (completed) return;
+    completed = true;
+    root.classList.remove('rcmu-loading');
+    root.classList.add('rcmu-loaded');
+  };
+  window.addEventListener('load', window.__rcmuPageReady, { once: true });
+  window.setTimeout(window.__rcmuPageReady, 8000);
+})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06142f"><meta name="description" content="Official website of the Richmond College Media Unit (RCMU), Sri Lanka. Explore our stories, events, media competitions, publications and achievements.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://rcmu.pages.dev/">
 <meta property="og:type" content="website">
@@ -32,6 +48,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://rcmu.pages.dev/assets/icons/logowhite-02.png">
     <link rel="stylesheet" href="assets/css/premium-snow.css">
+
+<link rel="stylesheet" href="/assets/css/page-load.css">
 </head>
 <body>
 <header class="site-header"><div data-include="navbar"></div></header>
@@ -332,4 +350,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 <script src="assets/js/navigation.js"></script>
 <script src="assets/js/slideshow.js"></script><script src="assets/js/main.js"></script><script src="assets/js/premium-snow.js" defer></script><script src="assets/js/what-we-did-scroll.js?v=20261210-clone-buttons-hard-fix" defer></script>
+
+<script src="/assets/js/page-load.js" defer></script>
 </body></html>
