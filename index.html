@@ -205,7 +205,6 @@
             <svg class="eagle-crew-video-icon eagle-crew-video-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l10 6.2a1 1 0 0 1 0 1.7l-10 6.2c-.7.4-1.6-.1-1.6-.9V5.8Z" fill="currentColor"/></svg>
             <svg class="eagle-crew-video-icon eagle-crew-video-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></svg>
           </button>
-          <span class="eagle-crew-video-hint" aria-hidden="true">CLICK TO PLAY</span>
           <span class="eagle-crew-new-film-tag">EXPLORE THE TRUTH</span>
         </div>
         <div class="eagle-crew-new-film-caption"><span>A LOOK INSIDE OUR CREATIVE COMMUNITY</span><span>EST. 2002</span></div>
@@ -241,14 +240,12 @@ document.addEventListener('DOMContentLoaded',()=>{
     const video=frame.querySelector('video');
     const button=frame.querySelector('.eagle-crew-video-toggle');
     if(!video||!button)return;
-    let hideControlsTimer;
     const showControls=()=>{
-      frame.classList.remove('eagle-crew-controls-hidden');
-      window.clearTimeout(hideControlsTimer);
-      if(!video.paused&&!video.ended){
-        hideControlsTimer=window.setTimeout(()=>{
-          if(!button.matches(':focus')) frame.classList.add('eagle-crew-controls-hidden');
-        },2200);
+      if(!video.paused&&!video.ended) frame.classList.remove('eagle-crew-controls-hidden');
+    };
+    const hideControlsImmediately=()=>{
+      if(!video.paused&&!video.ended&&!button.matches(':focus')){
+        frame.classList.add('eagle-crew-controls-hidden');
       }
     };
     const sync=()=>{
@@ -257,13 +254,8 @@ document.addEventListener('DOMContentLoaded',()=>{
       frame.classList.toggle('is-playing',playing);
       button.setAttribute('aria-pressed',String(playing));
       button.setAttribute('aria-label',playing?'Pause video':'Play video');
-      if(video.ended){
-        window.clearTimeout(hideControlsTimer);
-        frame.classList.add('eagle-crew-controls-hidden');
-      }else if(!playing){
-        window.clearTimeout(hideControlsTimer);
-        frame.classList.remove('eagle-crew-controls-hidden');
-      }else showControls();
+      if(playing) frame.classList.add('eagle-crew-controls-hidden');
+      else frame.classList.remove('eagle-crew-controls-hidden');
     };
     const togglePlayback=()=>{
       if(video.paused){
@@ -271,12 +263,6 @@ document.addEventListener('DOMContentLoaded',()=>{
         video.volume=1;
         video.play().catch(()=>sync());
       }else video.pause();
-    };
-    const hideControlsImmediately=()=>{
-      window.clearTimeout(hideControlsTimer);
-      if(!video.paused&&!video.ended&&!button.matches(':focus')){
-        frame.classList.add('eagle-crew-controls-hidden');
-      }
     };
     frame.addEventListener('mousemove',showControls);
     frame.addEventListener('touchstart',showControls,{passive:true});
