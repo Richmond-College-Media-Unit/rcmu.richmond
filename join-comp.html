@@ -141,6 +141,7 @@
   <script>
     (() => {
       const runMotion = () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (!window.gsap) return;
         const gsap = window.gsap;
         if (gsap.registerPlugin && window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
@@ -176,33 +177,46 @@
       const hero = document.querySelector('.competition-hero');
       if (canvas && hero) {
         const ctx = canvas.getContext('2d');
-        let width = 0, height = 0, frame = 0, particles = [];
-        const resize = () => {
-          const rect = hero.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          width = rect.width; height = rect.height;
-          canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          const count = Math.min(58, Math.max(24, Math.round(width / 19)));
-          particles = Array.from({length: count}, () => ({x:Math.random()*width,y:Math.random()*height,r:.5+Math.random()*1.5,vx:(Math.random()-.5)*.22,vy:-.12-Math.random()*.22,a:.18+Math.random()*.48}));
-        };
-        const draw = () => {
-          ctx.clearRect(0,0,width,height);
-          for (let i=0;i<particles.length;i++) {
-            const p=particles[i]; p.x+=p.vx; p.y+=p.vy;
-            if(p.y < -8){p.y=height+8;p.x=Math.random()*width;}
-            if(p.x < -8)p.x=width+8; if(p.x > width+8)p.x=-8;
-            ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(177,211,247,'+p.a+')';ctx.fill();
-            for(let j=i+1;j<particles.length;j++){
-              const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);
-              if(d<105){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(137,181,226,'+((1-d/105)*.105)+')';ctx.lineWidth=.7;ctx.stroke();}
+        if (ctx) {
+          const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+          let width = 0, height = 0, frame = 0, particles = [];
+          const resize = () => {
+            const rect = hero.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            width = rect.width; height = rect.height;
+            canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const count = Math.min(58, Math.max(24, Math.round(width / 19)));
+            particles = Array.from({length: count}, () => ({x:Math.random()*width,y:Math.random()*height,r:.5+Math.random()*1.5,vx:(Math.random()-.5)*.22,vy:-.12-Math.random()*.22,a:.18+Math.random()*.48}));
+          };
+          const draw = () => {
+            frame = 0;
+            if (document.hidden) return;
+            ctx.clearRect(0,0,width,height);
+            for (let i=0;i<particles.length;i++) {
+              const p=particles[i];
+              if (!motion.matches) { p.x+=p.vx; p.y+=p.vy; }
+              if(p.y < -8){p.y=height+8;p.x=Math.random()*width;}
+              if(p.x < -8)p.x=width+8; if(p.x > width+8)p.x=-8;
+              ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(177,211,247,'+p.a+')';ctx.fill();
+              for(let j=i+1;j<particles.length;j++){
+                const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);
+                if(d<105){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(137,181,226,'+((1-d/105)*.105)+')';ctx.lineWidth=.7;ctx.stroke();}
+              }
             }
-          }
-          frame=requestAnimationFrame(draw);
-        };
-        resize(); draw();
-        window.addEventListener('resize',resize,{passive:true});
-        document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);}else{cancelAnimationFrame(frame);draw();}});
+            if (!motion.matches && !document.hidden) frame=requestAnimationFrame(draw);
+          };
+          const restart = () => {
+            if (frame) cancelAnimationFrame(frame);
+            frame = 0;
+            if (!document.hidden) draw();
+          };
+          resize(); restart();
+          window.addEventListener('resize',()=>{resize();restart();},{passive:true});
+          document.addEventListener('visibilitychange',restart);
+          if (motion.addEventListener) motion.addEventListener('change',restart);
+          else if (motion.addListener) motion.addListener(restart);
+        }
       }
       const card = document.querySelector('.competition-next-card');
       if (!card) return;
