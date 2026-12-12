@@ -830,7 +830,7 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   overflow-x:auto!important;
   overflow-y:hidden!important;
   overscroll-behavior-x:contain;
-  overscroll-behavior-y:none;
+  overscroll-behavior-y:auto;
   -webkit-overflow-scrolling:touch;
   scroll-behavior:auto;
   scroll-snap-type:none;
