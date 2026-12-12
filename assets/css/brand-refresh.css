@@ -1863,3 +1863,50 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
     font-size:10px!important;
   }
 }
+
+
+/* Eagle Crew video — centered custom playback control */
+.eagle-crew-video-toggle{
+  position:absolute;
+  z-index:5;
+  top:50%;
+  left:50%;
+  display:grid;
+  place-items:center;
+  width:68px;
+  height:68px;
+  padding:0;
+  color:#f7fbff;
+  background:rgba(8,25,48,.72);
+  border:1px solid rgba(218,235,255,.72);
+  border-radius:50%;
+  box-shadow:0 10px 34px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.2);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  transform:translate(-50%,-50%);
+  cursor:pointer;
+  transition:background .25s ease,box-shadow .25s ease,scale .25s ease;
+  animation:eagleCrewControlIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.eagle-crew-video-toggle:hover{
+  background:rgba(112,35,61,.88);
+  box-shadow:0 12px 38px rgba(0,0,0,.4),0 0 0 8px rgba(210,226,247,.1);
+  scale:1.06;
+}
+.eagle-crew-video-toggle:focus-visible{outline:3px solid #d6e8ff;outline-offset:5px}
+.eagle-crew-video-icon{width:25px;height:25px;display:none}
+.eagle-crew-video-icon-play{margin-left:3px}
+.eagle-crew-video-icon-pause{display:block}
+.eagle-crew-video-toggle:not(.is-playing) .eagle-crew-video-icon-play{display:block}
+.eagle-crew-video-toggle:not(.is-playing) .eagle-crew-video-icon-pause{display:none}
+@keyframes eagleCrewControlIn{
+  from{opacity:0;scale:.72;filter:blur(5px)}
+  to{opacity:1;scale:1;filter:blur(0)}
+}
+@media(max-width:600px){
+  .eagle-crew-video-toggle{width:58px;height:58px}
+  .eagle-crew-video-icon{width:22px;height:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .eagle-crew-video-toggle{animation:none;transition:none}
+}
