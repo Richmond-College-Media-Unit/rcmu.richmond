@@ -1907,3 +1907,16 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 @media(max-width:600px){
   .eagle-crew-video-toggle{width:48px;height:48px}
 }
+
+/* Eagle Crew Play/Pause control: never shift or animate on hover/focus. */
+.eagle-crew-new-film .eagle-crew-video-toggle,
+.eagle-crew-new-film .eagle-crew-video-toggle:hover,
+.eagle-crew-new-film .eagle-crew-video-toggle:active,
+.eagle-crew-new-film .eagle-crew-video-toggle:focus,
+.eagle-crew-new-film .eagle-crew-video-toggle:focus-visible{
+  transform:translate(-50%,-50%)!important;
+  transition:none!important;
+  animation:none!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
