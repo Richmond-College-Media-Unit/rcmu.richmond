@@ -190,7 +190,7 @@
     if (!frame.contains(event.relatedTarget)) hideControls();
   });
   frame.addEventListener('keydown', event => {
-    if (event.target.matches('input,select,textarea') || (event.target.matches('button') && event.key !== ' ')) return;
+    if (event.target.matches('input,select,textarea') || (event.target.matches('button') && event.key === ' ')) return;
     const key = event.key.toLowerCase();
     const shortcuts = {
       ' ': () => togglePlayback(),
