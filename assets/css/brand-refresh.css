@@ -2036,3 +2036,45 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 @media(prefers-reduced-motion:reduce){
   .eagle-crew-new-film .eagle-crew-video-toggle{transition:none!important}
 }
+
+
+/* Clear play prompt shown when visitors reach the Eagle Crew video. */
+.eagle-crew-new-film .eagle-crew-video-hint{
+  position:absolute;
+  z-index:5;
+  top:calc(50% + 49px);
+  left:50%;
+  display:block;
+  padding:7px 12px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;
+  color:rgba(255,255,255,.96);
+  background:rgba(12,20,32,.58);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.16em;
+  line-height:1;
+  white-space:nowrap;
+  pointer-events:none;
+  transform:translateX(-50%);
+  transition:opacity .18s ease,visibility .18s ease;
+}
+.eagle-crew-new-film.is-playing .eagle-crew-video-hint{
+  opacity:0;
+  visibility:hidden;
+}
+.eagle-crew-new-film.eagle-crew-controls-hidden .eagle-crew-video-hint{
+  opacity:0!important;
+  visibility:hidden!important;
+}
+@media(max-width:600px){
+  .eagle-crew-new-film .eagle-crew-video-hint{
+    top:calc(50% + 43px);
+    font-size:8px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .eagle-crew-new-film .eagle-crew-video-hint{transition:none}
+}
