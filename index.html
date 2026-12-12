@@ -284,9 +284,10 @@ document.addEventListener('DOMContentLoaded',()=>{
         if(playRequest&&typeof playRequest.catch==='function'){
           playRequest.catch(sync);
         }
-      }else{
-        video.pause();
+        // Keep the control hidden immediately; media events confirm playback.
+        return;
       }
+      video.pause();
       sync();
     };
 
