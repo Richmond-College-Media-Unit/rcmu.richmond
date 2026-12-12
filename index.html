@@ -255,7 +255,10 @@ document.addEventListener('DOMContentLoaded',()=>{
       button.classList.toggle('is-playing',playing);
       button.setAttribute('aria-pressed',String(playing));
       button.setAttribute('aria-label',playing?'Pause video':'Play video');
-      if(!playing){
+      if(video.ended){
+        window.clearTimeout(hideControlsTimer);
+        frame.classList.add('eagle-crew-controls-hidden');
+      }else if(!playing){
         window.clearTimeout(hideControlsTimer);
         frame.classList.remove('eagle-crew-controls-hidden');
       }else showControls();
