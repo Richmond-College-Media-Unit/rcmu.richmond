@@ -2387,3 +2387,111 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 @media(prefers-reduced-motion:reduce){
   .site-nav .nav-toggle span{transition:none}
 }
+
+
+/* Mobile: show What We Did stories as a simple vertical, one-card-per-row list. */
+@media(max-width:640px){
+  .rcmu-work{
+    width:100%!important;
+    max-width:100%!important;
+    margin-inline:0!important;
+    padding:32px 16px 38px!important;
+    overflow:visible!important;
+  }
+  .rcmu-work-inner{
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+  }
+  .rcmu-work-heading{
+    display:block!important;
+    margin:0 0 18px!important;
+    padding:0 0 12px!important;
+  }
+  .rcmu-work-heading h2{
+    max-width:none!important;
+    margin:0!important;
+    font-size:clamp(26px,7vw,34px)!important;
+    line-height:1.15!important;
+  }
+  .rcmu-work-grid[data-work-scroller]{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-flow:row!important;
+    gap:16px!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+    scroll-snap-type:none!important;
+    touch-action:pan-y!important;
+    overscroll-behavior: auto!important;
+  }
+  .rcmu-work-grid[data-work-scroller]::before,
+  .rcmu-work-grid[data-work-scroller]::after{
+    display:none!important;
+    content:none!important;
+  }
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
+    display:none!important;
+  }
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card{
+    display:flex!important;
+    flex:initial!important;
+    flex-direction:column!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    border-radius:14px!important;
+    opacity:1!important;
+    filter:none!important;
+    transform:none!important;
+    transition:border-color .2s ease,box-shadow .2s ease!important;
+  }
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-photo{
+    flex:0 0 auto!important;
+    width:100%!important;
+    height:clamp(155px,48vw,220px)!important;
+    min-height:0!important;
+    max-height:none!important;
+  }
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    padding:16px!important;
+    overflow:visible!important;
+  }
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-meta{
+    flex-wrap:wrap!important;
+    font-size:9px!important;
+  }
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body h3{
+    display:block!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0 0 9px!important;
+    overflow:visible!important;
+    font-size:17px!important;
+    line-height:1.35!important;
+  }
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body p{
+    display:block!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    overflow:visible!important;
+    font-size:12px!important;
+    line-height:1.65!important;
+  }
+  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-read{
+    flex:0 0 auto!important;
+    min-height:40px!important;
+    margin-top:14px!important;
+    font-size:10px!important;
+  }
+}
