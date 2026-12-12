@@ -254,6 +254,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const sync=()=>{
       const playing=!video.paused&&!video.ended;
       button.classList.toggle('is-playing',playing);
+      frame.classList.toggle('is-playing',playing);
       button.setAttribute('aria-pressed',String(playing));
       button.setAttribute('aria-label',playing?'Pause video':'Play video');
       if(video.ended){
