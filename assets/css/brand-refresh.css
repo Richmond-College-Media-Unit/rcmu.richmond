@@ -1970,3 +1970,35 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   }
   .eagle-crew-new-film .eagle-crew-video-icon{width:23px!important;height:23px!important}
 }
+
+
+/* Precisely centre the play/pause artwork inside the glass circle. */
+.eagle-crew-new-film .eagle-crew-video-toggle,
+.eagle-crew-new-film .eagle-crew-video-toggle:hover,
+.eagle-crew-new-film .eagle-crew-video-toggle:active,
+.eagle-crew-new-film .eagle-crew-video-toggle:focus{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:0!important;
+}
+.eagle-crew-new-film .eagle-crew-video-icon{
+  display:none;
+  flex:0 0 25px!important;
+  width:25px!important;
+  height:25px!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+}
+.eagle-crew-new-film .eagle-crew-video-toggle:not(.is-playing) .eagle-crew-video-icon-play,
+.eagle-crew-new-film .eagle-crew-video-toggle.is-playing .eagle-crew-video-icon-pause{
+  display:block!important;
+}
+@media(max-width:600px){
+  .eagle-crew-new-film .eagle-crew-video-icon{
+    flex-basis:23px!important;
+    width:23px!important;
+    height:23px!important;
+  }
+}
