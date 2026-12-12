@@ -1476,7 +1476,7 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   border-radius:3px;
   pointer-events:none;
 }
-.eagle-crew-new-film iframe{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border:0;border-radius:3px;background:#020812}
+.eagle-crew-new-film video{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border:0;border-radius:3px;background:#020812;object-fit:cover}
 .eagle-crew-new-film-glass{
   position:absolute;
   z-index:1;
@@ -1535,7 +1535,7 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 .eagle-crew-new-film-column{min-width:0}
 .eagle-crew-new-film-column{width:100%}
 .eagle-crew-new-film{width:100%;max-width:100%}
-.eagle-crew-new-film iframe{display:block;max-width:100%}
+.eagle-crew-new-film video{display:block;max-width:100%}
 @media(max-width:760px){
   .eagle-crew-new{
     width:100%;
@@ -1578,7 +1578,7 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
     padding:6px;
     border-radius:8px;
   }
-  .eagle-crew-new-film iframe{
+  .eagle-crew-new-film video{
     inset:6px;
     width:calc(100% - 12px);
     height:calc(100% - 12px);
