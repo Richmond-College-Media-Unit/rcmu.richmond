@@ -240,11 +240,25 @@ document.addEventListener('DOMContentLoaded',()=>{
     const video=frame.querySelector('video');
     const button=frame.querySelector('.eagle-crew-video-toggle');
     if(!video||!button)return;
+    let hideControlsTimer;
+    const showControls=()=>{
+      frame.classList.remove('eagle-crew-controls-hidden');
+      window.clearTimeout(hideControlsTimer);
+      if(!video.paused&&!video.ended){
+        hideControlsTimer=window.setTimeout(()=>{
+          if(!button.matches(':focus')) frame.classList.add('eagle-crew-controls-hidden');
+        },2200);
+      }
+    };
     const sync=()=>{
       const playing=!video.paused&&!video.ended;
       button.classList.toggle('is-playing',playing);
       button.setAttribute('aria-pressed',String(playing));
       button.setAttribute('aria-label',playing?'Pause video':'Play video');
+      if(!playing){
+        window.clearTimeout(hideControlsTimer);
+        frame.classList.remove('eagle-crew-controls-hidden');
+      }else showControls();
     };
     const togglePlayback=()=>{
       if(video.paused){
@@ -253,6 +267,10 @@ document.addEventListener('DOMContentLoaded',()=>{
         video.play().catch(()=>sync());
       }else video.pause();
     };
+    frame.addEventListener('mousemove',showControls);
+    frame.addEventListener('touchstart',showControls,{passive:true});
+    frame.addEventListener('mouseenter',showControls);
+    button.addEventListener('focus',showControls);
     button.addEventListener('click',event=>{
       event.stopPropagation();
       togglePlayback();
