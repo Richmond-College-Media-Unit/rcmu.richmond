@@ -64,8 +64,22 @@
     .kannangara-video-modal.is-open{display:flex}
     .kannangara-video-dialog{position:relative;width:min(100%,1100px);max-height:calc(100svh - 48px);display:flex;align-items:center;justify-content:center}
     .kannangara-video-dialog video{display:block;width:100%;height:auto;max-height:calc(100svh - 48px);object-fit:contain;background:#000;border-radius:10px}
-    .kannangara-video-close{position:absolute;z-index:2;top:12px;right:12px;width:42px;height:42px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.72);color:#fff;font-size:25px;line-height:1;cursor:pointer}
-    .kannangara-video-close:hover{background:var(--k-maroon)}
+    .kannangara-video-close{
+      all:unset;position:absolute;z-index:3;top:10px;right:10px;
+      display:grid;place-items:center;width:44px;height:44px;
+      color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;
+      touch-action:manipulation;
+    }
+    .kannangara-video-close svg{
+      display:block;width:23px;height:23px;overflow:visible;
+      fill:none;stroke:currentColor;stroke-width:1.9;
+      stroke-linecap:round;stroke-linejoin:round;
+      transition:transform .28s cubic-bezier(.2,.75,.25,1),color .2s ease;
+    }
+    .kannangara-video-close:hover svg{transform:rotate(90deg);color:#b9d9fa}
+    .kannangara-video-close:focus-visible svg{color:#b9d9fa}
+    .kannangara-video-close:active svg{transform:scale(.88)}
+    @media(prefers-reduced-motion:reduce){.kannangara-video-close svg{transition:none}}
     @media(max-width:600px){.kannangara-watch-card{align-items:flex-start;flex-direction:column}.kannangara-watch-button{width:100%}.kannangara-video-modal{padding:12px}.kannangara-video-dialog video{max-height:calc(100svh - 24px)}}
     .kannangara-legacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
     .kannangara-legacy article{padding:25px;border:1px solid rgba(169,211,255,.17);border-radius:15px;background:linear-gradient(145deg,rgba(12,35,70,.82),rgba(4,15,36,.92))}
@@ -118,7 +132,9 @@
 
     <div class="kannangara-video-modal" id="kannangaraVideoModal" aria-hidden="true">
       <div class="kannangara-video-dialog" role="dialog" aria-modal="true" aria-label="C.W.W. Kannangara Day event video">
-        <button class="kannangara-video-close" id="closeKannangaraVideo" type="button" aria-label="Close video">×</button>
+        <button class="kannangara-video-close" id="closeKannangaraVideo" type="button" aria-label="Close video" title="Close video">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
         <video id="kannangaraEventVideo" playsinline preload="metadata">
           <source src="components/AQMZLd_rD6v3uXN-_nvmA9PuVQ0dd22kw2tFYM3lvCC12bxjfVBe5yptqoOuO1fCvuVMvA81x82Y3NbE_dAxRtMdHFvjjtp0pCzN_AkG6eTvTw.mp4" type="video/mp4">
           Your browser does not support the video element.
