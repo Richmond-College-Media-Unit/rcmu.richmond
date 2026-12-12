@@ -1885,13 +1885,13 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   -webkit-backdrop-filter:blur(12px);
   transform:translate(-50%,-50%);
   cursor:pointer;
-  transition:background .25s ease,box-shadow .25s ease,scale .25s ease;
+  transition:background .25s ease,box-shadow .25s ease,transform .25s ease;
   animation:eagleCrewControlIn .55s cubic-bezier(.2,.8,.2,1) both;
 }
 .eagle-crew-video-toggle:hover{
   background:rgba(112,35,61,.88);
   box-shadow:0 12px 38px rgba(0,0,0,.4),0 0 0 8px rgba(210,226,247,.1);
-  scale:1.06;
+  transform:translate(-50%,-50%) scale(1.09);
 }
 .eagle-crew-video-toggle:focus-visible{outline:3px solid #d6e8ff;outline-offset:5px}
 .eagle-crew-video-icon{width:25px;height:25px;display:none}
