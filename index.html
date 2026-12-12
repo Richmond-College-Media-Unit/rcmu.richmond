@@ -241,43 +241,90 @@ document.addEventListener('DOMContentLoaded',()=>{
     const video=frame.querySelector('video');
     const button=frame.querySelector('.eagle-crew-video-toggle');
     if(!video||!button)return;
-    const showControls=()=>{
-      if(!video.paused&&!video.ended) frame.classList.remove('eagle-crew-controls-hidden');
-    };
-    const hideControlsImmediately=()=>{
-      if(!video.paused&&!video.ended&&!button.matches(':focus')){
-        frame.classList.add('eagle-crew-controls-hidden');
-      }
-    };
-    const sync=()=>{
-      const playing=!video.paused&&!video.ended;
+
+    let dismissedUntilExit=false;
+
+    const setPlayingUI=playing=>{
       button.classList.toggle('is-playing',playing);
       frame.classList.toggle('is-playing',playing);
       button.setAttribute('aria-pressed',String(playing));
       button.setAttribute('aria-label',playing?'Pause video':'Play video');
-      if(playing) frame.classList.add('eagle-crew-controls-hidden');
-      else frame.classList.remove('eagle-crew-controls-hidden');
+      if(playing){
+        frame.classList.add('eagle-crew-controls-hidden');
+      }else{
+        dismissedUntilExit=false;
+        frame.classList.remove('eagle-crew-controls-hidden');
+      }
     };
+
+    const sync=()=>{
+      setPlayingUI(!video.paused&&!video.ended);
+    };
+
+    const revealForInteraction=()=>{
+      if(video.paused||video.ended){
+        frame.classList.remove('eagle-crew-controls-hidden');
+        return;
+      }
+      if(!dismissedUntilExit){
+        frame.classList.remove('eagle-crew-controls-hidden');
+      }
+    };
+
+    const hideAfterPlayClick=()=>{
+      dismissedUntilExit=true;
+      frame.classList.add('eagle-crew-controls-hidden');
+    };
+
     const togglePlayback=()=>{
-      if(video.paused){
+      if(video.paused||video.ended){
         video.muted=false;
         video.volume=1;
-        video.play().catch(()=>sync());
-      }else video.pause();
+        const playRequest=video.play();
+        if(playRequest&&typeof playRequest.catch==='function'){
+          playRequest.catch(sync);
+        }
+      }else{
+        video.pause();
+      }
+      sync();
     };
-    frame.addEventListener('mousemove',showControls);
-    frame.addEventListener('touchstart',showControls,{passive:true});
-    frame.addEventListener('mouseenter',showControls);
-    frame.addEventListener('mouseleave',hideControlsImmediately);
-    button.addEventListener('focus',showControls);
+
+    frame.addEventListener('pointerenter',()=>{
+      dismissedUntilExit=false;
+      revealForInteraction();
+    });
+    frame.addEventListener('pointerleave',()=>{
+      if(!video.paused&&!video.ended){
+        dismissedUntilExit=true;
+        frame.classList.add('eagle-crew-controls-hidden');
+      }
+    });
+    frame.addEventListener('touchstart',()=>{
+      dismissedUntilExit=false;
+      revealForInteraction();
+    },{passive:true});
+
     button.addEventListener('click',event=>{
+      event.preventDefault();
       event.stopPropagation();
+      if(video.paused||video.ended){
+        hideAfterPlayClick();
+        togglePlayback();
+      }else{
+        togglePlayback();
+      }
+    });
+
+    video.addEventListener('click',event=>{
+      event.preventDefault();
       togglePlayback();
     });
-    video.addEventListener('click',togglePlayback);
-    video.addEventListener('play',sync);
-    video.addEventListener('pause',sync);
-    video.addEventListener('ended',sync);
+
+    ['play','playing','pause','ended','emptied','error'].forEach(type=>{
+      video.addEventListener(type,sync);
+    });
+
     sync();
   });
 });
