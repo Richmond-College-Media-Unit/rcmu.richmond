@@ -212,3 +212,76 @@ button,a.button-primary,a.button-ghost,.button-primary,.button-ghost,
     transform:none!important;
   }
 }
+
+
+/* Final cross-page mobile layout pass — appended after page and brand styles. */
+@media (max-width: 760px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  body { min-width: 320px; }
+  main, section, article, .container, .wrap, [class*="-wrap"], [class*="-inner"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .site-header { top: max(8px, env(safe-area-inset-top)); padding-inline: 12px; }
+  .site-nav { width: 100%; gap: 8px; }
+  .nav-mobile-brand { display: flex; flex: 0 0 auto; align-items: center; }
+  .nav-mobile-brand img { display: block; width: 38px; height: 38px; object-fit: contain; }
+  .nav-toggle { min-width: 42px; min-height: 42px; }
+  .nav-links { z-index: 1000; }
+  .hero, .page-hero, .competition-hero { width: 100%; max-width: 100%; }
+  .hero-content, .page-hero-content, .competition-hero-inner { min-width: 0; }
+  .hero-logo { object-fit: contain; }
+  .section-grid, .feature-grid, .cards-grid, .eagle-awards-grid,
+  .dashboard-grid, .form-grid, .competition-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .competition-hero { min-height: 680px; min-height: 78svh; padding: 132px 22px 48px; }
+  .competition-hero-inner { width: 100%; }
+  .competition-title {
+    width: 100%; max-width: 100%; white-space: normal;
+    overflow-wrap: anywhere; font-size: clamp(30px, 8vw, 54px);
+    line-height: 1.04;
+  }
+  .competition-hero-mark {
+    position: relative; inset: auto; transform: none;
+    width: clamp(104px, 30vw, 160px); margin: 24px 0 0 auto;
+  }
+  .competition-hero-bottom, .eagle-results-head, .eagle-source {
+    align-items: flex-start; flex-direction: column;
+  }
+  .competition-status { align-items: flex-start; }
+  .competition-next-card { min-width: 0; }
+  .eagle-content { width: calc(100% - 32px); }
+  .eagle-awards-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .eagle-committee { grid-template-columns: minmax(0, 1fr) !important; }
+  .member-card, .feature-card, .contact-card, .content-card { width: 100%; }
+  .modal, .video-modal, .event-video-modal, .modal-content {
+    width: calc(100vw - 24px); max-width: calc(100vw - 24px);
+    max-height: calc(100svh - 24px);
+  }
+  .video-modal video, .event-video-modal video {
+    display: block; width: 100%; height: auto; max-height: calc(100svh - 100px);
+    object-fit: contain;
+  }
+  .site-footer, .rcmu-footer { width: 100%; }
+  .site-footer > *, .rcmu-footer > * { max-width: 100%; min-width: 0; }
+}
+@media (max-width: 480px) {
+  :root { --page-gutter: 16px; }
+  .page-hero { padding-top: 118px; }
+  .section { padding-block: 48px; }
+  .competition-hero { padding-inline: 18px; }
+  .competition-hero-bottom { gap: 12px; font-size: 9px; }
+  .competition-section-head { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .competition-status { padding: 16px; }
+  .eagle-content { width: calc(100% - 28px); padding-block: 48px 64px; }
+  .eagle-award-card { min-height: 0; }
+  .hero-actions a, .page-actions a, .button-row a { min-width: 0; }
+  .site-footer { padding-inline: 16px; }
+  .site-footer .footer-brand { flex-wrap: wrap; }
+}
+@media (max-width: 360px) {
+  .nav-mobile-brand img { width: 34px; height: 34px; }
+  .site-nav { padding-inline: 9px; }
+  .competition-title { font-size: 29px; }
+}
