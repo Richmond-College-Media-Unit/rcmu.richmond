@@ -18,10 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  slides.forEach(slide => slide.classList.remove('active'));
-  dots.forEach(dot => dot.classList.remove('active'));
-
-  requestAnimationFrame(() => show(0));
+  show(0);
 
   dots.forEach((dot, index) => {
     dot.addEventListener('click', () => show(index));
