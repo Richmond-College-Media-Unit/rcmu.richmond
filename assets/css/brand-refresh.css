@@ -2154,3 +2154,12 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   .eagle-crew-new-film .eagle-crew-video-hint,
   .eagle-crew-new-film .eagle-crew-new-film-tag{transition:none}
 }
+
+/* Final player interaction overrides: never reveal a pause overlay while playing. */
+.eagle-crew-new-film.is-playing.eagle-crew-controls-hidden:hover .eagle-crew-video-toggle,
+.eagle-crew-new-film.is-playing.eagle-crew-controls-hidden:focus-within .eagle-crew-video-toggle{
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important
+}
+.eagle-crew-new-film .eagle-crew-new-film-tag{top:16px;bottom:auto}
+.eagle-crew-new-film.is-playing .eagle-crew-new-film-tag{opacity:0;visibility:hidden}
+.eagle-crew-volume{background:linear-gradient(90deg,#d8e8ff var(--volume-progress,100%),rgba(222,235,252,.3) var(--volume-progress,100%))}
