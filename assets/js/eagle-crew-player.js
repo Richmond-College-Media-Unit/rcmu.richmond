@@ -99,6 +99,7 @@
 
   const updateVolume = () => {
     volume.value = String(video.muted ? 0 : video.volume);
+    volume.style.setProperty('--volume-progress', (video.muted ? 0 : video.volume * 100) + '%');
     muteButton.setAttribute('aria-label', video.muted || video.volume === 0 ? 'Unmute video' : 'Mute video');
     muteButton.innerHTML = video.muted || video.volume === 0
       ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
