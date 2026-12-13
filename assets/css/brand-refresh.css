@@ -2126,34 +2126,3 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   text-align:center;
 }
 
-
-/* Eagle Crew — vertically stacked, responsive Facebook Reel embeds. */
-.eagle-crew-reels{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:28px;
-  width:100%;
-  margin:clamp(30px,5vw,54px) auto 0;
-}
-.eagle-crew-reel{
-  display:block;
-  width:min(100%,500px);
-  max-width:100%;
-  aspect-ratio:9 / 16;
-  height:auto;
-  border:0;
-  border-radius:12px;
-  background:#050d1c;
-  overflow:hidden;
-}
-@media(max-width:600px){
-  .eagle-crew-reels{gap:20px;margin-top:28px}
-  .eagle-crew-reel{border-radius:9px}
-}
-
-
-/* Add a little breathing room between the Eagle Crew title and its introduction. */
-.eagle-crew-new-copy h2 + .eagle-crew-new-description{
-  margin-top:22px;
-}
