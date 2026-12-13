@@ -2094,9 +2094,9 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 }
 
 
-/* Eagle Awards and Eagle Crew home cards — shared requested photographic background. */
-.home-feature-background #eagle-awards-home .thissa-join-inner,
-.home-feature-background #eagle-crew-home .thissa-join-inner{
+/* Shared requested photographic background across all homepage feature cards. */
+.home-feature-background .thissa-join-inner,
+.home-publications .home-publications-inner{
   background:
     linear-gradient(125deg,rgba(7,18,37,.78),rgba(5,17,39,.82)) padding-box,
     url('../360_F_824959385_mtUKHj3rfUgTWHXmAYgzEb31JvSXkT1e%20(1).jpg') center/cover no-repeat padding-box,
