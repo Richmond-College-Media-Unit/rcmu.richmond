@@ -2102,3 +2102,23 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
     url('../360_F_824959385_mtUKHj3rfUgTWHXmAYgzEb31JvSXkT1e%20(1).jpg') center/cover no-repeat padding-box,
     linear-gradient(115deg,rgba(117,180,255,.65),rgba(168,50,80,.58)) border-box;
 }
+
+/* Eagle Crew page — centre the complete introductory copy. */
+.eagle-crew-new-copy{
+  width:100%;
+  max-width:860px;
+  margin-inline:auto;
+  text-align:center;
+}
+.eagle-crew-new-eyebrow{justify-content:center}
+.eagle-crew-new-copy h2{text-align:center}
+.eagle-crew-new-lead{
+  max-width:720px;
+  margin:27px auto 12px;
+  text-align:center;
+}
+.eagle-crew-new-description{
+  max-width:760px;
+  margin:0 auto 13px;
+  text-align:center;
+}
