@@ -2112,3 +2112,13 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 @media(prefers-reduced-motion:reduce){
   .eagle-crew-new-film .eagle-crew-video-toggle{transition:none!important}
 }
+
+
+/* Eagle Awards and Eagle Crew home cards — shared requested photographic background. */
+.home-feature-background #eagle-awards-home .thissa-join-inner,
+.home-feature-background #eagle-crew-home .thissa-join-inner{
+  background:
+    linear-gradient(125deg,rgba(7,18,37,.78),rgba(5,17,39,.82)) padding-box,
+    url('../360_F_824959385_mtUKHj3rfUgTWHXmAYgzEb31JvSXkT1e%20(1).jpg') center/cover no-repeat padding-box,
+    linear-gradient(115deg,rgba(117,180,255,.65),rgba(168,50,80,.58)) border-box;
+}
