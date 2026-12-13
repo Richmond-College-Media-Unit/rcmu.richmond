@@ -2196,3 +2196,27 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   .eagle-crew-reels-grid{grid-template-columns:minmax(0,1fr)}
   .eagle-crew-reel{width:min(100%,390px)}
 }
+
+
+/* Featured YouTube Short belongs inside the Meet the Eagle Crew introduction. */
+.eagle-crew-featured-short{
+  display:flex;
+  justify-content:center;
+  width:100%;
+  margin:38px auto 0;
+}
+.eagle-crew-featured-short .eagle-crew-reel{
+  width:min(100%,340px);
+  aspect-ratio:9 / 16;
+  height:auto;
+}
+@media(max-width:640px){
+  .eagle-crew-featured-short{margin-top:30px}
+  .eagle-crew-featured-short .eagle-crew-reel{width:min(100%,390px)}
+}
+
+/* The standalone Reels section now contains the two Facebook reels only. */
+.eagle-crew-reels-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){
+  .eagle-crew-reels-grid{grid-template-columns:minmax(0,1fr)}
+}
