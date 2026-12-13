@@ -2171,3 +2171,9 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   .eagle-crew-reels-grid{grid-template-columns:minmax(0,1fr);gap:22px}
   .eagle-crew-reel{width:min(100%,390px);border-radius:9px}
 }
+
+
+/* Move the Eagle Crew introduction paragraphs further below the title. */
+.eagle-crew-new-copy h2 + .eagle-crew-new-description{
+  margin-top:48px;
+}
