@@ -40,87 +40,13 @@
         <p class="eagle-crew-new-description">The Eagle Crew represents the creative spirit of the Richmond College Media Unit — a community built around communication, collaboration and the power of storytelling. From capturing important moments across the College to shaping stories for the wider Richmond community, the team brings ideas to life through media.</p>
         <p class="eagle-crew-new-description">Behind every frame, voice and publication is a shared commitment to learning, working together and presenting each story with purpose. It is this spirit that continues to shape the identity of RCMU and its motto, <strong>“Explore The Truth.”</strong></p>
       </div>
-      <div class="eagle-crew-new-film-column">
-        <div class="eagle-crew-new-film">
-          <div class="eagle-crew-new-film-glass" aria-hidden="true"></div>
-          <video
-            src="assets/videos/Introducing Eagle Crew _ Powered By RCMU.mp4"
-            title="Introducing Eagle Crew — Richmond College Media Unit"
-            aria-label="Introducing Eagle Crew — Richmond College Media Unit"
-            loop
-            playsinline
-            preload="metadata"></video>
-          <button class="eagle-crew-video-toggle" type="button" aria-label="Play video" aria-pressed="false">
-            <svg class="eagle-crew-video-icon eagle-crew-video-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l10 6.2a1 1 0 0 1 0 1.7l-10 6.2c-.7.4-1.6-.1-1.6-.9V5.8Z" fill="currentColor"/></svg>
-            <svg class="eagle-crew-video-icon eagle-crew-video-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></svg>
-          </button>
-          <span class="eagle-crew-video-hint" aria-hidden="true"><span class="eagle-crew-video-hint-pulse"></span> CLICK TO PLAY <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></span>
-          <span class="eagle-crew-new-film-tag">EXPLORE THE TRUTH</span>
-        </div>
-        <div class="eagle-crew-new-film-caption"><span>A LOOK INSIDE OUR CREATIVE COMMUNITY</span><span>EST. 2002</span></div>
-      </div>
     </div>
     <div class="eagle-crew-new-footer"><span>RICHMOND COLLEGE · GALLE, SRI LANKA</span></div>
   </div>
 </section>
 </main>
 <div data-include="footer"></div>
-<script>
-document.addEventListener('DOMContentLoaded',()=>{
-  document.querySelectorAll('.eagle-crew-new-film').forEach(frame=>{
-    const video=frame.querySelector('video');
-    const button=frame.querySelector('.eagle-crew-video-toggle');
-    if(!video||!button||button.dataset.playerInitialized==='true')return;
-    button.dataset.playerInitialized='true';
 
-    const setPlayingUI=playing=>{
-      button.classList.toggle('is-playing',playing);
-      frame.classList.toggle('is-playing',playing);
-      frame.classList.toggle('eagle-crew-controls-hidden',playing);
-      button.setAttribute('aria-pressed',String(playing));
-      button.setAttribute('aria-label',playing?'Pause video':'Play video');
-    };
-
-    const showPausedUI=()=>setPlayingUI(false);
-    const showPlayingUI=()=>setPlayingUI(true);
-
-    const startPlayback=()=>{
-      if(!video.paused)return;
-      if(video.ended||(Number.isFinite(video.duration)&&video.currentTime>=video.duration)){
-        try{video.currentTime=0;}catch(error){showPausedUI();return;}
-      }
-      video.muted=false;
-      video.volume=1;
-      try{
-        const playRequest=video.play();
-        if(playRequest&&typeof playRequest.catch==='function'){
-          playRequest.catch(showPausedUI);
-        }
-      }catch(error){
-        showPausedUI();
-      }
-    };
-
-    button.addEventListener('click',event=>{
-      event.preventDefault();
-      event.stopPropagation();
-      if(video.paused||video.ended)startPlayback();
-      else video.pause();
-    });
-
-    video.addEventListener('click',()=>{
-      if(!video.paused&&!video.ended)video.pause();
-    });
-
-    video.addEventListener('playing',showPlayingUI);
-    video.addEventListener('pause',showPausedUI);
-    video.addEventListener('ended',showPausedUI);
-    video.addEventListener('error',showPausedUI);
-
-    showPausedUI();
-  });
-});
-</script>
 <script src="assets/js/navigation.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="/assets/js/page-load.js" defer></script>
