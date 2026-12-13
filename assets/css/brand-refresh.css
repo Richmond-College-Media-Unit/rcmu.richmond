@@ -2126,3 +2126,48 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   text-align:center;
 }
 
+
+
+/* Eagle Crew — standalone reels section, with both videos side by side. */
+.eagle-crew-reels-section{
+  width:100%;
+  padding:clamp(48px,7vw,84px) 24px;
+  background:transparent!important;
+  background-image:none!important;
+}
+.eagle-crew-reels-inner{
+  width:min(100%,1120px);
+  margin:0 auto;
+}
+.eagle-crew-reels-inner h2{
+  margin:0 0 30px;
+  color:#fff;
+  font-size:clamp(25px,3.2vw,36px);
+  font-weight:800;
+  line-height:1.2;
+  text-align:center;
+}
+.eagle-crew-reels-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  justify-items:center;
+  gap:clamp(18px,3vw,36px);
+  width:100%;
+}
+.eagle-crew-reel{
+  display:block;
+  width:min(100%,390px);
+  max-width:100%;
+  aspect-ratio:9 / 16;
+  height:auto;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  overflow:hidden;
+}
+@media(max-width:640px){
+  .eagle-crew-reels-section{padding:42px 16px 54px}
+  .eagle-crew-reels-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+  .eagle-crew-reel{width:min(100%,390px);border-radius:9px}
+}
