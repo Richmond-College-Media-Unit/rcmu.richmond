@@ -2220,3 +2220,40 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 @media(max-width:640px){
   .eagle-crew-reels-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Eagle Crew intro: copy on the left, featured vertical reel on the right. */
+.eagle-crew-new-grid{
+  grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);
+  align-items:center;
+  justify-items:stretch;
+  gap:clamp(28px,5vw,72px);
+}
+.eagle-crew-new-copy{
+  width:100%;
+  max-width:none;
+  margin:0;
+  text-align:left;
+}
+.eagle-crew-new-copy h2,
+.eagle-crew-new-eyebrow,
+.eagle-crew-new-description{text-align:left}
+.eagle-crew-new-eyebrow{justify-content:flex-start}
+.eagle-crew-new-description{max-width:none;margin-left:0;margin-right:0}
+.eagle-crew-featured-short{
+  align-self:center;
+  justify-self:end;
+  width:100%;
+  max-width:340px;
+  margin:0;
+}
+.eagle-crew-featured-short .eagle-crew-reel{width:100%;max-width:340px}
+@media(max-width:760px){
+  .eagle-crew-new-grid{grid-template-columns:minmax(0,1fr);gap:30px}
+  .eagle-crew-new-copy{max-width:100%;text-align:left}
+  .eagle-crew-new-copy h2,
+  .eagle-crew-new-eyebrow,
+  .eagle-crew-new-description{text-align:left}
+  .eagle-crew-new-eyebrow{justify-content:flex-start}
+  .eagle-crew-featured-short{justify-self:center;max-width:340px;margin:0 auto}
+}
