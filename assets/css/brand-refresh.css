@@ -2177,3 +2177,22 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 .eagle-crew-new-copy h2 + .eagle-crew-new-description{
   margin-top:48px;
 }
+
+
+/* Eagle Crew Reels — three native vertical videos, responsive on all screens. */
+.eagle-crew-reels-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.eagle-crew-reel{
+  width:min(100%,340px);
+  aspect-ratio:9 / 16;
+  height:auto;
+}
+@media(max-width:900px){
+  .eagle-crew-reels-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eagle-crew-reel{width:min(100%,340px)}
+}
+@media(max-width:640px){
+  .eagle-crew-reels-grid{grid-template-columns:minmax(0,1fr)}
+  .eagle-crew-reel{width:min(100%,390px)}
+}
