@@ -1351,11 +1351,14 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 .eagle-crew-new-grid{
   display:grid;
   grid-template-columns:minmax(0,1fr);
+  justify-items:center;
   align-items:center;
   gap:clamp(38px,8vw,112px);
   padding:clamp(44px,7vw,82px) 0;
 }
-.eagle-crew-new-copy{max-width:650px}
+.eagle-crew-new-copy{max-width:760px;width:100%;text-align:center}
+.eagle-crew-new-eyebrow{justify-content:center}
+.eagle-crew-new-lead,.eagle-crew-new-description{margin-left:auto;margin-right:auto}
 .eagle-crew-new-eyebrow{
   display:inline-flex;
   align-items:center;
