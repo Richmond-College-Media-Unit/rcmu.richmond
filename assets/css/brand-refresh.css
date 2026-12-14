@@ -2112,7 +2112,7 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 .home-publications .home-publications-inner{
   background:
     linear-gradient(125deg,rgba(7,18,37,.78),rgba(5,17,39,.82)) padding-box,
-    url('../360_F_824959385_mtUKHj3rfUgTWHXmAYgzEb31JvSXkT1e%20(1).jpg') center/cover no-repeat padding-box,
+    url('../images/backgrounds/home-feature.jpg') center/cover no-repeat padding-box,
     linear-gradient(115deg,rgba(117,180,255,.65),rgba(168,50,80,.58)) border-box;
 }
 
@@ -2277,7 +2277,7 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 .home-about-inner{
   background:
     linear-gradient(125deg,rgba(7,18,37,.78),rgba(5,17,39,.82)) padding-box,
-    url('../images/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcGYtczEyNC1hay01MjkxXzIta3g1dTMwN2wuanBn.jpg') center/cover no-repeat padding-box,
+    url('../images/backgrounds/about-card.jpg') center/cover no-repeat padding-box,
     linear-gradient(120deg,rgba(117,180,255,.7),rgba(168,50,80,.65)) border-box;
 }
 
