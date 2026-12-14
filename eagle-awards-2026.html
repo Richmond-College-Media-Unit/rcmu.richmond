@@ -31,7 +31,7 @@
     .eagle-page{background:#030b1c;color:#f7faff;overflow:hidden}
     .eagle-hero{position:relative;isolation:isolate;min-height:min(790px,100svh);height: min(790px,100svh);display:flex;align-items:flex-end;overflow:hidden;background:#030b1c}
     .eagle-hero-video,.eagle-hero-poster,.eagle-hero-shade{position:absolute;inset:0;width:100%;height:100%}
-    .eagle-hero-video{z-index:-3;object-fit:cover;object-position:center 42%;background:#030b1c}
+    .eagle-hero-video{z-index:-3;object-fit:cover;object-position:center center;background:#030b1c;transform:none;animation:none}
     .eagle-hero-poster{z-index:-4;object-fit:cover;object-position:center}
     .eagle-hero-shade{z-index:-2;background:linear-gradient(90deg,rgba(2,8,22,.88) 0%,rgba(3,12,29,.62) 47%,rgba(3,12,29,.22) 100%),linear-gradient(0deg,rgba(2,7,19,.96) 0%,rgba(2,8,22,.5) 34%,rgba(2,8,22,.08) 75%)}
     .eagle-hero:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;border-bottom:1px solid rgba(169,211,255,.2);background:radial-gradient(ellipse at 82% 28%,rgba(132,36,63,.18),transparent 34%)}
@@ -94,7 +94,6 @@
     .eagle-page{background-image:radial-gradient(ellipse at 8% 38%,rgba(21,66,115,.18),transparent 34%),radial-gradient(ellipse at 92% 72%,rgba(132,36,63,.13),transparent 32%)}
     .eagle-overline,.eagle-hero h1,.eagle-hero-sub,.eagle-hero-meta{animation:eagle-rise .9s cubic-bezier(.2,.7,.2,1) both}
     .eagle-hero h1{animation-delay:.12s}.eagle-hero-sub{animation-delay:.24s}.eagle-hero-meta{animation-delay:.36s}
-    .eagle-hero-video{transform:scale(1.035);animation:eagle-video-drift 22s ease-in-out infinite alternate}
     .eagle-copy strong{color:#edf5ff;font-weight:750}
     .eagle-feature-image img{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .7s}
     .eagle-feature-image:hover img{transform:scale(1.045);filter:saturate(1.12)}
@@ -121,12 +120,11 @@
     .eagle-award-card[data-reveal]:nth-child(2){transition-delay:.12s}.eagle-award-card[data-reveal]:nth-child(3){transition-delay:.24s}
     .eagle-divider{position:relative;overflow:hidden}.eagle-divider:after{content:"";position:absolute;top:0;left:-35%;width:35%;height:1px;background:#b9d9fa;box-shadow:0 0 12px #b9d9fa;animation:eagle-scan 5s ease-in-out infinite}
     @keyframes eagle-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes eagle-video-drift{from{transform:scale(1.035) translate3d(-.5%,0,0)}to{transform:scale(1.09) translate3d(.5%,0,0)}}
     @keyframes eagle-scan{0%{left:-35%}70%,100%{left:110%}}
     @media(max-width:800px){.eagle-gallery-section{grid-template-columns:1fr;gap:24px}.eagle-gallery-visual,.eagle-gallery-visual img{min-height:230px}}
 
     @media(max-width:800px){.eagle-hero{height:86svh;min-height:610px}.eagle-hero-content{padding:150px 24px 70px}.eagle-intro{grid-template-columns:1fr}.eagle-feature-image{max-width:560px}.eagle-feature-image img{aspect-ratio:16/9}.eagle-awards-grid{grid-template-columns:1fr 1fr}.eagle-results-head{display:block}.eagle-results-head p{margin-top:12px}}
-    @media(max-width:540px){.eagle-hero{height:82svh;min-height:570px}.eagle-hero-video{object-position:57% center}.eagle-hero-shade{background:linear-gradient(90deg,rgba(2,8,22,.78),rgba(3,12,29,.42)),linear-gradient(0deg,rgba(2,7,19,.97),rgba(2,8,22,.18) 75%)}.eagle-hero-content{padding:130px 20px 56px}.eagle-hero h1{font-size:clamp(39px,12vw,58px)}.eagle-content{width:calc(100% - 36px);padding:56px 0 72px}.eagle-awards-grid,.eagle-committee{grid-template-columns:1fr}.eagle-award-card{min-height:0}.eagle-source{align-items:flex-start;flex-direction:column}.eagle-source a{width:100%;text-align:center}.eagle-committee-row{font-size:11px}}
+    @media(max-width:540px){.eagle-hero{height:82svh;min-height:570px}.eagle-hero-video{object-position:center center}.eagle-hero-shade{background:linear-gradient(90deg,rgba(2,8,22,.78),rgba(3,12,29,.42)),linear-gradient(0deg,rgba(2,7,19,.97),rgba(2,8,22,.18) 75%)}.eagle-hero-content{padding:130px 20px 56px}.eagle-hero h1{font-size:clamp(39px,12vw,58px)}.eagle-content{width:calc(100% - 36px);padding:56px 0 72px}.eagle-awards-grid,.eagle-committee{grid-template-columns:1fr}.eagle-award-card{min-height:0}.eagle-source{align-items:flex-start;flex-direction:column}.eagle-source a{width:100%;text-align:center}.eagle-committee-row{font-size:11px}}
 
     /* Center the hero content and keep the event details removed */
     .eagle-hero{align-items:center}
@@ -169,8 +167,6 @@
     <section class="eagle-content">
       <div class="eagle-intro">
         <div class="eagle-copy">
-          <span class="eagle-kicker">A celebration of young media talent</span>
-          <h2 class="eagle-section-title">A Night of Recognition, Creativity and Excellence</h2>
           <p>The Richmond College Media Unit proudly presented <strong>EAGLE AWARDS 2026</strong>, the grand awarding ceremony of the <strong>Thissa Jayawardhane Memorial All Island Media Competition 2025</strong>, in a magnificent celebration of talent and excellence in school media. Bringing together some of the island's finest young media enthusiasts, the occasion stood as a distinguished tribute to the passion, dedication and achievements of the emerging generation of media personalities.</p>
           <p>Organised with the vision of recognising and honouring exceptional media talent among school students, the ceremony provided a prestigious platform to celebrate outstanding individual and school level achievements. It was an occasion that reflected the growing standards of school media and the remarkable potential of young creators across the island.</p>
           <p>The ceremony was graced by <strong>Mr. Chandana Sooriyabandara</strong>, Founder and Chairman of the Young Memory Institute and Media Advisor to the President of Sri Lanka, as the Chief Guest. The occasion was further honoured by <strong>Mr. Tharindu Dananjaya Weerasinghe</strong>, Senior Lecturer at the University of Kelaniya and Founding President of the Richmond College Media Unit, as the Guest of Honour. Their distinguished presence added exceptional prestige to the celebration.</p>
