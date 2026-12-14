@@ -2142,8 +2142,13 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 .eagle-crew-reels-section{
   width:100%;
   padding:clamp(48px,7vw,84px) 24px;
-  background:transparent!important;
-  background-image:none!important;
+  background-image:
+    linear-gradient(90deg,rgba(4,15,34,.94) 0%,rgba(5,19,42,.86) 43%,rgba(5,18,39,.68) 100%),
+    linear-gradient(0deg,rgba(5,17,38,.62),rgba(5,17,38,.42)),
+    url("https://images.wallpaperscraft.ru/image/single/orel_ptitsa_dozhd_199710_3840x2160.jpg");
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
 }
 .eagle-crew-reels-inner{
   width:min(100%,1120px);
