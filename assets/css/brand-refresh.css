@@ -127,38 +127,8 @@ input,select,textarea{accent-color:#a83250}
 @media(max-width:760px){
   .site-footer{align-items:flex-start}
 }
-
-
-/* Homepage What We Do — Richmond College news-inspired layout */
-.rcmu-work{position:relative;isolation:isolate;padding:clamp(62px,7vw,94px) clamp(18px,5.5vw,84px);overflow:hidden;background:radial-gradient(ellipse at 88% 0%,rgba(132,36,63,.2),transparent 40%),linear-gradient(145deg,#071831 0%,#030b1c 100%);color:#f6f9ff}
-.rcmu-work:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0,transparent calc(50% - .5px),rgba(169,211,255,.035) 50%,transparent calc(50% + .5px),transparent 100%)}
-.rcmu-work-inner{width:min(1260px,100%);margin:0 auto}
-.rcmu-work-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:27px;padding-bottom:19px;border-bottom:1px solid rgba(169,211,255,.22)}
-.rcmu-work-kicker{display:block;margin-bottom:9px;color:#b9d9fa;font-size:9px;font-weight:800;letter-spacing:.18em}
-.rcmu-work-heading h2{margin:0;color:#fff;font:800 clamp(31px,4vw,45px)/1.08 'HONOR Sans',sans-serif;letter-spacing:-.045em}
-.rcmu-work-heading>a{display:inline-flex;align-items:center;gap:11px;padding:0 0 8px;border-bottom:2px solid #84243f;color:#e5f1ff;font-size:9px;font-weight:800;letter-spacing:.13em;white-space:nowrap;transition:gap .2s,color .2s}
-.rcmu-work-heading>a:hover{gap:17px;color:#b9d9fa}
-.rcmu-work-heading>a span{color:#b94b68;font-size:15px}
-.rcmu-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;align-items:stretch}
-.rcmu-work-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid rgba(169,211,255,.2);border-radius:10px;background:linear-gradient(155deg,#10284a 0%,#08172f 100%);box-shadow:0 16px 42px rgba(0,0,0,.24);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.rcmu-work-card:hover{transform:translateY(-4px);border-color:rgba(169,211,255,.55);box-shadow:0 22px 50px rgba(0,0,0,.32)}
-.rcmu-work-photo{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;background:#07152b}
-.rcmu-work-photo:after{content:"";position:absolute;inset:auto 0 0;height:34%;pointer-events:none;background:linear-gradient(transparent,rgba(3,10,24,.2))}
-.rcmu-work-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .55s ease}
-.rcmu-work-card:hover .rcmu-work-photo img{transform:scale(1.035)}
-.rcmu-work-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:19px 20px 21px}
-.rcmu-work-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;color:#a9c2df;font-size:8px;font-weight:800;letter-spacing:.12em}
-.rcmu-work-meta span{padding:5px 8px;border-radius:3px;background:rgba(132,36,63,.28);color:#f0b9c8}
-.rcmu-work-meta time{color:#a9c2df}
-.rcmu-work-body h3{margin:0 0 9px;color:#f7faff;font:750 clamp(17px,1.6vw,21px)/1.3 'HONOR Sans',sans-serif;letter-spacing:-.02em}
-.rcmu-work-body h3 a{color:inherit;transition:color .2s}
-.rcmu-work-body h3 a:hover{color:#b9d9fa}
-.rcmu-work-body p{margin:0 0 18px;color:#bfd0e5;font-size:12px;line-height:1.8}
-.rcmu-work-read{display:inline-flex;align-items:center;gap:9px;margin-top:auto;padding-top:3px;color:#f0c3cf;font-size:8px;font-weight:850;letter-spacing:.14em;transition:gap .2s,color .2s}
-.rcmu-work-read:hover{gap:15px;color:#fff}
-.rcmu-work-read span{color:#b94b68;font-size:14px}
-@media(max-width:900px){.rcmu-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rcmu-work-card:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.rcmu-work-card:last-child .rcmu-work-photo{height:100%;min-height:220px;aspect-ratio:auto}}
-@media(max-width:600px){.rcmu-work{padding:56px 16px}.rcmu-work-heading{align-items:flex-start;gap:12px}.rcmu-work-heading h2{font-size:34px}.rcmu-work-heading>a{margin-top:20px;font-size:8px}.rcmu-work-grid{grid-template-columns:1fr;gap:14px}.rcmu-work-card:last-child{display:flex;grid-column:auto}.rcmu-work-card:last-child .rcmu-work-photo{height:auto;min-height:0;aspect-ratio:16/9}.rcmu-work-body{padding:17px 18px 19px}.rcmu-work-body h3{font-size:19px}}
+@media(max-width:900px){}
+@media(max-width:600px){}
 
 
 
@@ -273,82 +243,11 @@ body{background-image:radial-gradient(ellipse at 8% 18%,rgba(20,88,212,.10),tran
 .release-notice__continue:hover{transform:translateY(-2px);filter:brightness(1.12)}
 .release-notice__continue:focus-visible{outline:3px solid #a9d3ff;outline-offset:4px}
 body.release-notice-open{overflow:hidden}
-
-
-
-/* Rounded premium CTA buttons for the three homepage story cards */
-.rcmu-work .rcmu-work-read{
-  position:relative;
-  display:inline-flex;
-  width:max-content;
-  max-width:100%;
-  min-height:42px;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  margin-top:18px;
-  padding:0 19px;
-  overflow:hidden;
-  border:1px solid rgba(169,211,255,.3);
-  border-radius:999px;
-  color:#fff;
-  font-size:9px;
-  font-weight:850;
-  letter-spacing:.12em;
-  line-height:1;
-  text-decoration:none;
-  background:linear-gradient(110deg,rgba(168,50,80,.96),rgba(20,55,101,.98));
-  box-shadow:0 8px 22px rgba(4,12,30,.24),inset 0 1px 0 rgba(255,255,255,.16);
-  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,filter .22s ease;
-}
-.rcmu-work .rcmu-work-read:hover{
-  gap:12px;
-  color:#fff;
-  border-color:rgba(169,211,255,.68);
-  transform:translateY(-3px);
-  filter:brightness(1.12);
-  box-shadow:0 13px 28px rgba(4,12,30,.32),0 0 20px rgba(91,157,255,.15),inset 0 1px 0 rgba(255,255,255,.2);
-}
-.rcmu-work .rcmu-work-read span{
-  display:inline-grid;
-  width:20px;
-  height:20px;
-  place-items:center;
-  border-radius:50%;
-  color:#fff;
-  font-size:13px;
-  background:rgba(255,255,255,.14);
-  transition:transform .22s ease,background .22s ease;
-}
-.rcmu-work .rcmu-work-read:hover span{
-  transform:translate(2px,-2px);
-  background:rgba(255,255,255,.24);
-}
-.rcmu-work .rcmu-work-read:focus-visible{
-  outline:2px solid #a9d3ff;
-  outline-offset:4px;
-}
 @media(max-width:600px){
-  .rcmu-work .rcmu-work-read{min-height:44px;padding-inline:18px;font-size:9px}
-}
-
-
-
-/* Keep homepage story-card actions aligned along one shared baseline */
-.rcmu-work-grid{align-items:stretch}
-.rcmu-work-card{height:100%}
-.rcmu-work-body{height:100%;min-width:0}
-.rcmu-work .rcmu-work-read{
-  margin-top:auto;
-  flex:0 0 auto;
-  min-height:42px;
-  white-space:nowrap;
 }
 @media(max-width:900px){
-  .rcmu-work-card:last-child .rcmu-work-body{height:auto}
 }
 @media(max-width:600px){
-  .rcmu-work .rcmu-work-read{margin-top:18px}
 }
 
 
@@ -503,11 +402,12 @@ body.release-notice-open{overflow:hidden}
     min-height:44px;
     padding:10px 17px;
   }
-}
+}/* Final CTA UX polish: clean labels, clear interaction and accessible targets */
 
 
 
-/* Final CTA UX polish: clean labels, clear interaction and accessible targets */
+
+
 :where(body) button:not(.hero button):not(.nav-toggle):not(.slide-dot),
 :where(body) input[type="button"],
 :where(body) input[type="submit"],
@@ -516,7 +416,6 @@ body.release-notice-open{overflow:hidden}
 :where(body) a.button,
 :where(body) a[class*="btn"],
 :where(body) .nav-join,
-:where(body) .rcmu-work-read,
 :where(body) .eagle-gallery-link,
 :where(body) .error-home,
 :where(body) .error-back{
@@ -533,7 +432,6 @@ body.release-notice-open{overflow:hidden}
 :where(body) a.button:active,
 :where(body) a[class*="btn"]:active,
 :where(body) .nav-join:active,
-:where(body) .rcmu-work-read:active,
 :where(body) .eagle-gallery-link:active,
 :where(body) .error-home:active,
 :where(body) .error-back:active{
@@ -549,7 +447,6 @@ body.release-notice-open{overflow:hidden}
 :where(body) a.button:focus-visible,
 :where(body) a[class*="btn"]:focus-visible,
 :where(body) .nav-join:focus-visible,
-:where(body) .rcmu-work-read:focus-visible,
 :where(body) .eagle-gallery-link:focus-visible,
 :where(body) .error-home:focus-visible,
 :where(body) .error-back:focus-visible{
@@ -562,7 +459,6 @@ body.release-notice-open{overflow:hidden}
   :where(body) a.button:hover,
   :where(body) a[class*="btn"]:hover,
   :where(body) .nav-join:hover,
-  :where(body) .rcmu-work-read:hover,
   :where(body) .eagle-gallery-link:hover,
   :where(body) .error-home:hover,
   :where(body) .error-back:hover{
@@ -772,466 +668,26 @@ body.release-notice-open{overflow:hidden}
 
 /* Site-wide typography: Plus Jakarta Sans for Latin text; HONOR Sans remains a fallback for Sinhala glyphs. */
 html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!important}
-
-
-
-/* =========================================================
-   WHAT WE DID — rebuilt compact horizontal story carousel
-   ========================================================= */
-.rcmu-work{
-  padding:44px clamp(16px,4vw,52px)!important;
-  overflow:hidden!important;
+@media(max-width:640px){
 }
-.rcmu-work-inner{
-  width:min(1240px,100%)!important;
-  min-width:0!important;
-  margin-inline:auto!important;
+@media(prefers-reduced-motion:reduce){
 }
-.rcmu-work-heading{
-  margin:0 0 16px!important;
-  padding:0 0 12px!important;
-}
-.rcmu-work-heading h2{
-  font-size:clamp(28px,3.2vw,38px)!important;
-}
-.rcmu-work-grid[data-work-scroller]{
-  display:flex!important;
-  flex-direction:row!important;
-  flex-wrap:nowrap!important;
-  align-items:stretch!important;
-  justify-content:flex-start!important;
-  gap:12px!important;
-  width:100%!important;
-  max-width:100%!important;
-  min-width:0!important;
-  margin:0!important;
-  padding:2px 2px 9px!important;
-  overflow-x:auto!important;
-  overflow-y:hidden!important;
-  overscroll-behavior-x:contain;
-  overscroll-behavior-y:auto;
-  -webkit-overflow-scrolling:touch;
-  scroll-behavior:auto;
-  scroll-snap-type:none;
-  scrollbar-width:none;
-  -ms-overflow-style:none;
-  cursor:grab;
-}
-.rcmu-work-grid[data-work-scroller]:active{cursor:grabbing}
-.rcmu-work-grid[data-work-scroller]:focus-visible{
-  outline:2px solid #a9d3ff;
-  outline-offset:4px;
-  border-radius:8px;
-}
-.rcmu-work-grid[data-work-scroller]::-webkit-scrollbar{display:none;width:0;height:0}
-.rcmu-work-grid[data-work-scroller]::-webkit-scrollbar-track{
-  background:rgba(169,211,255,.1);
-  border-radius:99px;
-}
-.rcmu-work-grid[data-work-scroller]::-webkit-scrollbar-thumb{
-  background:rgba(169,211,255,.48);
-  border-radius:99px;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card,
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
-  box-sizing:border-box!important;
-  display:flex!important;
-  flex:0 0 286px!important;
-  flex-direction:column!important;
-  width:286px!important;
-  min-width:286px!important;
-  max-width:286px!important;
-  height:372px!important;
-  min-height:372px!important;
-  max-height:372px!important;
-  margin:0!important;
-  overflow:hidden!important;
-  border:1px solid rgba(169,211,255,.2)!important;
-  border-radius:10px!important;
-  scroll-snap-align:start;
-  transform:none!important;
-  transition:border-color .2s ease,box-shadow .2s ease!important;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card:hover{
-  border-color:rgba(169,211,255,.5)!important;
-  box-shadow:0 12px 28px rgba(0,0,0,.24)!important;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-photo{
-  display:block!important;
-  position:relative!important;
-  flex:0 0 142px!important;
-  width:100%!important;
-  height:142px!important;
-  min-height:142px!important;
-  max-height:142px!important;
-  aspect-ratio:auto!important;
-  overflow:hidden!important;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-photo img{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  object-fit:cover!important;
-  object-position:center!important;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body{
-  box-sizing:border-box!important;
-  display:flex!important;
-  flex:1 1 auto!important;
-  flex-direction:column!important;
-  align-items:flex-start!important;
-  min-width:0!important;
-  min-height:0!important;
-  height:auto!important;
-  padding:12px 14px 13px!important;
-  overflow:hidden!important;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-meta{
-  display:flex!important;
-  flex:0 0 auto!important;
-  align-items:center!important;
-  gap:7px!important;
-  min-height:22px!important;
-  margin:0 0 7px!important;
-  font-size:7px!important;
-  line-height:1.25!important;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-meta span{
-  padding:4px 6px!important;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body h3{
-  display:-webkit-box!important;
-  flex:0 0 auto!important;
-  min-height:3.9em!important;
-  max-height:3.9em!important;
-  margin:0 0 6px!important;
-  overflow:hidden!important;
-  font-size:15px!important;
-  line-height:1.3!important;
-  -webkit-box-orient:vertical;
-  -webkit-line-clamp:3;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body p{
-  display:-webkit-box!important;
-  flex:0 0 auto!important;
-  min-height:4.2em!important;
-  max-height:4.2em!important;
-  margin:0!important;
-  overflow:hidden!important;
-  font-size:10px!important;
-  line-height:1.4!important;
-  -webkit-box-orient:vertical;
-  -webkit-line-clamp:3;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-read{
-  display:inline-flex!important;
-  flex:0 0 32px!important;
-  align-items:center!important;
-  min-height:32px!important;
-  margin-top:auto!important;
-  padding:0 12px!important;
-  font-size:7px!important;
-  white-space:nowrap!important;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
-  pointer-events:auto!important;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone] a,
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone] button{
-  pointer-events:none!important;
+@media(prefers-reduced-motion:reduce){
 }
 @media(max-width:640px){
-  .rcmu-work{padding:34px 14px!important}
-  .rcmu-work-heading{margin-bottom:12px!important;padding-bottom:10px!important}
-  .rcmu-work-grid[data-work-scroller]{gap:10px!important}
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card,
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
-    flex-basis:min(78vw,286px)!important;
-    width:min(78vw,286px)!important;
-    min-width:min(78vw,286px)!important;
-    max-width:min(78vw,286px)!important;
-    height:364px!important;
-    min-height:364px!important;
-    max-height:364px!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-photo{
-    flex-basis:136px!important;
-    height:136px!important;
-    min-height:136px!important;
-    max-height:136px!important;
-  }
 }
 @media(prefers-reduced-motion:reduce){
-  .rcmu-work-grid[data-work-scroller]{scroll-behavior:auto!important}
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card{transition:none!important}
-}
-
-/* Soft edge blur and elegant in/out reveal for the auto-scrolling story cards */
-.rcmu-work-grid[data-work-scroller]{
-  position:relative!important;
-  isolation:isolate;
-}
-.rcmu-work-grid[data-work-scroller]::before,
-.rcmu-work-grid[data-work-scroller]::after{
-  content:"";
-  position:sticky;
-  top:0;
-  z-index:5;
-  display:block;
-  flex:0 0 0;
-  width:0;
-  height:0;
-  pointer-events:none;
-}
-.rcmu-work-grid[data-work-scroller]::before{
-  left:0;
-  margin-right:0;
-  box-shadow:0 0 0 0 transparent;
-}
-.rcmu-work-grid[data-work-scroller]::after{
-  right:0;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card,
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
-  opacity:.38!important;
-  filter:blur(5px)!important;
-  transform:scale(.975)!important;
-  transition:opacity .72s ease,filter .72s ease,transform .72s cubic-bezier(.2,.75,.25,1),border-color .3s ease,box-shadow .3s ease!important;
-  will-change:opacity,filter,transform;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card.is-in-view,
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone].is-in-view{
-  opacity:1!important;
-  filter:blur(0)!important;
-  transform:scale(1)!important;
-}
-@media(prefers-reduced-motion:reduce){
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card,
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
-    opacity:1!important;
-    filter:none!important;
-    transform:none!important;
-    transition:none!important;
-  }
-}
-
-/* Fixed soft-focus masks at the two visible edges of the scrolling rail */
-.rcmu-work-grid[data-work-scroller]::before,
-.rcmu-work-grid[data-work-scroller]::after{
-  position:sticky!important;
-  top:0!important;
-  z-index:6!important;
-  display:block!important;
-  flex:0 0 38px!important;
-  width:38px!important;
-  height:100%!important;
-  min-height:100%!important;
-  pointer-events:none!important;
-  backdrop-filter:blur(5px);
-  -webkit-backdrop-filter:blur(5px);
-}
-.rcmu-work-grid[data-work-scroller]::before{
-  left:0!important;
-  margin-right:-38px!important;
-  background:linear-gradient(90deg,rgba(3,11,28,.5),rgba(3,11,28,0))!important;
-  mask-image:linear-gradient(90deg,#000 0%,transparent 100%);
-  -webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 100%);
-}
-.rcmu-work-grid[data-work-scroller]::after{
-  right:0!important;
-  margin-left:-38px!important;
-  background:linear-gradient(270deg,rgba(3,11,28,.5),rgba(3,11,28,0))!important;
-  mask-image:linear-gradient(270deg,#000 0%,transparent 100%);
-  -webkit-mask-image:linear-gradient(270deg,#000 0%,transparent 100%);
-}
-
-
-/* Let the What We Did section use the full available page width */
-.rcmu-work-inner{
-  width:100%!important;
-  max-width:none!important;
-  margin-inline:0!important;
-}
-.rcmu-work-grid[data-work-scroller]{
-  width:100%!important;
-  max-width:none!important;
-}
-
-
-/* Keep the normal arrow cursor over story cards; retain pointer on actual links */
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card{cursor:default!important}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card a{cursor:pointer!important}
-
-/* Full-bleed What We Did section — extend background and story rail edge to edge */
-.rcmu-work{
-  width:100vw!important;
-  max-width:100vw!important;
-  margin-left:calc(50% - 50vw)!important;
-  margin-right:0!important;
-  padding:44px 0!important;
-  box-sizing:border-box!important;
-}
-.rcmu-work-inner{
-  width:100%!important;
-  max-width:none!important;
-  margin:0!important;
-}
-.rcmu-work-heading{
-  margin-inline:clamp(16px,3vw,44px)!important;
-}
-.rcmu-work-grid[data-work-scroller]{
-  width:100%!important;
-  max-width:none!important;
-  padding:2px clamp(16px,2vw,28px) 9px!important;
-  box-sizing:border-box!important;
-}
-@media(max-width:640px){
-  .rcmu-work{padding:34px 0!important}
-  .rcmu-work-heading{margin-inline:16px!important}
-  .rcmu-work-grid[data-work-scroller]{padding-inline:14px!important}
-}
-
-
-/* Stronger, clearly visible in-and-out reveal for What We Did story cards */
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card,
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
-  opacity:.12!important;
-  filter:blur(9px)!important;
-  transform:translate3d(0,16px,0) scale(.93)!important;
-  transition:
-    opacity .95s cubic-bezier(.22,.72,.24,1),
-    filter .95s cubic-bezier(.22,.72,.24,1),
-    transform 1.05s cubic-bezier(.2,.8,.2,1),
-    border-color .3s ease,
-    box-shadow .3s ease!important;
-  will-change:opacity,filter,transform;
-}
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card.is-in-view,
-.rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone].is-in-view{
-  opacity:1!important;
-  filter:blur(0)!important;
-  transform:translate3d(0,0,0) scale(1)!important;
-}
-@media(prefers-reduced-motion:reduce){
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card,
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
-    opacity:1!important;
-    filter:none!important;
-    transform:none!important;
-    transition:none!important;
-    will-change:auto;
-  }
 }
 
 
 /* Mobile-first refinements for the full-bleed What We Did carousel */
 @media (max-width: 640px){
-  .rcmu-work{
-    width:100%!important;
-    max-width:100vw!important;
-    padding:30px 0 34px!important;
-    overflow:hidden!important;
-  }
-  .rcmu-work-heading{
-    display:flex!important;
-    align-items:flex-end!important;
-    justify-content:space-between!important;
-    gap:12px!important;
-    margin:0 16px 14px!important;
-    padding:0 0 10px!important;
-  }
-  .rcmu-work-heading h2{
-    max-width:70%;
-    font-size:clamp(25px,7vw,32px)!important;
-    line-height:1.12!important;
-  }
-  .rcmu-work-heading>a{
-    flex:0 0 auto;
-    margin:0 0 2px!important;
-    font-size:8px!important;
-    white-space:nowrap;
-  }
-  .rcmu-work-grid[data-work-scroller]{
-    width:100%!important;
-    max-width:100vw!important;
-    gap:12px!important;
-    padding:4px 16px 12px!important;
-    box-sizing:border-box!important;
-    touch-action:pan-x pan-y;
-    overscroll-behavior-x:contain;
-    -webkit-overflow-scrolling:touch;
-  }
-  .rcmu-work-grid[data-work-scroller]::before,
-  .rcmu-work-grid[data-work-scroller]::after{
-    flex-basis:18px!important;
-    width:18px!important;
-  }
-  .rcmu-work-grid[data-work-scroller]::before{margin-right:-18px!important}
-  .rcmu-work-grid[data-work-scroller]::after{margin-left:-18px!important}
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card,
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
-    flex:0 0 clamp(250px,82vw,300px)!important;
-    width:clamp(250px,82vw,300px)!important;
-    min-width:clamp(250px,82vw,300px)!important;
-    max-width:clamp(250px,82vw,300px)!important;
-    height:376px!important;
-    min-height:376px!important;
-    max-height:376px!important;
-    border-radius:13px!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-photo{
-    flex:0 0 148px!important;
-    height:148px!important;
-    min-height:148px!important;
-    max-height:148px!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body{
-    padding:14px 15px 15px!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-meta{
-    gap:8px!important;
-    margin-bottom:8px!important;
-    font-size:7.5px!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body h3{
-    min-height:3.9em!important;
-    max-height:3.9em!important;
-    font-size:16px!important;
-    line-height:1.3!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body p{
-    min-height:4.5em!important;
-    max-height:4.5em!important;
-    font-size:11px!important;
-    line-height:1.5!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-read{
-    min-height:40px!important;
-    flex-basis:40px!important;
-    padding-inline:13px!important;
-    font-size:8px!important;
-  }
 }
 @media (max-width:360px){
-  .rcmu-work-heading{margin-inline:13px!important}
-  .rcmu-work-grid[data-work-scroller]{padding-inline:13px!important}
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card,
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
-    flex-basis:250px!important;
-    width:250px!important;
-    min-width:250px!important;
-    max-width:250px!important;
-  }
 }
 @media (min-width:641px) and (max-width:900px){
-  .rcmu-work{padding:38px 0!important}
-  .rcmu-work-heading{margin-inline:24px!important}
-  .rcmu-work-grid[data-work-scroller]{padding-inline:22px!important;gap:13px!important}
 }
 @media (hover:none) and (pointer:coarse){
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card:hover{
-    transform:none!important;
-  }
 }
 
 
@@ -1272,13 +728,6 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 
 /* One-time pop on hover for each What We Did story card */
 @media(hover:hover) and (pointer:fine){
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card{
-    transform:translateY(0) scale(1);
-    transform-origin:center;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card:hover{
-    animation:rcmu-work-card-pop .42s cubic-bezier(.2,.8,.25,1) 1 both;
-  }
 }
 @keyframes rcmu-work-card-pop{
   0%{transform:translateY(0) scale(1)}
@@ -1286,7 +735,6 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   100%{transform:translateY(0) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card:hover{animation:none}
 }
 
 
@@ -1601,23 +1049,6 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 }
 
 
-
-
-/* HARD FIX: second-round What We Did loop cards must have working CTAs */
-.rcmu-work-grid[data-work-scroller] > .rcmu-work-card[data-scroll-clone] .rcmu-work-read,
-.rcmu-work-grid[data-work-scroller] > .rcmu-work-card[data-scroll-clone] a,
-.rcmu-work-grid[data-work-scroller] > .rcmu-work-card[data-scroll-clone] button{
-  pointer-events:auto!important;
-  position:relative!important;
-  z-index:10!important;
-  cursor:pointer!important;
-}
-.rcmu-work-grid[data-work-scroller] > .rcmu-work-card[data-scroll-clone] .rcmu-work-body,
-.rcmu-work-grid[data-work-scroller] > .rcmu-work-card[data-scroll-clone] .rcmu-work-read{
-  pointer-events:auto!important;
-}
-
-
 /* Mobile navigation layout — logo on the left, clean menu control on the right. */
 .nav-mobile-brand{display:none}
 @media(max-width:980px){
@@ -1751,109 +1182,6 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 
 /* Mobile: show What We Did stories as a simple vertical, one-card-per-row list. */
 @media(max-width:640px){
-  .rcmu-work{
-    width:100%!important;
-    max-width:100%!important;
-    margin-inline:0!important;
-    padding:32px 16px 38px!important;
-    overflow:visible!important;
-  }
-  .rcmu-work-inner{
-    width:100%!important;
-    max-width:100%!important;
-    margin:0!important;
-  }
-  .rcmu-work-heading{
-    display:block!important;
-    margin:0 0 18px!important;
-    padding:0 0 12px!important;
-  }
-  .rcmu-work-heading h2{
-    max-width:none!important;
-    margin:0!important;
-    font-size:clamp(26px,7vw,34px)!important;
-    line-height:1.15!important;
-  }
-  .rcmu-work-grid[data-work-scroller]{
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    grid-auto-flow:row!important;
-    gap:16px!important;
-    width:100%!important;
-    max-width:100%!important;
-    margin:0!important;
-    padding:0!important;
-    overflow:visible!important;
-    scroll-snap-type:none!important;
-    touch-action:pan-y!important;
-    overscroll-behavior: auto!important;
-  }
-  .rcmu-work-grid[data-work-scroller]::before,
-  .rcmu-work-grid[data-work-scroller]::after{
-    display:none!important;
-    content:none!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card[data-scroll-clone]{
-    display:none!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card{
-    display:flex!important;
-    flex:initial!important;
-    flex-direction:column!important;
-    width:100%!important;
-    min-width:0!important;
-    max-width:100%!important;
-    height:auto!important;
-    min-height:0!important;
-    max-height:none!important;
-    margin:0!important;
-    border-radius:14px!important;
-    opacity:1!important;
-    filter:none!important;
-    transform:none!important;
-    transition:border-color .2s ease,box-shadow .2s ease!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-photo{
-    flex:0 0 auto!important;
-    width:100%!important;
-    height:clamp(155px,48vw,220px)!important;
-    min-height:0!important;
-    max-height:none!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body{
-    flex:1 1 auto!important;
-    min-height:0!important;
-    padding:16px!important;
-    overflow:visible!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-meta{
-    flex-wrap:wrap!important;
-    font-size:9px!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body h3{
-    display:block!important;
-    min-height:0!important;
-    max-height:none!important;
-    margin:0 0 9px!important;
-    overflow:visible!important;
-    font-size:17px!important;
-    line-height:1.35!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-body p{
-    display:block!important;
-    min-height:0!important;
-    max-height:none!important;
-    margin:0!important;
-    overflow:visible!important;
-    font-size:12px!important;
-    line-height:1.65!important;
-  }
-  .rcmu-work-grid[data-work-scroller]>.rcmu-work-card .rcmu-work-read{
-    flex:0 0 auto!important;
-    min-height:40px!important;
-    margin-top:14px!important;
-    font-size:10px!important;
-  }
 }
 
 
