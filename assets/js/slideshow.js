@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!slides.length) return;
 
   let current = 0;
+  let timer = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const show = (index) => {
     current = (index + slides.length) % slides.length;
@@ -18,12 +20,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  show(0);
+  const stop = () => {
+    if (timer !== null) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+  };
 
+  const start = () => {
+    stop();
+    if (slides.length < 2 || document.hidden || reducedMotion.matches) return;
+    timer = window.setInterval(() => show(current + 1), 2200);
+  };
+
+  show(0);
   dots.forEach((dot, index) => {
     dot.addEventListener('click', () => show(index));
   });
 
-  // Keep cycling forever, including from the final slide back to the first.
-  setInterval(() => show(current + 1), 2200);
+  document.addEventListener('visibilitychange', start);
+  reducedMotion.addEventListener?.('change', start);
+  start();
 });
