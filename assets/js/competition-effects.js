@@ -6,13 +6,12 @@
     if (!hero || hero.dataset.motionPlayed === 'true') return;
     hero.dataset.motionPlayed = 'true';
 
-    const targets = [
-      hero.querySelector('.competition-eyebrow'),
-      hero.querySelector('.competition-title'),
-      hero.querySelector('.competition-intro'),
-      hero.querySelector('.competition-hero-bottom'),
-      hero.querySelector('.competition-hero-mark')
-    ].filter(Boolean);
+    const eyebrow = hero.querySelector('.competition-eyebrow');
+    const title = hero.querySelector('.competition-title');
+    const copy = hero.querySelector('.competition-intro');
+    const bottom = hero.querySelector('.competition-hero-bottom');
+    const mark = hero.querySelector('.competition-hero-mark');
+    const targets = [eyebrow, title, copy, bottom, mark].filter(Boolean);
     const nextCard = document.querySelector('.competition-next-card');
 
     if (reducedMotion.matches || !window.gsap) {
@@ -31,7 +30,6 @@
       gsap.registerPlugin(window.ScrollTrigger);
     }
 
-    const [eyebrow, title, copy, bottom, mark] = targets;
     gsap.set(targets, { willChange: 'transform,opacity' });
     const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
     if (eyebrow) timeline.fromTo(eyebrow, { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .65 }, 0);
