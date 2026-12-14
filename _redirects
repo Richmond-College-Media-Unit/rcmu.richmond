@@ -11,3 +11,9 @@
 /silver-jubilee/ /404.html 404
 /cww-kannangara-day.html /404.html 404
 /cww-kannangara-day /404.html 404
+
+# Clean, extension-free routes for public pages.
+/eagle-crew /eagle-crew.html 200
+/executive-committee /executive-committee.html 200
+/contact /contact.html 200
+/contact-us /contact.html 200
