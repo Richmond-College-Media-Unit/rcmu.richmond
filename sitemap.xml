@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rcmu-richmond.pages.dev/</loc></url>
-  <url><loc>https://rcmu-richmond.pages.dev/about.html</loc></url>
-  <url><loc>https://rcmu-richmond.pages.dev/contactus.html</loc></url>
-  <url><loc>https://rcmu-richmond.pages.dev/executive-committee.html</loc></url>
-  <url><loc>https://rcmu-richmond.pages.dev/e-magazine.html</loc></url>
-  <url><loc>https://rcmu-richmond.pages.dev/eagle-awards-2026.html</loc></url>
-  <url><loc>https://rcmu-richmond.pages.dev/eagle-crew.html</loc></url>
-  <url><loc>https://rcmu-richmond.pages.dev/join-comp.html</loc></url>
-
+  <url><loc>https://rcmu.lk/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://rcmu.lk/about.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://rcmu.lk/eagle-awards-2026.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://rcmu.lk/eagle-crew.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://rcmu.lk/e-magazine.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://rcmu.lk/executive-committee.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://rcmu.lk/contactus.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://rcmu.lk/join-comp.html</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>
