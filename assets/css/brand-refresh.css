@@ -2265,3 +2265,18 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
     url('../images/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcGYtczEyNC1hay01MjkxXzIta3g1dTMwN2wuanBn.jpg') center/cover no-repeat padding-box,
     linear-gradient(120deg,rgba(117,180,255,.7),rgba(168,50,80,.65)) border-box;
 }
+
+/* Center the RCMU footer copyright on desktop and mobile. */
+.rcmu-footer .footer-bottom{
+  justify-content:center;
+  text-align:center;
+}
+.rcmu-footer .footer-bottom .footer-copy{
+  width:100%;
+  text-align:center;
+}
+@media(max-width:560px){
+  .rcmu-footer .footer-bottom{
+    align-items:center;
+  }
+}
