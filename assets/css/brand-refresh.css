@@ -2142,9 +2142,8 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 .eagle-crew-reels-section{
   width:100%;
   padding:clamp(48px,7vw,84px) 24px;
-  background:
-    linear-gradient(0deg,rgba(5,17,38,.78),rgba(5,17,38,.68)),
-    url("../images/BG%20main.jpg") center/cover no-repeat;
+  background:transparent!important;
+  background-image:none!important;
 }
 .eagle-crew-reels-inner{
   width:min(100%,1120px);
