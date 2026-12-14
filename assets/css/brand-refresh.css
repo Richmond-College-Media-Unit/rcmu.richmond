@@ -1619,3 +1619,7 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
 .footer-competition-button:hover{background:#a83250;border-color:#c8e3ff;transform:translateY(-1px);}
 .footer-competition-button:focus-visible{outline:2px solid #a9d3ff;outline-offset:4px;}
 @media(max-width:560px){.footer-competition-cta{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:30px;padding:19px;border-radius:15px}.footer-competition-button{min-height:40px}}
+
+
+/* The TJMAIMC page should not promote itself again in its own footer. */
+body.tjmaimc-page .footer-competition-cta{display:none!important}
