@@ -11,14 +11,14 @@
 </p>
 
 <p align="center">
-  <a href="https://rcmu.pages.dev/"><img src="https://img.shields.io/badge/Live%20Website-rcmu.pages.dev-0B6BCE?style=for-the-badge&logo=cloudflarepages&logoColor=white" alt="Live website"></a>
+  <a href="https://rcmu-richmond.pages.dev/"><img src="https://img.shields.io/badge/Live%20Website-rcmu-richmond.pages.dev-0B6BCE?style=for-the-badge&logo=cloudflarepages&logoColor=white" alt="Live website"></a>
   <img src="https://img.shields.io/badge/HTML5-Markup-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-Styling-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
   <img src="https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=222222" alt="JavaScript">
 </p>
 
 <p align="center">
-  <a href="https://rcmu.pages.dev/">Live Website</a> ·
+  <a href="https://rcmu-richmond.pages.dev/">Live Website</a> ·
   <a href="https://github.com/Richmond-College-Media-Unit/rcmu.richmond">Repository</a>
 </p>
 
@@ -32,7 +32,7 @@ The website provides a central digital destination for students, the Richmond Co
 
 **Project type:** Static, client-rendered multi-page website  
 **Organisation:** Richmond College Media Unit, Sri Lanka  
-**Live environment:** [https://rcmu.pages.dev/](https://rcmu.pages.dev/)  
+**Live environment:** [https://rcmu-richmond.pages.dev/](https://rcmu-richmond.pages.dev/)  
 **Deployment platform:** Cloudflare Pages
 
 ## 2. About the Organisation
@@ -168,7 +168,7 @@ The production website is hosted on **Cloudflare Pages**.
 
 | Setting | Value |
 | --- | --- |
-| Production URL | [https://rcmu.pages.dev/](https://rcmu.pages.dev/) |
+| Production URL | [https://rcmu-richmond.pages.dev/](https://rcmu-richmond.pages.dev/) |
 | Source repository | [Richmond-College-Media-Unit/rcmu.richmond](https://github.com/Richmond-College-Media-Unit/rcmu.richmond) |
 | Hosting | Cloudflare Pages |
 | Build process | No framework build step required |
@@ -218,5 +218,5 @@ Do not commit credentials, access tokens, private student information or other c
 <p align="center">
   <strong>RICHMOND COLLEGE MEDIA UNIT</strong><br>
   <em>Explore The Truth</em><br><br>
-  <a href="https://rcmu.pages.dev/">rcmu.pages.dev</a>
+  <a href="https://rcmu-richmond.pages.dev/">rcmu-richmond.pages.dev</a>
 </p>
