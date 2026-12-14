@@ -15,5 +15,5 @@
 # Clean, extension-free routes for public pages.
 /eagle-crew /eagle-crew.html 200
 /executive-committee /executive-committee.html 200
-/contact /contact.html 200
-/contact-us /contact.html 200
+/contact /contactus.html 200
+/contact-us /contactus.html 200
