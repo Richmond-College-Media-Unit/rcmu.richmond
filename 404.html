@@ -25,50 +25,7 @@
   <title>404 — Page Not Found | RCMU</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
-  <style>
-    .error-page{
-      min-height:calc(100svh - 112px);display:flex;align-items:center;
-      padding:150px max(7%,calc((100vw - 1240px)/2)) 86px;
-      overflow:hidden;position:relative;
-      background:linear-gradient(112deg,#02091b 0%,#061a3b 58%,#03102a 100%);
-    }
-    .error-page:before{
-      content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
-      background:linear-gradient(90deg,transparent 0,transparent calc(50% - 1px),rgba(128,174,245,.18) 50%,transparent calc(50% + 1px),transparent 100%);
-    }
-    .error-layout{position:relative;z-index:1;width:100%;max-width:1240px;margin:auto;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(38px,7vw,110px)}
-    .error-visual{position:relative;padding:30px 0 34px;border-bottom:1px solid rgba(137,178,241,.22)}
-    .error-index{display:flex;align-items:center;gap:13px;color:#83b5ff;font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
-    .error-index:before{content:"";width:34px;height:2px;background:#438bfa}
-    .error-number{margin:24px 0 0;font:800 clamp(150px,23vw,310px)/.78 'HONOR Sans',sans-serif;letter-spacing:-.105em;color:#f4f8ff;white-space:nowrap}
-    .error-number span{color:#4d91f4}
-    .error-visual-note{display:flex;justify-content:space-between;gap:16px;margin-top:28px;color:#718bb2;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-    .error-copy{max-width:470px;padding:18px 0}
-    .error-kicker{display:block;margin-bottom:18px;color:#83b5ff;font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
-    .error-copy h1{margin:0 0 20px;color:#f5f8ff;font:800 clamp(32px,4.1vw,54px)/1.04 'HONOR Sans',sans-serif;letter-spacing:-.055em}
-    .error-copy h1 em{font-style:normal;color:#83b5ff}
-    .error-copy p{max-width:390px;margin:0;color:#aebfda;font-size:14px;line-height:1.9}
-    .error-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:34px}
-    .error-home,.error-back{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 21px;border-radius:7px;font:700 11px 'HONOR Sans',sans-serif;letter-spacing:.075em;transition:transform .2s,background .2s,border-color .2s}
-    .error-home{color:#fff;background:#246be5;box-shadow:0 10px 26px rgba(20,88,212,.24)}
-    .error-home:hover{background:#367ef2;transform:translateY(-2px)}
-    .error-back{color:#dceaff;border:1px solid rgba(141,187,255,.3);background:rgba(8,29,67,.32)}
-    .error-back:hover{border-color:#83b5ff;background:rgba(15,47,101,.55);transform:translateY(-2px)}
-    .error-footnote{margin-top:42px;color:#7189ad;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
-    @media(max-width:760px){
-      .error-page{min-height:calc(100svh - 150px);padding:132px 7% 70px}
-      .error-layout{grid-template-columns:1fr;gap:36px}
-      .error-visual{padding:10px 0 22px}
-      .error-number{font-size:clamp(132px,37vw,220px);margin-top:22px}
-      .error-visual-note{margin-top:20px}
-      .error-copy{padding:0;max-width:560px}
-      .error-copy h1{font-size:clamp(32px,8vw,46px)}
-      .error-copy p{font-size:13px}
-      .error-actions{margin-top:26px}
-      .error-footnote{margin-top:30px}
-    }
-    @media(max-width:390px){.error-number{font-size:clamp(116px,36vw,145px)}.error-home,.error-back{padding:0 15px}}
-  </style>
+  <link rel="stylesheet" href="assets/css/pages/404.css">
   <link rel="stylesheet" href="assets/css/brand-refresh.css">
 
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=20261209-logo-zoom">
