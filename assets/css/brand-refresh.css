@@ -2257,3 +2257,11 @@ html,body,body *{font-family:'Plus Jakarta Sans','HONOR Sans',sans-serif!importa
   .eagle-crew-new-eyebrow{justify-content:flex-start}
   .eagle-crew-featured-short{justify-self:center;max-width:340px;margin:0 auto}
 }
+
+/* Homepage About Us card — use the supplied feature-card photograph. */
+.home-about-inner{
+  background:
+    linear-gradient(125deg,rgba(7,18,37,.78),rgba(5,17,39,.82)) padding-box,
+    url('../images/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcGYtczEyNC1hay01MjkxXzIta3g1dTMwN2wuanBn.jpg') center/cover no-repeat padding-box,
+    linear-gradient(120deg,rgba(117,180,255,.7),rgba(168,50,80,.65)) border-box;
+}
