@@ -88,7 +88,6 @@ button,a,input,select,textarea{touch-action:manipulation}
   .hero-kicker{font-size:9px;letter-spacing:.12em}
   .hero-actions{gap:9px}
   .button-primary,.button-ghost{min-height:44px;padding:12px 15px;font-size:10px}
-  .members-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
   .member-details{padding:13px 10px 15px}
   .member-details h2{font-size:clamp(12px,3.2vw,15px)}
   .member-role{max-width:100%;white-space:normal}
@@ -104,7 +103,6 @@ button,a,input,select,textarea{touch-action:manipulation}
 @media(max-width:360px){
   .nav-brand strong{font-size:12px}
   .nav-150-logo{display:none}
-  .members-grid{grid-template-columns:1fr!important}
   .hero-logo{width:62px;height:62px}
   .hero h1.hero-slogan{font-size:22px}
   .admin-page{padding-inline:14px}
@@ -187,7 +185,6 @@ button,a.button-primary,a.button-ghost,.button-primary,.button-ghost,
   .site-header{padding-top:env(safe-area-inset-top,0px)}
   .site-nav{max-width:100%}
   .site-footer,.rcmu-footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
-  .members-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .member-card,.member-details{min-width:0}
   .member-details h2,.member-details p{overflow-wrap:anywhere}
   .table-wrap,.admin-table-wrap,.applications-table-wrap,.news-library-panel .admin-table-wrap{
@@ -200,7 +197,6 @@ button,a.button-primary,a.button-ghost,.button-primary,.button-ghost,
   iframe,video{max-width:100%}
 }
 @media(max-width:480px){
-  .members-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
   .member-details{padding:12px 9px}
   .hero-actions{width:100%}
   .hero-actions a,.page-actions a,.button-row a{flex:1 1 100%;width:100%}
