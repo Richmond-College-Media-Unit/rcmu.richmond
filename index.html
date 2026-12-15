@@ -1,21 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>
-(function () {
-  var root = document.documentElement;
-  var completed = false;
-  root.classList.add('rcmu-loading');
-  window.__rcmuPageReady = function () {
-    if (completed) return;
-    completed = true;
-    root.classList.remove('rcmu-loading');
-    root.classList.add('rcmu-loaded');
-  };
-  window.addEventListener('load', window.__rcmuPageReady, { once: true });
-  window.setTimeout(window.__rcmuPageReady, 8000);
-})();
-</script>
 <link rel="preload" as="image" href="assets/images/slideshow/slideshow01.jpeg">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06142f"><meta name="description" content="Discover the Richmond College Media Unit (RCMU), Galle, Sri Lanka. Explore Eagle Awards, Eagle Crew, school media productions, publications, achievements and our story since 2002.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -49,10 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://rcmu.lk/assets/icons/logowhite-02.png">
     <link rel="stylesheet" href="assets/css/premium-snow.css">
-
-<link rel="stylesheet" href="/assets/css/page-load.css">
-
-  <script type="application/ld+json">
+<script type="application/ld+json">
   {
     "@context":"https://schema.org",
     "@type":"Organization",
@@ -175,6 +157,4 @@
 
 <script src="assets/js/navigation.js"></script>
 <script src="assets/js/slideshow.js"></script><script src="assets/js/premium-snow.js" defer></script>
-
-<script src="/assets/js/page-load.js" defer></script>
 </body></html>
