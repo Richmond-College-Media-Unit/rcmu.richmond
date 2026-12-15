@@ -54,7 +54,7 @@
 .feature-card h3,.member-details h2,.member-info h2{color:#f7faff}
 .feature-card p,.member-meta,.members-heading p{color:#b6c8df}
 /* About, members, committee and error pages */
-.about-main,.members-page,.committee-page{
+.about-main,.members-page{
   background:radial-gradient(ellipse at 85% 5%,rgba(132,36,63,.17),transparent 38%),linear-gradient(160deg,#081a38 0%,#030b1c 100%)
 }
 .about-intro{background:linear-gradient(145deg,#0d2346,#06142d)}
