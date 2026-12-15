@@ -1,4 +1,4 @@
-.about-main{min-height:100vh;padding:165px 7% 90px;background:radial-gradient(ellipse at 12% 24%,rgba(24,91,190,.2),transparent 36%),linear-gradient(145deg,#02091b 0%,#061a3c 58%,#02091b 100%)}
+.about-main{position:relative;isolation:isolate;min-height:100vh;padding:165px 7% 90px;background:linear-gradient(180deg,rgba(2,9,27,.76),rgba(2,9,27,.88)),url('https://images.unsplash.com/photo-1581508525333-5fe25ad324f7?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE4fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=60&w=3000') center 45%/cover no-repeat fixed}
     .about-heading{max-width:1200px;margin:0 auto 42px}
     .about-heading .section-eyebrow{display:block;margin-bottom:12px}
     .about-heading h1{font:800 clamp(38px,5.6vw,66px)/1.05 'HONOR Sans',sans-serif;letter-spacing:-.055em;margin:0;color:#f7faff}
