@@ -45,6 +45,22 @@
     "parentOrganization":{"@type":"EducationalOrganization","name":"Richmond College","address":{"@type":"PostalAddress","addressLocality":"Galle","addressCountry":"LK"}}
   }
   </script>
+<link rel="stylesheet" href="/assets/css/page-load.css">
+<script>
+(function () {
+  var root = document.documentElement;
+  var completed = false;
+  root.classList.add('rcmu-loading');
+  window.__rcmuPageReady = function () {
+    if (completed) return;
+    completed = true;
+    root.classList.remove('rcmu-loading');
+    root.classList.add('rcmu-loaded');
+  };
+  window.addEventListener('load', window.__rcmuPageReady, { once: true });
+  window.setTimeout(window.__rcmuPageReady, 8000);
+})();
+</script>
 </head>
 <body>
   <header class="site-header"><div data-include="navbar"></div></header>
@@ -70,5 +86,6 @@
   </main>
   <div data-include="footer"></div>
   <script src="assets/js/navigation.js"></script>
+<script src="/assets/js/page-load.js" defer></script>
 </body>
 </html>
