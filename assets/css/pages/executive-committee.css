@@ -1,4 +1,4 @@
-.committee-page{position:relative;isolation:isolate;min-height:70vh;padding:150px 6% 100px;overflow:hidden;background:linear-gradient(180deg,rgba(4,10,29,.70),rgba(3,8,24,.84)),url('https://images.unsplash.com/photo-1778181245327-5f48c6208dfc?auto=format&fit=crop&w=2400&q=85') center 42%/cover no-repeat fixed}
+.committee-page{position:relative;isolation:isolate;min-height:70vh;padding:150px 6% 100px;overflow:hidden;background:linear-gradient(180deg,rgba(4,10,29,.70),rgba(3,8,24,.84)),url('https://images.unsplash.com/photo-1778181245327-5f48c6208dfc?q=80&w=893&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D') center 42%/cover no-repeat fixed}
     .committee-wrap{position:relative;width:min(1120px,100%);margin:auto}
     .committee-heading{text-align:center;margin:0 auto 54px}
     .committee-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(133,180,255,.2);border-radius:99px;background:rgba(38,91,167,.16);color:#a9ceff;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
