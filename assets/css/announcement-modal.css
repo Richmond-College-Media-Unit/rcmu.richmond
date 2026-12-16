@@ -20,3 +20,36 @@ body.rcmu-announcement-open{overflow:hidden}
 @keyframes rcmuAnnounceIn{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:680px){.rcmu-announcement{padding:14px}.rcmu-announcement__panel{grid-template-columns:1fr;grid-template-rows:minmax(190px,34dvh) auto;width:min(480px,100%);max-height:92dvh;overflow-y:auto;border-radius:20px}.rcmu-announcement__visual{min-height:0}.rcmu-announcement__copy{padding:25px 25px 28px}.rcmu-announcement__eyebrow{margin-bottom:13px;font-size:10px}.rcmu-announcement__title{font-size:clamp(25px,7vw,34px);margin-bottom:11px}.rcmu-announcement__description{font-size:13px}.rcmu-announcement__quote{margin-top:17px;padding-top:13px;font-size:13px}.rcmu-announcement__tags{margin-top:15px}.rcmu-announcement__close{top:11px;right:11px;width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.rcmu-announcement__panel,.rcmu-announcement__close{animation:none;transition:none}}
+
+
+/* Hard reset: remove all decorative gradient blobs around the announcement modal. */
+.rcmu-announcement,
+.rcmu-announcement::before,
+.rcmu-announcement::after,
+.rcmu-announcement__backdrop,
+.rcmu-announcement__panel,
+.rcmu-announcement__panel::before,
+.rcmu-announcement__panel::after,
+.rcmu-announcement__visual::before,
+.rcmu-announcement__visual::after,
+.rcmu-announcement__copy::before,
+.rcmu-announcement__copy::after {
+  background-image: none !important;
+  box-shadow: none;
+}
+.rcmu-announcement::before,
+.rcmu-announcement::after,
+.rcmu-announcement__panel::before,
+.rcmu-announcement__panel::after,
+.rcmu-announcement__visual::before,
+.rcmu-announcement__copy::before,
+.rcmu-announcement__copy::after {
+  content: none !important;
+  display: none !important;
+}
+.rcmu-announcement__backdrop {
+  background: #020817 !important;
+}
+.rcmu-announcement__panel {
+  box-shadow: 0 24px 70px rgba(0,0,0,.28) !important;
+}
