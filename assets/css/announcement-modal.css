@@ -22,34 +22,38 @@ body.rcmu-announcement-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.rcmu-announcement__panel,.rcmu-announcement__close{animation:none;transition:none}}
 
 
-/* Hard reset: remove all decorative gradient blobs around the announcement modal. */
-.rcmu-announcement,
-.rcmu-announcement::before,
-.rcmu-announcement::after,
-.rcmu-announcement__backdrop,
-.rcmu-announcement__panel,
-.rcmu-announcement__panel::before,
-.rcmu-announcement__panel::after,
-.rcmu-announcement__visual::before,
-.rcmu-announcement__visual::after,
-.rcmu-announcement__copy::before,
-.rcmu-announcement__copy::after {
+
+/* Definitive removal of the decorative Large Gradient Blob. */
+#rcmuAnnouncement,
+#rcmuAnnouncement *,
+#rcmuAnnouncement *::before,
+#rcmuAnnouncement *::after {
   background-image: none !important;
-  box-shadow: none;
+  filter: none !important;
 }
-.rcmu-announcement::before,
-.rcmu-announcement::after,
-.rcmu-announcement__panel::before,
-.rcmu-announcement__panel::after,
-.rcmu-announcement__visual::before,
-.rcmu-announcement__copy::before,
-.rcmu-announcement__copy::after {
+#rcmuAnnouncement::before,
+#rcmuAnnouncement::after,
+#rcmuAnnouncement *::before,
+#rcmuAnnouncement *::after {
   content: none !important;
   display: none !important;
 }
-.rcmu-announcement__backdrop {
-  background: #020817 !important;
+#rcmuAnnouncement {
+  background: transparent !important;
 }
-.rcmu-announcement__panel {
+#rcmuAnnouncement .rcmu-announcement__backdrop {
+  background: #020817 !important;
+  box-shadow: none !important;
+}
+#rcmuAnnouncement .rcmu-announcement__panel {
+  background: #ffffff !important;
   box-shadow: 0 24px 70px rgba(0,0,0,.28) !important;
+}
+#rcmuAnnouncement .rcmu-announcement__visual {
+  background: #071633 !important;
+  box-shadow: none !important;
+}
+#rcmuAnnouncement .rcmu-announcement__copy {
+  background: #ffffff !important;
+  box-shadow: none !important;
 }
